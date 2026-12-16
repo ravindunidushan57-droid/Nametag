@@ -1,7 +1,7 @@
 {
   "app": "sticker-studio-pro",
   "version": 4,
-  "exportedAt": 1797448053821,
+  "exportedAt": 1797448077145,
   "state": {
     "version": 4,
     "docId": "doc_mxqhzbsz7vu0",
@@ -51,7 +51,7 @@
           "bold": false
         }
       ],
-      "subjectMode": "none",
+      "subjectMode": "bank",
       "bankGrade": "5",
       "bankPick": [],
       "bankQty": {},
@@ -1019,15 +1019,15 @@
       "branch": "main",
       "path": "data/studio-data.json",
       "autoSave": true,
-      "lastSync": 1797448051175
+      "lastSync": 1797448056543
     },
-    "updatedAt": 1797448053821
+    "updatedAt": 1797448077145
   },
   "docs": [
     {
       "id": "doc_mxqhzbsz7vu0",
       "title": "සිතුෂ සනුල් — Document 1",
-      "updatedAt": 1797448048054,
+      "updatedAt": 1797448076748,
       "syncedAt": 1797448048643,
       "batchCount": 0,
       "stickerCount": 14,
@@ -1077,7 +1077,7 @@
               "bold": false
             }
           ],
-          "subjectMode": "none",
+          "subjectMode": "bank",
           "bankGrade": "5",
           "bankPick": [],
           "bankQty": {},
