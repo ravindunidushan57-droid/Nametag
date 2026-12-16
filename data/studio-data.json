@@ -1,7 +1,7 @@
 {
   "app": "sticker-studio-pro",
   "version": 4,
-  "exportedAt": 1797448049254,
+  "exportedAt": 1797448053821,
   "state": {
     "version": 4,
     "docId": "doc_mxqhzbsz7vu0",
@@ -1019,9 +1019,9 @@
       "branch": "main",
       "path": "data/studio-data.json",
       "autoSave": true,
-      "lastSync": 0
+      "lastSync": 1797448051175
     },
-    "updatedAt": 1797448049254
+    "updatedAt": 1797448053821
   },
   "docs": [
     {
