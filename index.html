@@ -3,175 +3,642 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Book Name Sticker Maker | පොත් නේම් ස්ටිකර්</title>
+  <title>Sticker Studio Pro — Book Name &amp; Subject Tag Maker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500;700;800&family=Baloo+2:wght@500;700;800&family=Comic+Neue:ital,wght@0,700;1,700&family=Fredoka:wght@500;600;700&family=Gemunu+Libre:wght@500;700;800&family=Inter:wght@400;500;600;700;800&family=League+Spartan:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Noto+Serif+Sinhala:wght@500;700;800&family=Nunito:ital,wght@0,600;0,800;1,700&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:ital,wght@0,400;0,600;0,700;1,600&family=Stick+No+Bills:wght@500;700&family=Yaldevi:wght@400;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Left Sidebar: Controls -->
-    <aside class="sidebar no-print">
-      <header class="sidebar-header">
-        <div class="brand">
-          <span class="brand-icon">🏷️</span>
-          <div>
-            <h1>Name Sticker Maker</h1>
-            <p>පාසල් පොත් ස්ටිකර් නිර්මාණකරු (A4 Print)</p>
+  <div class="app">
+    <!-- ================= TOP BAR ================= -->
+    <header class="topbar no-print">
+      <div class="brand">
+        <div class="brand-logo">S</div>
+        <div>
+          <div class="brand-name">Sticker Studio <span>Pro</span></div>
+          <div class="brand-sub">Book Name &amp; Subject Tag Maker · A4</div>
+        </div>
+      </div>
+
+      <div class="top-mid">
+        <button type="button" class="icon-btn" id="btnUndo" data-act="undo" title="Undo (Ctrl+Z)">↶</button>
+        <button type="button" class="icon-btn" id="btnRedo" data-act="redo" title="Redo (Ctrl+Y)">↷</button>
+        <span class="save-status" id="saveStatus">✓ Auto-saved</span>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn ghost" data-act="theme" title="Dark / Light mode">🌓</button>
+        <button type="button" class="btn ghost" data-act="backup" title="Download all data as JSON">⬇ Backup</button>
+        <label class="btn ghost" title="Restore from JSON backup">⬆ Restore<input type="file" id="restoreInput" accept=".json" hidden /></label>
+        <button type="button" class="btn primary" data-act="print">🖨️ Print / PDF</button>
+      </div>
+    </header>
+
+    <!-- ================= WORD-STYLE RIBBON ================= -->
+    <div class="ribbon no-print" id="ribbon">
+      <div class="rb-ctx">
+        <span class="rb-ctx-lbl">Formatting</span>
+        <span class="rb-ctx-val" id="ribbonCtx">🏷️ Name Tags</span>
+      </div>
+
+      <div class="rb-group">
+        <div class="rb-row">
+          <select id="ribbonFont" class="rb-select rb-font" data-cbind="font" title="Font"></select>
+          <label class="rb-btn" title="Upload FM / custom font (.ttf / .otf)">＋ Font<input type="file" id="fontUpload" accept=".ttf,.otf,.woff,.woff2" hidden /></label>
+        </div>
+        <div class="rb-row">
+          <button type="button" class="rb-btn" data-act="shrink" title="Decrease size">A−</button>
+          <select class="rb-select rb-size" data-cbind="scale" data-num title="Text size %">
+            <option value="50">50%</option><option value="60">60%</option><option value="70">70%</option>
+            <option value="80">80%</option><option value="90">90%</option><option value="100">100%</option>
+            <option value="110">110%</option><option value="120">120%</option><option value="130">130%</option>
+            <option value="140">140%</option><option value="150">150%</option><option value="160">160%</option>
+            <option value="180">180%</option><option value="200">200%</option>
+          </select>
+          <button type="button" class="rb-btn" data-act="grow" title="Increase size">A+</button>
+        </div>
+        <div class="rb-cap">Font</div>
+      </div>
+
+      <div class="rb-group">
+        <div class="rb-row">
+          <button type="button" class="rb-btn sq" data-ctoggle="bold" title="Bold"><b>B</b></button>
+          <button type="button" class="rb-btn sq" data-ctoggle="italic" title="Italic"><i>I</i></button>
+          <button type="button" class="rb-btn sq" data-ctoggle="underline" title="Underline"><u>U</u></button>
+          <button type="button" class="rb-btn sq" data-ctoggle="upper" title="UPPERCASE (English)">Aa</button>
+        </div>
+        <div class="rb-row">
+          <button type="button" class="rb-btn sq" data-cset="align" data-val="left" title="Align left">
+            <svg viewBox="0 0 16 16"><path d="M2 3h12M2 6.5h8M2 10h12M2 13.5h8" /></svg>
+          </button>
+          <button type="button" class="rb-btn sq" data-cset="align" data-val="center" title="Center">
+            <svg viewBox="0 0 16 16"><path d="M2 3h12M4 6.5h8M2 10h12M4 13.5h8" /></svg>
+          </button>
+          <button type="button" class="rb-btn sq" data-cset="align" data-val="right" title="Align right">
+            <svg viewBox="0 0 16 16"><path d="M2 3h12M6 6.5h8M2 10h12M6 13.5h8" /></svg>
+          </button>
+          <select class="rb-select rb-mini" data-cbind="lineH" data-num data-ctx="name" title="Line spacing">
+            <option value="1">1.0</option><option value="1.1">1.1</option><option value="1.15">1.15</option>
+            <option value="1.25">1.25</option><option value="1.4">1.4</option><option value="1.6">1.6</option>
+          </select>
+        </div>
+        <div class="rb-cap">Paragraph</div>
+      </div>
+
+      <div class="rb-group">
+        <div class="rb-row">
+          <label class="rb-color" title="Text color"><span class="rb-color-a">A</span><input type="color" data-cbind="textColor" /></label>
+          <label class="rb-color" title="Label / small text color"><span class="rb-color-a lbl">L</span><input type="color" data-cbind="labelColor" /></label>
+          <select class="rb-select rb-mini" data-cbind="borderMode" title="Border style override" style="width:90px">
+            <option value="auto">Design Border</option>
+            <option value="double">Double</option>
+            <option value="solid">Solid</option>
+            <option value="thick">Thick</option>
+            <option value="dashed">Dashed</option>
+          </select>
+        </div>
+        <div class="rb-row">
+          <label class="rb-check" title="Use one custom accent color"><input type="checkbox" data-cbind="useAccent" /> Accent</label>
+          <input type="color" class="rb-swatch" data-cbind="accent" title="Accent color" />
+          <label class="rb-check" title="Soft drop shadow"><input type="checkbox" data-cbind="shadow" /> Shadow</label>
+        </div>
+        <div class="rb-cap">Colors &amp; Border</div>
+      </div>
+
+      <div class="rb-group rb-grow">
+        <div class="rb-row">
+          <button type="button" class="btn success" data-act="add-ctx">➕ Add to A4 Sheet</button>
+        </div>
+        <div class="rb-row">
+          <button type="button" class="rb-btn" data-act="preview-live">👁 Live</button>
+          <button type="button" class="rb-btn" data-act="preview-sheet">🗂 Sheet <b class="mini-badge" id="sheetBadge2">0</b></button>
+        </div>
+        <div class="rb-cap">Sheet</div>
+      </div>
+    </div>
+
+    <!-- ================= MAIN ================= -->
+    <div class="main" id="main">
+      <!-- Navigation Rail -->
+      <nav class="rail no-print">
+        <button type="button" class="rail-btn" data-tab="name">
+          <svg viewBox="0 0 24 24"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" /><circle cx="7" cy="7" r="1.5" /></svg>
+          <span>Name Tags</span>
+        </button>
+        <button type="button" class="rail-btn" data-tab="subject">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
+          <span>Subject Tags</span>
+        </button>
+        <button type="button" class="rail-btn" data-tab="bank">
+          <svg viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z" /><path d="m2 17 10 5 10-5" /><path d="m2 12 10 5 10-5" /></svg>
+          <span>Subject Bank</span>
+        </button>
+        <button type="button" class="rail-btn" data-tab="students">
+          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+          <span>Students</span>
+        </button>
+        <button type="button" class="rail-btn" data-tab="sheet">
+          <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2" /><path d="M8 7h8M8 12h8M8 17h5" /></svg>
+          <span>A4 Sheet</span>
+          <b class="rail-badge" id="sheetBadge">0</b>
+        </button>
+        <div class="rail-spacer"></div>
+        <button type="button" class="rail-btn" data-tab="settings">
+          <svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" /></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <!-- Work Area -->
+      <section class="workarea no-print">
+
+        <!-- =============== TAB: NAME TAGS =============== -->
+        <div class="tab" data-panel="name">
+          <div class="page-head">
+            <div>
+              <h1>Name Tags</h1>
+              <p>නම, පාසල, ශ්‍රේණිය සහිත පොත් ස්ටිකර් — Design එකක් තෝරලා විස්තර ටයිප් කරන්න.</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn" data-act="save-student" title="Ctrl+S">💾 Save Student</button>
+              <button type="button" class="btn success" data-act="add-name">➕ Add to A4 Sheet</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h">
+              <h3>🎨 Design Gallery <small>20 designs</small></h3>
+              <div class="chips" id="nameCatChips"></div>
+            </div>
+            <div class="gallery" id="nameGallery"></div>
+          </div>
+
+          <div class="grid-2">
+            <!-- Content -->
+            <div class="card">
+              <div class="card-h"><h3>✏️ Content</h3></div>
+
+              <div class="row-3">
+                <label class="fld"><span>Layout style</span>
+                  <select data-bind="name.fieldStyle">
+                    <option value="plain">Plain text (PDF style)</option>
+                    <option value="dotted">Label : ......... (dotted)</option>
+                    <option value="line">Label : ______ (line)</option>
+                    <option value="pill">Pill bars</option>
+                  </select>
+                </label>
+                <label class="fld"><span>Labels</span>
+                  <select data-bind="name.labelLang">
+                    <option value="si">සිංහල (නම, පාසල)</option>
+                    <option value="en">English (Name, Class)</option>
+                    <option value="both">දෙකම (නම / Name)</option>
+                    <option value="none">Labels නැතිව</option>
+                  </select>
+                </label>
+                <label class="switch"><input type="checkbox" data-bind="name.blank" /><i></i><span>Blank — අතින් ලියන්න</span></label>
+              </div>
+
+              <div class="fields" id="fieldsEditor"></div>
+
+              <details class="mini-details">
+                <summary>🏷️ Label words edit කරන්න (නම → Name, Class...)</summary>
+                <div class="labels-editor" id="labelsEditor"></div>
+              </details>
+
+              <div class="row-2">
+                <label class="fld"><span>Header (optional)</span>
+                  <input type="text" data-bind="name.header" placeholder="This Book Belongs to / මෙම පොත අයිති" />
+                </label>
+                <label class="fld"><span>Header size: <output data-out="name.headerSize"></output>px</span>
+                  <input type="range" min="8" max="30" step="0.5" data-bind="name.headerSize" />
+                </label>
+              </div>
+              <div class="chips">
+                <button type="button" class="chip" data-set="name.header" data-val="">None</button>
+                <button type="button" class="chip" data-set="name.header" data-val="This Book Belongs to">This Book Belongs to</button>
+                <button type="button" class="chip" data-set="name.header" data-val="මෙම පොත අයිති">මෙම පොත අයිති</button>
+                <button type="button" class="chip" data-set="name.header" data-val="My Book">My Book</button>
+                <button type="button" class="chip" data-set="name.header" data-val="මගේ පොත">මගේ පොත</button>
+              </div>
+
+              <div class="divider"></div>
+
+              <label class="fld"><span>📘 Subject on name tag</span>
+                <select data-bind="name.subjectMode">
+                  <option value="none">විෂය නැතිව</option>
+                  <option value="text">විෂයක් type කරන්න</option>
+                  <option value="bank">Subject Bank එකෙන් තෝරන්න (විෂයකට tag එක බැගින්)</option>
+                </select>
+              </label>
+              <div class="bank-pick-box" data-if="name.subjectMode:bank">
+                <div class="row-3">
+                  <label class="fld"><span>Grade</span><select data-bind="name.bankGrade" data-grades></select></label>
+                  <label class="fld"><span>Copies per subject</span><input type="number" min="1" max="20" data-bind="name.perSubject" /></label>
+                  <div class="fld"><span>&nbsp;</span>
+                    <div class="inline">
+                      <button type="button" class="btn sm" data-act="nb-all">All</button>
+                      <button type="button" class="btn sm" data-act="nb-none">None</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="pick-grid" id="nameBankPick"></div>
+              </div>
+
+              <details class="mini-details">
+                <summary>🔄 FM font text → Unicode converter (Beta)</summary>
+                <p class="muted">පරණ FM Abhaya text (උදා: <code>is;=I ikq,a .=Kj¾Ok</code>) paste කරලා Convert කරන්න.</p>
+                <textarea id="fmInput" rows="2" placeholder="Y%S iqux., úÿy,"></textarea>
+                <div class="inline">
+                  <button type="button" class="btn sm primary" data-act="fm-convert">Convert</button>
+                  <span class="fm-out" id="fmOutput"></span>
+                </div>
+                <div class="inline" id="fmUseRow" hidden>
+                  <span class="muted">Use as:</span>
+                  <button type="button" class="btn sm" data-act="fm-use" data-key="name">Name</button>
+                  <button type="button" class="btn sm" data-act="fm-use" data-key="school">School</button>
+                  <button type="button" class="btn sm" data-act="fm-use" data-key="grade">Grade</button>
+                </div>
+              </details>
+            </div>
+
+            <!-- Image & Characters -->
+            <div class="card">
+              <div class="card-h"><h3>🖼️ Logo, Image &amp; Characters</h3></div>
+
+              <label class="upload">
+                <input type="file" id="nameImgInput" accept="image/*" hidden />
+                <span class="up-ic">⬆</span>
+                <span><b>Upload school logo / image</b><small>PNG · JPG · SVG — auto-optimized</small></span>
+              </label>
+              <div class="inline" data-if-has="name.image">
+                <button type="button" class="btn sm" data-act="logo-save">★ Save to library</button>
+                <button type="button" class="btn sm danger" data-act="img-remove">Remove image</button>
+              </div>
+              <div class="logos" id="logosBar"></div>
+
+              <div class="row-2">
+                <label class="fld"><span>Image position</span>
+                  <select data-bind="name.imagePos">
+                    <option value="left">Left (වමේ)</option>
+                    <option value="right">Right (දකුණේ)</option>
+                    <option value="watermark">Watermark (පසුබිමේ)</option>
+                    <option value="none">Hide</option>
+                  </select>
+                </label>
+                <label class="fld"><span>Image size: <output data-out="name.imageSize"></output>px</span>
+                  <input type="range" min="20" max="130" data-bind="name.imageSize" />
+                </label>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="row-3">
+                <label class="fld"><span>Character</span>
+                  <select data-bind="name.charMode">
+                    <option value="auto">Design characters</option>
+                    <option value="custom">Choose emoji</option>
+                    <option value="none">None</option>
+                  </select>
+                </label>
+                <label class="fld"><span>Position</span>
+                  <select data-bind="name.charPos">
+                    <option value="auto">Auto</option>
+                    <option value="tl">Top-left</option><option value="tr">Top-right</option>
+                    <option value="bl">Bottom-left</option><option value="br">Bottom-right</option>
+                    <option value="l">Left</option><option value="r">Right</option>
+                  </select>
+                </label>
+                <label class="fld"><span>Size: <output data-out="name.charSize"></output>px</span>
+                  <input type="range" min="14" max="80" data-bind="name.charSize" />
+                </label>
+              </div>
+              <div class="emoji-grid" id="emojiPalette" data-if="name.charMode:custom"></div>
+              <label class="switch"><input type="checkbox" data-bind="name.deco" /><i></i><span>Small decorations (⭐ 🌼 🔍)</span></label>
+
+              <div class="divider"></div>
+
+              <label class="switch"><input type="checkbox" data-bind="name.ribbon" /><i></i><span>Corner ribbon (3 colors)</span></label>
+              <div class="row-3" data-if="name.ribbon:true">
+                <label class="fld color"><span>Color 1</span><input type="color" data-bind="name.ribbonColors.0" /></label>
+                <label class="fld color"><span>Color 2</span><input type="color" data-bind="name.ribbonColors.1" /></label>
+                <label class="fld color"><span>Color 3</span><input type="color" data-bind="name.ribbonColors.2" /></label>
+              </div>
+            </div>
+
+            <!-- Size & Colors -->
+            <div class="card span-2">
+              <div class="card-h">
+                <h3>📐 Size, Colors &amp; Copies</h3>
+                <span class="pill-info" id="capInfo"></span>
+              </div>
+              <div class="row-auto">
+                <label class="fld"><span>Size preset</span>
+                  <select id="namePreset">
+                    <option value="3.9x1.5">3.9" × 1.5" — 14 / A4</option>
+                    <option value="3.9x1.75">3.9" × 1.75" — 12 / A4</option>
+                    <option value="3.9x2">3.9" × 2" — 10 / A4</option>
+                    <option value="4x1.5">4" × 1.5" (margin 2mm)</option>
+                    <option value="3.5x1.5">3.5" × 1.5"</option>
+                    <option value="2.5x1.25">2.5" × 1.25" — 24 / A4</option>
+                    <option value="2.5x1">2.5" × 1" — 30 / A4</option>
+                    <option value="custom">Custom size</option>
+                  </select>
+                </label>
+                <label class="fld"><span>Width (inch)</span><input type="number" step="0.05" min="0.8" max="8" data-bind="name.w" /></label>
+                <label class="fld"><span>Height (inch)</span><input type="number" step="0.05" min="0.4" max="5" data-bind="name.h" /></label>
+                <label class="fld"><span>Copies</span>
+                  <span class="inline"><input type="number" min="1" max="300" data-bind="name.copies" /><button type="button" class="btn sm" data-act="fill-name">Fill page</button></span>
+                </label>
+              </div>
+              <div class="row-auto">
+                <label class="switch"><input type="checkbox" data-bind="name.mixColors" /><i></i><span>Mix colors &amp; characters</span></label>
+                <label class="switch"><input type="checkbox" data-bind="name.autoFit" /><i></i><span>Auto-fit long text</span></label>
+                <label class="switch"><input type="checkbox" data-bind="name.useBg" /><i></i><span>Custom background</span></label>
+                <label class="fld color" data-if="name.useBg:true"><span>Background</span><input type="color" data-bind="name.bg" /></label>
+              </div>
+            </div>
           </div>
         </div>
-      </header>
 
-      <div class="controls-scroll">
-        <!-- 1. Language & Mode -->
-        <section class="control-group">
-          <h2>1. භාෂාව සහ ආකෘතිය (Language & Mode)</h2>
-
-          <label class="field-label" for="langMode">භාෂාව (Language)</label>
-          <select id="langMode">
-            <option value="si">සිංහල පමණයි (Sinhala Only)</option>
-            <option value="en">English Only</option>
-            <option value="both" selected>සිංහල + English (Bilingual)</option>
-          </select>
-
-          <label class="field-label" for="stickerMode">ස්ටිකර් ආකෘතිය (Sticker Mode)</label>
-          <select id="stickerMode">
-            <option value="basic">නම, පාසල, ශ්‍රේණිය පමණයි (No Subject)</option>
-            <option value="single-subject">විෂය සමඟ (Single Subject / Blank)</option>
-            <option value="multi-subject" selected>විෂයන් වෙන වෙනම (Separate Box per Subject)</option>
-          </select>
-        </section>
-
-        <!-- 2. Student Details -->
-        <section class="control-group">
-          <h2>2. ළමයාගේ විස්තර (Student Details)</h2>
-
-          <label class="field-label" for="studentName">නම (Name)</label>
-          <input type="text" id="studentName" placeholder="උදා: කසුන් පෙරේරා / Kasun Perera" value="කසුන් පෙරේරා" />
-
-          <label class="field-label" for="schoolName">පාසල (School)</label>
-          <input type="text" id="schoolName" placeholder="උදා: රාජකීය විද්‍යාලය / Royal College" value="රාජකීය විද්‍යාලය" />
-
-          <div class="two-col">
+        <!-- =============== TAB: SUBJECT TAGS =============== -->
+        <div class="tab" data-panel="subject">
+          <div class="page-head">
             <div>
-              <label class="field-label" for="grade">ශ්‍රේණිය (Grade)</label>
-              <input type="text" id="grade" placeholder="උදා: 5-B / Grade 5" value="5 ශ්‍රේණිය" />
+              <h1>Subject Tags</h1>
+              <p>විෂය නම පමණක් ඇති tags — word එකේ දිග සහ font size එක අනුව box එක auto-adjust වේ.</p>
             </div>
-            <div id="singleSubjectWrap" class="hidden">
-              <label class="field-label" for="singleSubject">විෂය (Subject)</label>
-              <input type="text" id="singleSubject" placeholder="හිස්ව තබන්න හෝ ලියන්න" value="" />
-            </div>
-          </div>
-
-          <!-- Multi-subject list -->
-          <div id="multiSubjectWrap">
-            <label class="field-label" for="subjectList">
-              විෂයන් ලැයිස්තුව (පේළියකට එක බැගින් / One per line)
-            </label>
-            <textarea id="subjectList" rows="5" placeholder="සිංහල&#10;ගණිතය&#10;විද්‍යාව&#10;ඉංග්‍රීසි&#10;බුද්ධ ධර්මය">සිංහල
-ගණිතය
-විද්‍යාව
-ඉංග්‍රීසි
-ඉතිහාසය
-බුද්ධ ධර්මය
-පරිසරය
-චිත්‍ර</textarea>
-            <div class="quick-actions">
-              <button type="button" id="presetSiBtn" class="btn-chip">+ සිංහල විෂයන්</button>
-              <button type="button" id="presetEnBtn" class="btn-chip">+ English Subjects</button>
+            <div class="head-actions">
+              <button type="button" class="btn success" data-act="add-subject">➕ Add to A4 Sheet</button>
             </div>
           </div>
 
-          <div id="repeatCountWrap" class="hidden">
-            <label class="field-label" for="repeatCount">ස්ටිකර් ගණන (Copies on A4)</label>
-            <input type="number" id="repeatCount" min="1" max="14" value="10" />
-          </div>
-        </section>
-
-        <!-- 3. School Logo -->
-        <section class="control-group">
-          <h2>3. පාසල් ලොගෝව (School Logo)</h2>
-          <div class="logo-upload-row">
-            <input type="file" id="logoInput" accept="image/*" />
-            <button type="button" id="removeLogoBtn" class="btn-secondary hidden">ඉවත් කරන්න</button>
-          </div>
-          <p class="hint">PNG හෝ JPG ලොගෝ එකක් තෝරන්න (අත්‍යවශ්‍ය නොවේ).</p>
-        </section>
-
-        <!-- 4. Size, Border & Style -->
-        <section class="control-group">
-          <h2>4. ප්‍රමාණය සහ බෝඩරය (Size & Border)</h2>
-
-          <div class="two-col">
-            <div>
-              <label class="field-label" for="stickerWidth">පළල (Width)</label>
-              <select id="stickerWidth">
-                <option value="3.8">3.8" (96.5mm)</option>
-                <option value="4.0" selected>4.0" (101.6mm)</option>
-              </select>
+          <div class="card">
+            <div class="card-h">
+              <h3>🎨 Subject Tag Designs</h3>
+              <div class="chips" id="subjCatChips"></div>
             </div>
-            <div>
-              <label class="field-label" for="stickerHeight">උස (Height)</label>
-              <select id="stickerHeight">
-                <option value="1.5" selected>1.5" (38.1mm)</option>
-                <option value="1.75">1.75" (44.5mm)</option>
-                <option value="2.0">2.0" (50.8mm)</option>
-              </select>
-            </div>
+            <div class="gallery sj-gallery" id="subjGallery"></div>
           </div>
 
-          <div class="two-col">
-            <div>
-              <label class="field-label" for="borderStyle">බෝඩර් රටාව (Border)</label>
-              <select id="borderStyle">
-                <option value="solid">Solid (තනි ඉර)</option>
-                <option value="dashed" selected>Dashed (කපන ඉර)</option>
-                <option value="double">Double (ද්විත්ව ඉර)</option>
-                <option value="rounded">Rounded + Inner</option>
-              </select>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-h">
+                <h3>📚 Select Subjects</h3>
+                <span class="pill-info" id="subjSummary"></span>
+              </div>
+              <div class="grade-chips" id="subjGradeChips"></div>
+              <div class="inline wrap">
+                <input type="search" id="subjSearch" class="grow" placeholder="🔍 Search subject..." />
+                <span class="muted">All ×</span>
+                <input type="number" class="num-sm" min="1" max="20" data-bind="subject.defaultQty" />
+                <button type="button" class="btn sm" data-act="subj-all">Select all</button>
+                <button type="button" class="btn sm" data-act="subj-clear">Clear</button>
+              </div>
+              <div class="sp-list" id="subjPicker"></div>
+              <div class="inline">
+                <input type="text" id="quickSubjName" class="grow" placeholder="➕ Quick add subject to this grade..." />
+                <button type="button" class="btn sm primary" data-act="quick-subj-add">+ Add &amp; Select</button>
+              </div>
+              <p class="muted small">💡 සම්පූර්ණ විෂය ලැයිස්තු edit කරන්න <a href="#" data-tab="bank">Subject Bank</a> එකට යන්න.</p>
             </div>
-            <div>
-              <label class="field-label" for="themeColor">වර්ණය (Theme Color)</label>
-              <input type="color" id="themeColor" value="#2563eb" />
+
+            <div class="card">
+              <div class="card-h"><h3>🧩 Tag Style &amp; Auto Size</h3></div>
+              <div class="row-2">
+                <label class="fld"><span>Text size: <output data-out="subject.size"></output>px</span>
+                  <input type="range" min="10" max="48" step="0.5" data-bind="subject.size" />
+                </label>
+                <label class="fld"><span>Width mode</span>
+                  <select data-bind="subject.widthMode">
+                    <option value="auto">Auto — word එකට ගැලපෙන්න</option>
+                    <option value="uniform">Uniform — දිගම word එකට සමාන</option>
+                    <option value="fixed">Fixed width</option>
+                  </select>
+                </label>
+              </div>
+              <div class="row-2">
+                <label class="fld"><span>Side padding: <output data-out="subject.padX"></output>mm</span>
+                  <input type="range" min="1" max="12" step="0.5" data-bind="subject.padX" />
+                </label>
+                <label class="fld"><span>Top/bottom padding: <output data-out="subject.padY"></output>mm</span>
+                  <input type="range" min="0.5" max="8" step="0.25" data-bind="subject.padY" />
+                </label>
+              </div>
+              <div class="row-2">
+                <label class="fld" data-if="subject.widthMode:fixed"><span>Fixed width (inch)</span><input type="number" min="0.5" max="8" step="0.05" data-bind="subject.fixedW" /></label>
+                <label class="fld"><span>Minimum width (inch)</span><input type="number" min="0" max="6" step="0.05" data-bind="subject.minW" /></label>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="row-2">
+                <label class="fld"><span>Second line (small)</span>
+                  <select data-bind="subject.extra">
+                    <option value="none">None</option>
+                    <option value="name">Student name</option>
+                    <option value="name-grade">Name • Grade</option>
+                    <option value="custom">Custom text</option>
+                  </select>
+                </label>
+                <label class="fld"><span>Small text size: <output data-out="subject.extraScale"></output>%</span>
+                  <input type="range" min="30" max="90" data-bind="subject.extraScale" />
+                </label>
+              </div>
+              <label class="fld" data-if="subject.extra:custom"><span>Custom text</span><input type="text" data-bind="subject.extraText" placeholder="උදා: 5 B / Kasun" /></label>
+
+              <div class="row-auto">
+                <label class="switch"><input type="checkbox" data-bind="subject.autoPad" /><i></i><span>Auto-scale box padding with font</span></label>
+                <label class="switch"><input type="checkbox" data-bind="subject.icons" /><i></i><span>Subject icons ➗🔬🎨</span></label>
+                <label class="switch"><input type="checkbox" data-bind="subject.deco" /><i></i><span>Design character</span></label>
+                <label class="switch"><input type="checkbox" data-bind="subject.ribbon" /><i></i><span>Corner ribbon</span></label>
+                <label class="switch"><input type="checkbox" data-bind="subject.mixColors" /><i></i><span>Mix colors</span></label>
+                <label class="switch"><input type="checkbox" data-bind="subject.useBg" /><i></i><span>Custom background</span></label>
+                <label class="fld color" data-if="subject.useBg:true"><span>Background</span><input type="color" data-bind="subject.bg" /></label>
+              </div>
+              <label class="fld"><span>Arrange on A4</span>
+                <select data-bind="subject.sheetAlign">
+                  <option value="left">Left — packed (PDF style)</option>
+                  <option value="center">Center</option>
+                </select>
+              </label>
             </div>
           </div>
-
-          <label class="checkbox-row">
-            <input type="checkbox" id="showCutMarks" checked />
-            <span>වටේට කපන්න ඉඩ සහ කැපුම් ඉරි පෙන්වන්න (Cut spacing)</span>
-          </label>
-        </section>
-      </div>
-
-      <footer class="sidebar-footer">
-        <div class="footer-actions">
-          <button type="button" id="printBtn" class="btn-primary">
-            🖨️ Print / Save PDF (A4)
-          </button>
-          <button type="button" id="resetBtn" class="btn-secondary" title="Reset to defaults">
-            ↺ Reset
-          </button>
         </div>
-        <p id="saveStatus" class="save-status">✓ Auto-saved</p>
-      </footer>
-    </aside>
 
-    <!-- Right Area: Live A4 Preview -->
-    <main class="preview-area">
-      <div class="preview-toolbar no-print">
-        <span id="sheetInfo">A4 Sheet Preview — 2 Columns × 4" × 1.5"</span>
-        <span class="preview-tip">💡 Print කරන විට Margins: "Default" හෝ "Minimum" දෙන්න</span>
-      </div>
+        <!-- =============== TAB: SUBJECT BANK =============== -->
+        <div class="tab" data-panel="bank">
+          <div class="page-head">
+            <div>
+              <h1>Subject Bank</h1>
+              <p>ශ්‍රේණිය 1 – 11 දක්වා වෙන වෙනම විෂය ලැයිස්තු. මෙහි save කරන විෂයන් tags හදද්දී select කරගන්න පුළුවන්.</p>
+            </div>
+          </div>
 
-      <div id="pagesContainer" class="pages-container">
-        <!-- A4 pages rendered here by app.js -->
-      </div>
-    </main>
+          <div class="card">
+            <div class="grade-chips big" id="bankGradeChips"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-h"><h3 id="bankTitle">Grade</h3></div>
+              <div class="inline">
+                <input type="text" id="bankNewIcon" class="icon-in" maxlength="4" placeholder="📘" title="Icon (emoji)" />
+                <input type="text" id="bankNewName" class="grow" placeholder="නව විෂය (උදා: භූගෝල විද්‍යාව / Spelling)" />
+                <button type="button" class="btn primary" data-act="bank-add">+ Add</button>
+              </div>
+              <div class="bank-list" id="bankList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-h"><h3>⚡ Quick Tools</h3></div>
+              <label class="fld"><span>Bulk add (පේළියකට එක විෂය බැගින්)</span>
+                <textarea id="bankBulk" rows="5" placeholder="ගණිතය&#10;විද්‍යාව&#10;Writing Book"></textarea>
+              </label>
+              <button type="button" class="btn" data-act="bank-bulk">+ Bulk add to this grade</button>
+              <div class="divider"></div>
+              <label class="fld"><span>Copy all subjects from another grade</span>
+                <span class="inline"><select id="bankCopyFrom" class="grow"></select><button type="button" class="btn" data-act="bank-copy">Copy</button></span>
+              </label>
+              <div class="divider"></div>
+              <div class="inline wrap">
+                <button type="button" class="btn" data-act="bank-reset">↺ Default subjects</button>
+                <button type="button" class="btn danger" data-act="bank-clear">🗑 Clear this grade</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =============== TAB: STUDENTS =============== -->
+        <div class="tab" data-panel="students">
+          <div class="page-head">
+            <div>
+              <h1>Students</h1>
+              <p>Save කරපු ළමයි, සහ මුළු පන්තියටම එකවර tags හදන Bulk Class List.</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-h"><h3>👨‍🎓 Saved Students</h3></div>
+              <div class="list" id="studentsList"></div>
+            </div>
+            <div class="card">
+              <div class="card-h"><h3>📋 Bulk Class List</h3></div>
+              <p class="muted">පේළියකට එක ළමයා: <code>නම | පාසල | ශ්‍රේණිය</code> (Excel එකෙන් copy-paste කරන්නත් පුළුවන්). පාසල / ශ්‍රේණිය නැත්නම් දැනට තියෙන ඒවා ගනී. Design එක Name Tags tab එකේ තියෙන එකමයි.</p>
+              <textarea id="bulkText" rows="8" placeholder="කසුන් පෙරේරා | ශ්‍රී සුමංගල විදුහල | 5 ශ්‍රේණිය B&#10;නිමාෂා සිල්වා&#10;Amaya Perera | Willow Primary | Grade 4"></textarea>
+              <div class="inline wrap">
+                <span class="muted">Copies each</span>
+                <input type="number" id="bulkCopies" class="num-sm" min="1" max="50" value="4" />
+                <button type="button" class="btn success" data-act="bulk-sheet">➕ Add all to A4 Sheet</button>
+                <button type="button" class="btn" data-act="bulk-save">💾 Save all as students</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =============== TAB: A4 SHEET =============== -->
+        <div class="tab" data-panel="sheet">
+          <div class="page-head">
+            <div>
+              <h1>A4 Sheet</h1>
+              <p>Name tags, English tags, වෙනත් ළමයි සහ subject tags — ඔක්කොම එකම A4 කොළ පෙළකට එකතු කරලා print කරන්න.</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn danger" data-act="sheet-clear">🗑 Clear</button>
+              <button type="button" class="btn primary" data-act="sheet-print">🖨️ Print Sheet</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3>🗂️ Batches</h3><span class="pill-info" id="sheetSummary"></span></div>
+            <div class="list" id="sheetList"></div>
+          </div>
+        </div>
+
+        <!-- =============== TAB: SETTINGS =============== -->
+        <div class="tab" data-panel="settings">
+          <div class="page-head">
+            <div>
+              <h1>Settings</h1>
+              <p>Print margins, cutting guides, fonts සහ data.</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-h"><h3>🖨️ Print &amp; Cutting</h3></div>
+              <div class="row-2">
+                <label class="fld"><span>Page margin: <output data-out="print.margin"></output>mm</span>
+                  <input type="range" min="0" max="15" step="0.5" data-bind="print.margin" />
+                </label>
+                <label class="fld"><span>Gap between stickers: <output data-out="print.gap"></output>mm</span>
+                  <input type="range" min="0" max="10" step="0.5" data-bind="print.gap" />
+                </label>
+              </div>
+              <label class="fld"><span>Cutting guides</span>
+                <select data-bind="print.guides">
+                  <option value="none">None</option>
+                  <option value="dashed">Dashed cut lines</option>
+                  <option value="dotted">Dotted cut lines</option>
+                </select>
+              </label>
+              <div class="row-2">
+                <label class="fld"><span>Printer offset X (mm)</span><input type="number" min="-15" max="15" step="0.5" data-bind="print.offX" /></label>
+                <label class="fld"><span>Printer offset Y (mm)</span><input type="number" min="-15" max="15" step="0.5" data-bind="print.offY" /></label>
+              </div>
+              <p class="muted small">💡 Print dialog එකේ <b>Margins: None</b>, <b>Scale: 100%</b> සහ <b>Background graphics ✓</b> දෙන්න.</p>
+            </div>
+
+            <div class="card">
+              <div class="card-h"><h3>🔤 Custom Fonts</h3></div>
+              <p class="muted small">Ribbon එකේ <b>＋ Font</b> වලින් .ttf/.otf upload කරන්න. සටහන: පරණ FM fonts වලට FM text ඕනේ — Unicode සිංහල සඳහා Google Sinhala fonts (Abhaya Libre, Noto...) හොඳම විදියට වැඩ කරයි.</p>
+              <div class="list" id="customFontsList"></div>
+              <div class="divider"></div>
+              <div class="card-h"><h3>💾 Data</h3></div>
+              <p class="muted small">හැම දෙයක්ම browser එකේ auto-save වේ. වෙනත් පරිගණකයකට ගෙනයන්න Backup → Restore කරන්න.</p>
+              <div class="inline wrap">
+                <button type="button" class="btn" data-act="backup">⬇ Backup (JSON)</button>
+                <label class="btn">⬆ Restore<input type="file" class="restore-input" accept=".json" hidden /></label>
+                <button type="button" class="btn danger" data-act="reset-all">⚠ Reset everything</button>
+              </div>
+              <div class="divider"></div>
+              <div class="card-h"><h3>⌨️ Shortcuts</h3></div>
+              <p class="muted small"><kbd>Ctrl</kbd>+<kbd>Z</kbd> Undo · <kbd>Ctrl</kbd>+<kbd>Y</kbd> Redo · <kbd>Ctrl</kbd>+<kbd>S</kbd> Save student · <kbd>Ctrl</kbd>+<kbd>P</kbd> Print</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="resizer no-print" id="resizer" title="Drag to resize preview"></div>
+
+      <!-- Live A4 Preview -->
+      <aside class="preview" id="previewPane">
+        <div class="pv-toolbar no-print">
+          <div class="seg">
+            <button type="button" data-act="preview-live">Live</button>
+            <button type="button" data-act="preview-sheet">A4 Sheet</button>
+          </div>
+          <div class="zoom">
+            <button type="button" data-act="zoom-out" title="Zoom out">−</button>
+            <span id="zoomVal">Fit</span>
+            <button type="button" data-act="zoom-in" title="Zoom in">+</button>
+            <button type="button" data-act="zoom-fit" class="fit">Fit</button>
+          </div>
+        </div>
+        <div class="pv-meta no-print">
+          <span id="previewMeta">—</span>
+          <span id="previewWarn" class="pv-warn" hidden></span>
+        </div>
+        <div class="pv-viewport" id="viewport">
+          <div class="pages" id="pages"></div>
+        </div>
+      </aside>
+    </div>
   </div>
+
+  <div id="measure" class="measure" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status"></div>
 
   <script src="app.js"></script>
 </body>
