@@ -1,10 +1,10 @@
 {
   "app": "sticker-studio-pro",
   "version": 4,
-  "exportedAt": 1797448153893,
+  "exportedAt": 1797448159436,
   "state": {
     "version": 4,
-    "docId": "doc_mxqi7xn3ea3j",
+    "docId": "doc_mxqi81xb0tgu",
     "docTitle": "Document 1",
     "name": {
       "design": "crest",
@@ -1014,7 +1014,7 @@
       "folderUrl": "https://drive.google.com/drive/folders/12e7B7GhduC0ig_LhNoz4qhjTHTqS_RuK?usp=sharing",
       "scriptUrl": "https://script.google.com/macros/s/AKfycbyJBW2XkV-OKVa4wvu3LcMZsG09zcoTM13jIpjV4N_GnINQryukRT_E2LUqZckPhOHL/exec",
       "autoBackup": true,
-      "lastSync": 1797448114836
+      "lastSync": 1797448154125
     },
     "github": {
       "owner": "ravindunidushan57-droid",
@@ -1022,15 +1022,15 @@
       "branch": "main",
       "path": "data/studio-data.json",
       "autoSave": true,
-      "lastSync": 1797448116197
+      "lastSync": 1797448156620
     },
-    "updatedAt": 1797448153893
+    "updatedAt": 1797448159436
   },
   "docs": [
     {
-      "id": "doc_mxqi7xn3ea3j",
+      "id": "doc_mxqi81xb0tgu",
       "title": "Document 1",
-      "updatedAt": 1797448153512,
+      "updatedAt": 1797448159037,
       "syncedAt": 0,
       "batchCount": 0,
       "stickerCount": 6,
