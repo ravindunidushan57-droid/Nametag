@@ -268,7 +268,7 @@ function defaultState() {
         { key: 'grade', si: 'ශ්‍රේණිය', en: 'Class', value: '5 ශ්‍රේණිය B', show: true, size: 15.5, bold: false },
         { key: 'subject', si: 'විෂය', en: 'Subject', value: '', show: true, size: 15, bold: false },
       ],
-      subjectMode: 'none', bankGrade: '5', bankPick: [], perSubject: 1,
+      subjectMode: 'none', bankGrade: '5', bankPick: [], bankQty: {}, perSubject: 1,
       copies: 14, w: 3.9, h: 1.5, autoFit: true,
       font: 'fm_abhaya', scale: 100, bold: true, italic: false, underline: false, upper: false, align: 'center', lineH: 1.15,
       textColor: '#0f172a', labelColor: '#334155', useAccent: false, accent: '#4f46e5', mixColors: true, useBg: false, bg: '#ffffff',
@@ -602,21 +602,25 @@ function visibleFields(cfg) {
   return cfg.fields.filter((f) => (f.key === 'subject' ? cfg.subjectMode !== 'none' : f.show));
 }
 
+function nameSubjectQty(cfg, id) {
+  if (cfg.bankQty && id in cfg.bankQty) return clamp(parseInt(cfg.bankQty[id], 10) || 0, 0, 500);
+  return (cfg.bankPick || []).includes(id) ? clamp(parseInt(cfg.perSubject, 10) || 1, 1, 500) : 0;
+}
+
 function nameItems(cfg) {
   const vals = {};
   cfg.fields.forEach((f) => { vals[f.key] = cfg.blank ? '' : f.value || ''; });
   if (cfg.subjectMode === 'bank' && !cfg.blank) {
     const bank = state.banks[cfg.bankGrade] || [];
-    const picked = bank.filter((s) => (cfg.bankPick || []).includes(s.id));
-    if (picked.length) {
-      const per = clamp(parseInt(cfg.perSubject, 10) || 1, 1, 20);
-      const out = [];
-      picked.forEach((s) => { for (let k = 0; k < per; k++) out.push({ ...vals, subject: s.name }); });
-      return out;
-    }
+    const out = [];
+    bank.forEach((s) => {
+      const q = nameSubjectQty(cfg, s.id);
+      for (let k = 0; k < q; k++) out.push({ ...vals, subject: s.name });
+    });
+    if (out.length) return out;
     vals.subject = '';
   }
-  const n = clamp(parseInt(cfg.copies, 10) || 1, 1, 300);
+  const n = clamp(parseInt(cfg.copies, 10) || 1, 1, 500);
   return Array.from({ length: n }, () => ({ ...vals }));
 }
 
@@ -630,7 +634,7 @@ function subjectItems(cfg) {
   else if (cfg.extra === 'custom') extra = cfg.extraText || '';
   const out = [];
   bank.forEach((s) => {
-    const q = clamp(parseInt(cfg.qty[s.id], 10) || 0, 0, 99);
+    const q = clamp(parseInt(cfg.qty[s.id], 10) || 0, 0, 500);
     for (let k = 0; k < q; k++) out.push({ name: s.name, icon: s.icon, extra });
   });
   return out;
@@ -1440,9 +1444,11 @@ function renderNameBankPick() {
   const bank = state.banks[state.name.bankGrade] || [];
   box.innerHTML = bank.length ? '' : '<div class="empty">මේ ශ්‍රේණියට විෂයන් නැහැ — Subject Bank එකේ add කරන්න.</div>';
   bank.forEach((s) => {
-    const l = h('label', 'pick');
-    l.innerHTML = `<input type="checkbox" data-pick-id="${esc(s.id)}" ${state.name.bankPick.includes(s.id) ? 'checked' : ''}><span>${esc(s.icon || '')} ${esc(s.name)}</span>`;
-    box.appendChild(l);
+    const qty = nameSubjectQty(state.name, s.id);
+    const row = h('div', `sp-row${qty > 0 ? ' on' : ''}`);
+    row.innerHTML = `<span class="sp-icon">${esc(s.icon || '📘')}</span><span class="sp-name" title="${esc(s.name)}">${esc(s.name)}</span>
+      <span class="stepper"><button type="button" data-act="nb-minus" data-id="${esc(s.id)}">−</button><input type="number" min="0" max="500" value="${qty}" data-nb-qty-id="${esc(s.id)}"><button type="button" data-act="nb-plus" data-id="${esc(s.id)}">+</button></span>`;
+    box.appendChild(row);
   });
 }
 
@@ -1458,10 +1464,10 @@ function renderSubjectPicker() {
   const bank = (state.banks[cfg.grade] || []).filter((s) => !q || s.name.toLowerCase().includes(q));
   list.innerHTML = bank.length ? '' : '<div class="empty">විෂයන් නැහැ. Subject Bank එකේ add කරන්න.</div>';
   bank.forEach((s) => {
-    const qty = clamp(parseInt(cfg.qty[s.id], 10) || 0, 0, 99);
+    const qty = clamp(parseInt(cfg.qty[s.id], 10) || 0, 0, 500);
     const row = h('div', `sp-row${qty > 0 ? ' on' : ''}`);
     row.innerHTML = `<span class="sp-icon">${esc(s.icon || '📘')}</span><span class="sp-name" title="${esc(s.name)}">${esc(s.name)}</span>
-      <span class="stepper"><button type="button" data-act="qty-minus" data-id="${esc(s.id)}">−</button><input type="number" min="0" max="99" value="${qty}" data-qty-id="${esc(s.id)}"><button type="button" data-act="qty-plus" data-id="${esc(s.id)}">+</button></span>`;
+      <span class="stepper"><button type="button" data-act="qty-minus" data-id="${esc(s.id)}">−</button><input type="number" min="0" max="500" value="${qty}" data-qty-id="${esc(s.id)}"><button type="button" data-act="qty-plus" data-id="${esc(s.id)}">+</button></span>`;
     list.appendChild(row);
   });
 }
@@ -1857,18 +1863,32 @@ function onBound(e) {
 document.addEventListener('input', onBound);
 document.addEventListener('change', onBound);
 
+document.addEventListener('input', (e) => {
+  const el = e.target;
+  if (el.dataset.qtyId) {
+    const q = clamp(parseInt(el.value, 10) || 0, 0, 500);
+    state.subject.qty[el.dataset.qtyId] = q;
+    el.closest('.sp-row')?.classList.toggle('on', q > 0);
+    commit();
+  } else if (el.dataset.nbQtyId) {
+    if (!state.name.bankQty) state.name.bankQty = {};
+    const q = clamp(parseInt(el.value, 10) || 0, 0, 500);
+    state.name.bankQty[el.dataset.nbQtyId] = q;
+    el.closest('.sp-row')?.classList.toggle('on', q > 0);
+    commit();
+  }
+});
+
 document.addEventListener('change', (e) => {
   const el = e.target;
-  if (el.dataset.pickId) {
-    const id = el.dataset.pickId;
-    const arr = state.name.bankPick;
-    const at = arr.indexOf(id);
-    if (el.checked && at < 0) arr.push(id);
-    if (!el.checked && at >= 0) arr.splice(at, 1);
-    commit();
-  } else if (el.dataset.qtyId) {
-    state.subject.qty[el.dataset.qtyId] = clamp(parseInt(el.value, 10) || 0, 0, 99);
+  if (el.dataset.qtyId) {
+    state.subject.qty[el.dataset.qtyId] = clamp(parseInt(el.value, 10) || 0, 0, 500);
     renderSubjectPicker();
+    commit();
+  } else if (el.dataset.nbQtyId) {
+    if (!state.name.bankQty) state.name.bankQty = {};
+    state.name.bankQty[el.dataset.nbQtyId] = clamp(parseInt(el.value, 10) || 0, 0, 500);
+    renderNameBankPick();
     commit();
   } else if (el.id === 'namePreset' && el.value !== 'custom') {
     const [w, hh] = el.value.split('x').map(Number);
@@ -2096,12 +2116,27 @@ function handleAction(act, el, e) {
       commit();
       break;
 
-    case 'nb-all':
-      state.name.bankPick = (state.banks[state.name.bankGrade] || []).map((s) => s.id);
+    case 'nb-plus':
+    case 'nb-minus': {
+      if (!state.name.bankQty) state.name.bankQty = {};
+      const id = el.dataset.id;
+      const cur = nameSubjectQty(state.name, id);
+      state.name.bankQty[id] = clamp(cur + (act === 'nb-plus' ? 1 : -1), 0, 500);
       renderNameBankPick();
       commit();
       break;
+    }
+    case 'nb-all': {
+      if (!state.name.bankQty) state.name.bankQty = {};
+      const q = clamp(parseInt(state.name.perSubject, 10) || 1, 1, 500);
+      (state.banks[state.name.bankGrade] || []).forEach((s) => { state.name.bankQty[s.id] = q; });
+      renderNameBankPick();
+      commit();
+      break;
+    }
     case 'nb-none':
+      if (!state.name.bankQty) state.name.bankQty = {};
+      (state.banks[state.name.bankGrade] || []).forEach((s) => { state.name.bankQty[s.id] = 0; });
       state.name.bankPick = [];
       renderNameBankPick();
       commit();
@@ -2133,13 +2168,13 @@ function handleAction(act, el, e) {
     case 'qty-minus': {
       const id = el.dataset.id;
       const cur = parseInt(state.subject.qty[id], 10) || 0;
-      state.subject.qty[id] = clamp(cur + (act === 'qty-plus' ? 1 : -1), 0, 99);
+      state.subject.qty[id] = clamp(cur + (act === 'qty-plus' ? 1 : -1), 0, 500);
       renderSubjectPicker();
       commit();
       break;
     }
     case 'subj-all': {
-      const q = clamp(parseInt(state.subject.defaultQty, 10) || 1, 1, 20);
+      const q = clamp(parseInt(state.subject.defaultQty, 10) || 1, 1, 500);
       (state.banks[state.subject.grade] || []).forEach((s) => { state.subject.qty[s.id] = q; });
       renderSubjectPicker();
       commit();
@@ -2157,7 +2192,7 @@ function handleAction(act, el, e) {
       const item = makeSubject(name);
       const sg = state.subject.grade;
       state.banks[sg].push(item);
-      state.subject.qty[item.id] = clamp(parseInt(state.subject.defaultQty, 10) || 1, 1, 20);
+      state.subject.qty[item.id] = clamp(parseInt(state.subject.defaultQty, 10) || 1, 1, 500);
       inp.value = '';
       renderSubjectPicker();
       renderBank();

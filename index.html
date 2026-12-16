@@ -248,15 +248,15 @@
               <div class="bank-pick-box" data-if="name.subjectMode:bank">
                 <div class="row-3">
                   <label class="fld"><span>Grade</span><select data-bind="name.bankGrade" data-grades></select></label>
-                  <label class="fld"><span>Copies per subject</span><input type="number" min="1" max="20" data-bind="name.perSubject" /></label>
+                  <label class="fld"><span>All × (Custom count)</span><input type="number" min="1" max="500" data-bind="name.perSubject" /></label>
                   <div class="fld"><span>&nbsp;</span>
                     <div class="inline">
-                      <button type="button" class="btn sm" data-act="nb-all">All</button>
-                      <button type="button" class="btn sm" data-act="nb-none">None</button>
+                      <button type="button" class="btn sm" data-act="nb-all">Select all</button>
+                      <button type="button" class="btn sm" data-act="nb-none">Clear</button>
                     </div>
                   </div>
                 </div>
-                <div class="pick-grid" id="nameBankPick"></div>
+                <div class="sp-list" id="nameBankPick"></div>
               </div>
 
               <details class="mini-details">
@@ -362,7 +362,7 @@
                 <label class="fld"><span>Width (inch)</span><input type="number" step="0.05" min="0.8" max="8" data-bind="name.w" /></label>
                 <label class="fld"><span>Height (inch)</span><input type="number" step="0.05" min="0.4" max="5" data-bind="name.h" /></label>
                 <label class="fld"><span>Copies</span>
-                  <span class="inline"><input type="number" min="1" max="300" data-bind="name.copies" /><button type="button" class="btn sm" data-act="fill-name">Fill page</button></span>
+                  <span class="inline"><input type="number" min="1" max="500" data-bind="name.copies" /><button type="button" class="btn sm" data-act="fill-name">Fill page</button></span>
                 </label>
               </div>
               <div class="row-auto">
@@ -405,7 +405,7 @@
               <div class="inline wrap">
                 <input type="search" id="subjSearch" class="grow" placeholder="🔍 Search subject..." />
                 <span class="muted">All ×</span>
-                <input type="number" class="num-sm" min="1" max="20" data-bind="subject.defaultQty" />
+                <input type="number" class="num-sm" min="1" max="500" data-bind="subject.defaultQty" />
                 <button type="button" class="btn sm" data-act="subj-all">Select all</button>
                 <button type="button" class="btn sm" data-act="subj-clear">Clear</button>
               </div>

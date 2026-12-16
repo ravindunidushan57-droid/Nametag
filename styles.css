@@ -605,7 +605,7 @@ input[type="range"] { width: 100%; accent-color: var(--primary); height: 20px; }
 .stepper { display: inline-flex; align-items: center; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; background: var(--surface); flex: 0 0 auto; }
 .stepper button { width: 26px; height: 26px; border: none; background: transparent; font-weight: 800; font-size: 14px; }
 .stepper button:hover { background: var(--primary-soft); color: var(--primary); }
-.stepper input { width: 34px !important; height: 26px !important; border: none !important; border-radius: 0 !important; text-align: center; padding: 0 !important; font-weight: 700; box-shadow: none !important; -moz-appearance: textfield; }
+.stepper input { width: 42px !important; height: 26px !important; border: none !important; border-radius: 0 !important; text-align: center; padding: 0 2px !important; font-weight: 700; box-shadow: none !important; -moz-appearance: textfield; }
 .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; }
 
 /* Bank list */
