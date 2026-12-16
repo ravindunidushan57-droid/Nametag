@@ -1,7 +1,7 @@
 {
   "app": "sticker-studio-pro",
   "version": 4,
-  "exportedAt": 1797448077145,
+  "exportedAt": 1797448089740,
   "state": {
     "version": 4,
     "docId": "doc_mxqhzbsz7vu0",
@@ -52,9 +52,12 @@
         }
       ],
       "subjectMode": "bank",
-      "bankGrade": "5",
+      "bankGrade": "10",
       "bankPick": [],
-      "bankQty": {},
+      "bankQty": {
+        "s_mxqfkbkwaw7u": 3,
+        "s_mxqfkbkwl81g": 3
+      },
       "perSubject": 1,
       "copies": 14,
       "w": 3.9,
@@ -1011,7 +1014,7 @@
       "folderUrl": "https://drive.google.com/drive/folders/12e7B7GhduC0ig_LhNoz4qhjTHTqS_RuK?usp=sharing",
       "scriptUrl": "https://script.google.com/macros/s/AKfycbyJBW2XkV-OKVa4wvu3LcMZsG09zcoTM13jIpjV4N_GnINQryukRT_E2LUqZckPhOHL/exec",
       "autoBackup": true,
-      "lastSync": 1797448048643
+      "lastSync": 1797448082697
     },
     "github": {
       "owner": "ravindunidushan57-droid",
@@ -1019,18 +1022,18 @@
       "branch": "main",
       "path": "data/studio-data.json",
       "autoSave": true,
-      "lastSync": 1797448056543
+      "lastSync": 1797448078977
     },
-    "updatedAt": 1797448077145
+    "updatedAt": 1797448089740
   },
   "docs": [
     {
       "id": "doc_mxqhzbsz7vu0",
       "title": "සිතුෂ සනුල් — Document 1",
-      "updatedAt": 1797448076748,
-      "syncedAt": 1797448048643,
+      "updatedAt": 1797448089340,
+      "syncedAt": 1797448077362,
       "batchCount": 0,
-      "stickerCount": 14,
+      "stickerCount": 6,
       "data": {
         "name": {
           "design": "crest",
@@ -1078,9 +1081,12 @@
             }
           ],
           "subjectMode": "bank",
-          "bankGrade": "5",
+          "bankGrade": "10",
           "bankPick": [],
-          "bankQty": {},
+          "bankQty": {
+            "s_mxqfkbkwaw7u": 3,
+            "s_mxqfkbkwl81g": 3
+          },
           "perSubject": 1,
           "copies": 14,
           "w": 3.9,
