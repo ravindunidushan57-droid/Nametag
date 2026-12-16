@@ -1,10 +1,10 @@
 {
   "app": "sticker-studio-pro",
   "version": 4,
-  "exportedAt": 1797448118987,
+  "exportedAt": 1797448153893,
   "state": {
     "version": 4,
-    "docId": "doc_mxqi76pzvara",
+    "docId": "doc_mxqi7xn3ea3j",
     "docTitle": "Document 1",
     "name": {
       "design": "crest",
@@ -1024,13 +1024,13 @@
       "autoSave": true,
       "lastSync": 1797448116197
     },
-    "updatedAt": 1797448118987
+    "updatedAt": 1797448153893
   },
   "docs": [
     {
-      "id": "doc_mxqi76pzvara",
+      "id": "doc_mxqi7xn3ea3j",
       "title": "Document 1",
-      "updatedAt": 1797448118594,
+      "updatedAt": 1797448153512,
       "syncedAt": 0,
       "batchCount": 0,
       "stickerCount": 6,
