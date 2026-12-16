@@ -1,7 +1,7 @@
 {
   "app": "sticker-studio-pro",
   "version": 4,
-  "exportedAt": 1797448089740,
+  "exportedAt": 1797448095706,
   "state": {
     "version": 4,
     "docId": "doc_mxqhzbsz7vu0",
@@ -63,7 +63,7 @@
       "w": 3.9,
       "h": 1.5,
       "autoFit": true,
-      "font": "fm_samantha",
+      "font": "fm_abhaya",
       "scale": 150,
       "bold": false,
       "italic": false,
@@ -1014,7 +1014,7 @@
       "folderUrl": "https://drive.google.com/drive/folders/12e7B7GhduC0ig_LhNoz4qhjTHTqS_RuK?usp=sharing",
       "scriptUrl": "https://script.google.com/macros/s/AKfycbyJBW2XkV-OKVa4wvu3LcMZsG09zcoTM13jIpjV4N_GnINQryukRT_E2LUqZckPhOHL/exec",
       "autoBackup": true,
-      "lastSync": 1797448082697
+      "lastSync": 1797448089769
     },
     "github": {
       "owner": "ravindunidushan57-droid",
@@ -1022,16 +1022,16 @@
       "branch": "main",
       "path": "data/studio-data.json",
       "autoSave": true,
-      "lastSync": 1797448078977
+      "lastSync": 1797448091678
     },
-    "updatedAt": 1797448089740
+    "updatedAt": 1797448095706
   },
   "docs": [
     {
       "id": "doc_mxqhzbsz7vu0",
       "title": "සිතුෂ සනුල් — Document 1",
-      "updatedAt": 1797448089340,
-      "syncedAt": 1797448077362,
+      "updatedAt": 1797448095305,
+      "syncedAt": 1797448089769,
       "batchCount": 0,
       "stickerCount": 6,
       "data": {
@@ -1092,7 +1092,7 @@
           "w": 3.9,
           "h": 1.5,
           "autoFit": true,
-          "font": "fm_samantha",
+          "font": "fm_abhaya",
           "scale": 150,
           "bold": false,
           "italic": false,
