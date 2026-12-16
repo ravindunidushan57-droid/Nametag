@@ -27,7 +27,13 @@
       <div class="top-mid">
         <button type="button" class="icon-btn" id="btnUndo" data-act="undo" title="Undo (Ctrl+Z)">↶</button>
         <button type="button" class="icon-btn" id="btnRedo" data-act="redo" title="Redo (Ctrl+Y)">↷</button>
+        <div class="doc-bar" title="Current Document Name (Auto-saved inside system)">
+          <span>📄</span>
+          <input type="text" id="docTitleInput" class="doc-title-in" placeholder="Document Name..." />
+          <button type="button" class="doc-new-btn" data-act="doc-new" title="Start a new document">+ New</button>
+        </div>
         <span class="save-status" id="saveStatus">✓ Auto-saved</span>
+        <button type="button" class="drive-pill" id="driveStatusBtn" data-act="drive-sync-or-setup" title="Google Drive Auto-Backup">☁️ Drive</button>
       </div>
 
       <div class="top-actions">
@@ -145,6 +151,11 @@
           <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2" /><path d="M8 7h8M8 12h8M8 17h5" /></svg>
           <span>A4 Sheet</span>
           <b class="rail-badge" id="sheetBadge">0</b>
+        </button>
+        <button type="button" class="rail-btn" data-tab="docs">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></svg>
+          <span>Documents</span>
+          <b class="rail-badge docs-b" id="docsBadge">1</b>
         </button>
         <div class="rail-spacer"></div>
         <button type="button" class="rail-btn" data-tab="settings">
@@ -557,6 +568,75 @@
           </div>
         </div>
 
+        <!-- =============== TAB: DOCUMENTS & DRIVE SYNC =============== -->
+        <div class="tab" data-panel="docs">
+          <div class="page-head">
+            <div>
+              <h1>Documents &amp; Google Drive Auto-Backup</h1>
+              <p>හදන හැම document එකක්ම system එක ඇතුළේ (IndexedDB) ස්වයංක්‍රීයව save වේ — ඒ වගේම ඔබේ Google Drive folder එකට auto-backup කළ හැක.</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn" data-act="doc-save-copy">⧉ Save As Copy</button>
+              <button type="button" class="btn primary" data-act="doc-new">📄 + New Document</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- Saved Documents Library -->
+            <div class="card">
+              <div class="card-h">
+                <h3>📂 Saved Documents Inside System</h3>
+                <span class="pill-info" id="docsCountPill">1 document</span>
+              </div>
+              <input type="search" id="docsSearch" placeholder="🔍 Search saved documents..." />
+              <div class="list docs-list" id="docsList"></div>
+            </div>
+
+            <!-- Google Drive Auto-Backup Card -->
+            <div class="card">
+              <div class="card-h">
+                <h3>☁️ Google Drive Auto-Backup</h3>
+                <a id="driveFolderOpenLink" class="btn sm" href="https://drive.google.com/drive/folders/12e7B7GhduC0ig_LhNoz4qhjTHTqS_RuK?usp=sharing" target="_blank" rel="noopener">↗ Open Drive Folder</a>
+              </div>
+
+              <label class="fld">
+                <span>Google Drive Folder Link</span>
+                <input type="text" id="driveFolderUrl" data-bind="drive.folderUrl" placeholder="https://drive.google.com/drive/folders/..." />
+              </label>
+              <div class="inline wrap">
+                <span class="muted small">Folder ID: <code id="driveFolderIdLabel">12e7B7GhduC0ig_LhNoz4qhjTHTqS_RuK</code></span>
+                <span class="pill-info" id="driveSyncMeta">Not connected</span>
+              </div>
+
+              <label class="switch">
+                <input type="checkbox" data-bind="drive.autoBackup" />
+                <i></i>
+                <span>හදන හැම Document එකක්ම Google Drive එකට Auto-Backup කරන්න</span>
+              </label>
+
+              <label class="fld">
+                <span>Apps Script Web App URL (Auto-Upload Bridge)</span>
+                <input type="text" id="driveScriptUrl" data-bind="drive.scriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+              </label>
+
+              <div class="inline wrap">
+                <button type="button" class="btn success" data-act="drive-sync-now">☁️ Sync Current &amp; All Docs Now</button>
+                <button type="button" class="btn sm" data-act="drive-copy-script">📋 Copy Ready Apps Script</button>
+              </div>
+
+              <details class="mini-details">
+                <summary>⚡ 1-Minute Setup (GitHub Pages → Google Drive Auto-Save)</summary>
+                <ol class="setup-steps">
+                  <li>ඉහත <b>📋 Copy Ready Apps Script</b> බොත්තම ඔබන්න (ඔබේ Folder ID <code>12e7B7GhduC0ig_LhNoz4qhjTHTqS_RuK</code> එහි ස්වයංක්‍රීයව ඇතුළත් කර ඇත).</li>
+                  <li><a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> වෙත ගොස් code එක paste කර <b>Save</b> කරන්න.</li>
+                  <li><b>Deploy → New deployment → Web app</b> තෝරා <b>Who has access: Anyone</b> දී Deploy කරන්න (මුල් වරට Google Drive permission allow කරන්න).</li>
+                  <li>ලැබෙන <b>Web app URL</b> එක ඉහත box එකේ paste කරන්න — ඉන්පසු හදන හැම document එකක්ම ස්වයංක්‍රීයව ඔබේ Drive folder එකට <code>.json</code> file ලෙස auto-backup වේ!</li>
+                </ol>
+              </details>
+            </div>
+          </div>
+        </div>
+
         <!-- =============== TAB: SETTINGS =============== -->
         <div class="tab" data-panel="settings">
           <div class="page-head">
@@ -592,7 +672,7 @@
 
             <div class="card">
               <div class="card-h"><h3>🔤 Custom Fonts</h3></div>
-              <p class="muted small">Ribbon එකේ <b>＋ Font</b> වලින් .ttf/.otf upload කරන්න. සටහන: පරණ FM fonts වලට FM text ඕනේ — Unicode සිංහල සඳහා Google Sinhala fonts (Abhaya Libre, Noto...) හොඳම විදියට වැඩ කරයි.</p>
+              <p class="muted small">FM Fonts 26ක් දැනටමත් ඇතුළත් කර ඇති අතර Unicode සිංහල ස්වයංක්‍රීයව FM අකුරු වලට convert වේ. අමතර .ttf/.otf font එකක් Ribbon එකේ <b>＋ Font</b> වලින් upload කළ හැක.</p>
               <div class="list" id="customFontsList"></div>
               <div class="divider"></div>
               <div class="card-h"><h3>💾 Data</h3></div>

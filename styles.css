@@ -1,6 +1,36 @@
 /* =========================================================
    Sticker Studio Pro — Modern UI
    ========================================================= */
+
+/* ---------------- Bundled FM Sinhala Fonts ---------------- */
+@font-face { font-family: 'FM Abhaya'; src: url('fonts/FMAbhaya%20x.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Abhaya'; src: url('fonts/FMAbabld%20Bold.ttf') format('truetype'); font-weight: 700 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Abhaya Bold'; src: url('fonts/FMAbabld%20Bold.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Ajantha Bold'; src: url('fonts/fmajb_0.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Arjunn'; src: url('fonts/FMArjunn%20x.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Basuru'; src: url('fonts/FMBasuru%20x.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Bindumathi'; src: url('fonts/FMBindumathi%20x.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Buwaneka Heavy'; src: url('fonts/fmbuh_0.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Derana'; src: url('fonts/FMDerana%20x.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Econ Bold'; src: url('fonts/FMEconbld%20%20Bold.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Emanee'; src: url('fonts/FMEmanee%20x.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Ganaka Box'; src: url('fonts/fmgab_0.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Ganganee'; src: url('fonts/FMGanganee%20x.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Geethika Bold'; src: url('fonts/fmgeb_0.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Gemunu'; src: url('fonts/FMGemunu%20x.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Hiruni Light'; src: url('fonts/fmhil_0.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Latha Light'; src: url('fonts/fmlal_0.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Malithi'; src: url('fonts/FMMalithi%20x.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Maduri Thin'; src: url('fonts/fmmat_0.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Praneeth Bold'; src: url('fonts/fmprb_0.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Rajantha'; src: url('fonts/FMRajantha%20x.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Rashmee'; src: url('fonts/FMRashmee%20%20x.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Rajasinghe Thin'; src: url('fonts/fmrat_0.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Renuka Bold'; src: url('fonts/fmreb_0.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Rukshika'; src: url('fonts/fmrukshi_0.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Samantha'; src: url('fonts/FMSamantha%20x.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FM Sandhyanee'; src: url('fonts/FMSandhyanee%20x.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+
 :root {
   --bg: #f3f5fa;
   --surface: #ffffff;
@@ -116,6 +146,52 @@ a { color: var(--primary); }
 .icon-btn:hover:not(:disabled) { background: var(--primary-soft); color: var(--primary); }
 .icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 .save-status { font-size: 11.5px; color: var(--success); font-weight: 600; margin-left: 6px; min-width: 90px; }
+
+.doc-bar {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 2px 4px 2px 8px;
+  margin-left: 6px;
+}
+.doc-title-in {
+  width: 170px !important;
+  height: 26px !important;
+  border: none !important;
+  background: transparent !important;
+  padding: 0 4px !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  box-shadow: none !important;
+}
+.doc-new-btn {
+  height: 24px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+.doc-new-btn:hover { background: var(--primary); color: #fff; }
+
+.drive-pill {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.drive-pill.connected { background: var(--success-soft); color: var(--success); border-color: color-mix(in srgb, var(--success) 35%, transparent); }
+.drive-pill.syncing { background: var(--primary-soft); color: var(--primary); }
+.drive-pill:hover { border-color: var(--primary); }
+
+.rail-badge.docs-b { background: var(--primary); color: #fff; }
 
 .top-actions { display: flex; align-items: center; gap: 8px; }
 
@@ -553,6 +629,9 @@ input[type="range"] { width: 100%; accent-color: var(--primary); height: 20px; }
 .l-item strong { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .l-item small { color: var(--muted); font-size: 11px; }
 .l-actions { display: flex; gap: 5px; flex: 0 0 auto; }
+.l-item.doc-active { border-color: var(--primary); background: var(--primary-soft); }
+.docs-list { max-height: 460px; overflow-y: auto; padding-right: 2px; }
+.setup-steps { padding-left: 18px; display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; color: var(--muted); }
 .empty { padding: 22px; text-align: center; color: var(--muted); border: 1.5px dashed var(--border-strong); border-radius: 12px; font-size: 12.5px; }
 
 /* ================= Resizer ================= */
