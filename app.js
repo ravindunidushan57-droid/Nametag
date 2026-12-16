@@ -249,8 +249,20 @@ const makeSubject = (name, icon) => ({ id: uid('s'), name: String(name).trim(), 
 const defaultBank = (g) => (GRADE_DEFAULTS[g] || []).map((n) => makeSubject(n));
 
 /* ---------------- State ---------------- */
-const K = { STATE: 'ssp_v4_state', VIEW: 'ssp_v4_view', FONTS: 'ssp_v4_fonts', DOCS: 'ssp_v4_docs' };
+const K = { STATE: 'ssp_v4_state', VIEW: 'ssp_v4_view', FONTS: 'ssp_v4_fonts', DOCS: 'ssp_v4_docs', GH_TOKEN: 'ssp_v4_gh_token' };
 const DEFAULT_DRIVE_URL = 'https://drive.google.com/drive/folders/12e7B7GhduC0ig_LhNoz4qhjTHTqS_RuK?usp=sharing';
+
+function detectGitHubRepo() {
+  try {
+    const host = location.hostname || '';
+    if (host.endsWith('.github.io')) {
+      const owner = host.split('.')[0];
+      const seg = (location.pathname || '').split('/').filter(Boolean)[0] || '';
+      return { owner, repo: seg || `${owner}.github.io` };
+    }
+  } catch { /* ignore */ }
+  return { owner: '', repo: '' };
+}
 
 function defaultState() {
   const banks = {};
@@ -292,6 +304,7 @@ function defaultState() {
     sheet: [],
     print: { margin: 4.5, gap: 2.5, guides: 'none', offX: 0, offY: 0 },
     drive: { folderUrl: DEFAULT_DRIVE_URL, scriptUrl: '', autoBackup: true, lastSync: 0 },
+    github: { ...detectGitHubRepo(), branch: 'main', path: 'data/studio-data.json', autoSave: true, lastSync: 0 },
   };
 }
 const DEFAULT_VIEW = { tab: 'name', lastCtx: 'name', previewMode: 'live', zoom: 0, dark: false, previewW: 520, bankGrade: '5', nameCat: 'all', subjCat: 'all', subjSearch: '' };
@@ -345,9 +358,14 @@ function syncUndo() {
 /* ---------------- Persistence + Internal Document DB + Google Drive Sync ---------------- */
 let saveTimer = null;
 let driveTimer = null;
+let ghTimer = null;
 let docsCache = [];
 let docsSearchQuery = '';
+let nameSubjSearchQuery = '';
 let driveSyncing = false;
+let ghSyncing = false;
+let ghToken = '';
+let ghSha = '';
 
 function extractDriveFolderId(url) {
   const s = String(url || '').trim();
@@ -560,6 +578,157 @@ async function syncAllDocsToDrive() {
   }
 }
 
+/* ---------------- GitHub Live Data Sync ---------------- */
+function getGitHubCfg() {
+  const g = state.github || {};
+  const det = detectGitHubRepo();
+  return {
+    owner: String(g.owner || det.owner || '').trim(),
+    repo: String(g.repo || det.repo || '').trim(),
+    branch: String(g.branch || 'main').trim() || 'main',
+    path: String(g.path || 'data/studio-data.json').trim() || 'data/studio-data.json',
+    autoSave: g.autoSave !== false,
+  };
+}
+
+function buildGitHubPayload() {
+  const cleanState = clone(state);
+  cleanState.updatedAt = Date.now();
+  return {
+    app: 'sticker-studio-pro',
+    version: 4,
+    exportedAt: Date.now(),
+    state: cleanState,
+    docs: docsCache,
+  };
+}
+
+async function applyCloudPayload(data, sourceLabel = 'GitHub') {
+  if (!data || !data.state) return false;
+  const def = defaultState();
+  const incoming = mergeDeep(def, data.state);
+  if (!incoming.github?.owner && state.github?.owner) incoming.github.owner = state.github.owner;
+  if (!incoming.github?.repo && state.github?.repo) incoming.github.repo = state.github.repo;
+  state = incoming;
+  GRADES.forEach((g) => { if (!Array.isArray(state.banks[g])) state.banks[g] = defaultBank(g); });
+  if (Array.isArray(data.docs)) {
+    docsCache = data.docs.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    for (const d of docsCache) await DocDB.put(d);
+  }
+  try { localStorage.setItem(K.STATE, JSON.stringify(state)); } catch { /* ignore */ }
+  fullRefresh();
+  pushHistory();
+  toast(`🐙 ${sourceLabel} data loaded!`);
+  return true;
+}
+
+async function fetchGitHubLive(manual = false) {
+  const cfg = getGitHubCfg();
+  try {
+    let payload = null;
+    if (ghToken && cfg.owner && cfg.repo) {
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`;
+      const res = await fetch(apiUrl, {
+        headers: { Authorization: `Bearer ${ghToken}`, Accept: 'application/vnd.github+json' },
+      });
+      if (res.ok) {
+        const meta = await res.json();
+        ghSha = meta.sha || '';
+        const bin = atob((meta.content || '').replace(/\s/g, ''));
+        const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+        payload = JSON.parse(new TextDecoder().decode(bytes));
+      }
+    }
+    if (!payload) {
+      const res = await fetch(`${cfg.path}?t=${Date.now()}`, { cache: 'no-store' });
+      if (res.ok) payload = await res.json();
+    }
+    if (!payload || !payload.state) {
+      if (manual) toast('GitHub හි saved data තවම නැහැ');
+      return false;
+    }
+    const localHasState = Boolean(localStorage.getItem(K.STATE));
+    const localTs = state.updatedAt || 0;
+    const remoteTs = payload.exportedAt || payload.state?.updatedAt || 0;
+    if (manual || !localHasState || remoteTs > localTs) {
+      await applyCloudPayload(payload, 'GitHub');
+      return true;
+    }
+    return false;
+  } catch {
+    if (manual) toast('⚠ GitHub වෙතින් load කරන්න බැරි වුණා');
+    return false;
+  }
+}
+
+async function pushToGitHub(isAuto = false) {
+  const cfg = getGitHubCfg();
+  if (!ghToken || !cfg.owner || !cfg.repo) {
+    if (!isAuto) {
+      switchTab('docs');
+      toast('🐙 GitHub Token, Username සහ Repo Name දමා Save කරන්න');
+    }
+    return false;
+  }
+  ghSyncing = true;
+  syncDriveUI();
+  const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path}`;
+  const headers = {
+    Authorization: `Bearer ${ghToken}`,
+    Accept: 'application/vnd.github+json',
+    'Content-Type': 'application/json',
+  };
+
+  const getSha = async () => {
+    const r = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, { headers });
+    if (r.ok) { const j = await r.json(); return j.sha || ''; }
+    return '';
+  };
+
+  try {
+    if (!ghSha) ghSha = await getSha();
+    const payload = buildGitHubPayload();
+    const jsonStr = JSON.stringify(payload, null, 2);
+    const bytes = new TextEncoder().encode(jsonStr);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    const content = btoa(bin);
+
+    const putBody = (sha) => JSON.stringify({
+      message: `Auto-save Sticker Studio Pro data (${docsCache.length} docs)`,
+      content,
+      branch: cfg.branch,
+      ...(sha ? { sha } : {}),
+    });
+
+    let res = await fetch(apiUrl, { method: 'PUT', headers, body: putBody(ghSha) });
+    if (res.status === 409) {
+      ghSha = await getSha();
+      res = await fetch(apiUrl, { method: 'PUT', headers, body: putBody(ghSha) });
+    }
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const out = await res.json();
+    ghSha = out.content?.sha || ghSha;
+    state.github.lastSync = Date.now();
+    try { localStorage.setItem(K.STATE, JSON.stringify(state)); } catch { /* ignore */ }
+    if (!isAuto) toast('🐙 GitHub repo එකට සියලුම data save කළා!');
+    return true;
+  } catch (err) {
+    if (!isAuto) toast(`⚠ GitHub save failed (${err.message})`);
+    return false;
+  } finally {
+    ghSyncing = false;
+    syncDriveUI();
+  }
+}
+
+function scheduleGitHubSync() {
+  clearTimeout(ghTimer);
+  const cfg = getGitHubCfg();
+  if (!cfg.autoSave || !ghToken || !cfg.owner || !cfg.repo) return;
+  ghTimer = setTimeout(() => { pushToGitHub(true); }, 2800);
+}
+
 function setStatus(t) { $('#saveStatus').textContent = t; }
 function saveSoon() {
   clearTimeout(saveTimer);
@@ -567,6 +736,7 @@ function saveSoon() {
   saveTimer = setTimeout(saveNow, 350);
 }
 function saveNow() {
+  state.updatedAt = Date.now();
   try {
     localStorage.setItem(K.STATE, JSON.stringify(state));
     setStatus('✓ Auto-saved');
@@ -574,7 +744,10 @@ function saveNow() {
     setStatus('⚠ Storage full');
     toast('⚠ Storage full — saved logos / sheet batches අඩු කරන්න');
   }
-  saveActiveDoc().then(() => scheduleDriveSync());
+  saveActiveDoc().then(() => {
+    scheduleDriveSync();
+    scheduleGitHubSync();
+  });
 }
 function saveView() {
   try { localStorage.setItem(K.VIEW, JSON.stringify(view)); } catch (e) { /* ignore */ }
@@ -607,11 +780,22 @@ function nameSubjectQty(cfg, id) {
   return (cfg.bankPick || []).includes(id) ? clamp(parseInt(cfg.perSubject, 10) || 1, 1, 500) : 0;
 }
 
+function getNameBankSubjects(grade) {
+  if (grade === 'all') {
+    const out = [];
+    GRADES.forEach((g) => {
+      (state.banks[g] || []).forEach((s) => out.push({ ...s, _grade: g }));
+    });
+    return out;
+  }
+  return (state.banks[grade] || []).map((s) => ({ ...s, _grade: grade }));
+}
+
 function nameItems(cfg) {
   const vals = {};
   cfg.fields.forEach((f) => { vals[f.key] = cfg.blank ? '' : f.value || ''; });
   if (cfg.subjectMode === 'bank' && !cfg.blank) {
-    const bank = state.banks[cfg.bankGrade] || [];
+    const bank = getNameBankSubjects(cfg.bankGrade);
     const out = [];
     bank.forEach((s) => {
       const q = nameSubjectQty(cfg, s.id);
@@ -1285,6 +1469,8 @@ function syncDynamic() {
   $('#capInfo').textContent = `A4 එකට ${cap.cols} × ${cap.rows} = ${cap.total} stickers`;
   const total = subjectItems(state.subject).length;
   $('#subjSummary').textContent = `${total} tags selected`;
+  const nbTotal = getNameBankSubjects(state.name.bankGrade).reduce((sum, s) => sum + nameSubjectQty(state.name, s.id), 0);
+  $('#nameSubjSummary').textContent = `${nbTotal} selected`;
   syncDriveUI();
   syncUndo();
 }
@@ -1292,6 +1478,27 @@ function syncDynamic() {
 function syncDriveUI() {
   const titleEl = $('#docTitleInput');
   if (titleEl && titleEl !== document.activeElement) titleEl.value = state.docTitle || 'Untitled Document';
+
+  const ghTokEl = $('#ghTokenInput');
+  if (ghTokEl && ghTokEl !== document.activeElement && ghTokEl.value !== ghToken) ghTokEl.value = ghToken;
+
+  const ghCfg = getGitHubCfg();
+  const ghReady = Boolean(ghToken && ghCfg.owner && ghCfg.repo);
+  const ghBtn = $('#ghStatusBtn');
+  const ghMeta = $('#ghSyncMeta');
+  ghBtn.classList.toggle('connected', ghReady && !ghSyncing);
+  ghBtn.classList.toggle('syncing', ghSyncing);
+  if (ghSyncing) {
+    ghBtn.textContent = '🐙 Saving…';
+    ghMeta.textContent = 'Committing to GitHub…';
+  } else if (ghReady) {
+    const gt = state.github?.lastSync ? new Date(state.github.lastSync).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Ready';
+    ghBtn.textContent = '🐙 GitHub ✓';
+    ghMeta.textContent = `Connected (${ghCfg.owner}/${ghCfg.repo}) · ${gt}`;
+  } else {
+    ghBtn.textContent = '🐙 GitHub';
+    ghMeta.textContent = ghCfg.owner ? `${ghCfg.owner}/${ghCfg.repo} (Token needed)` : 'Setup needed';
+  }
 
   const dc = docsCache.length;
   $('#docsBadge').textContent = String(dc);
@@ -1441,12 +1648,14 @@ function renderLabels() {
 
 function renderNameBankPick() {
   const box = $('#nameBankPick');
-  const bank = state.banks[state.name.bankGrade] || [];
-  box.innerHTML = bank.length ? '' : '<div class="empty">මේ ශ්‍රේණියට විෂයන් නැහැ — Subject Bank එකේ add කරන්න.</div>';
+  const q = nameSubjSearchQuery.trim().toLowerCase();
+  const bank = getNameBankSubjects(state.name.bankGrade).filter((s) => !q || s.name.toLowerCase().includes(q));
+  box.innerHTML = bank.length ? '' : '<div class="empty">මේ ශ්‍රේණියට විෂයන් නැහැ — පහළින් add කරන්න.</div>';
   bank.forEach((s) => {
     const qty = nameSubjectQty(state.name, s.id);
     const row = h('div', `sp-row${qty > 0 ? ' on' : ''}`);
-    row.innerHTML = `<span class="sp-icon">${esc(s.icon || '📘')}</span><span class="sp-name" title="${esc(s.name)}">${esc(s.name)}</span>
+    const tagLbl = state.name.bankGrade === 'all' ? ` (G${s._grade})` : '';
+    row.innerHTML = `<span class="sp-icon">${esc(s.icon || '📘')}</span><span class="sp-name" title="${esc(s.name + tagLbl)}">${esc(s.name)}<small class="muted">${esc(tagLbl)}</small></span>
       <span class="stepper"><button type="button" data-act="nb-minus" data-id="${esc(s.id)}">−</button><input type="number" min="0" max="500" value="${qty}" data-nb-qty-id="${esc(s.id)}"><button type="button" data-act="nb-plus" data-id="${esc(s.id)}">+</button></span>`;
     box.appendChild(row);
   });
@@ -1576,6 +1785,9 @@ function renderEmojiPalette() {
 function fillGradeSelects() {
   $$('select[data-grades]').forEach((sel) => {
     sel.innerHTML = GRADES.map((g) => `<option value="${g}">ශ්‍රේණිය ${g}</option>`).join('');
+  });
+  $$('select[data-grades-all]').forEach((sel) => {
+    sel.innerHTML = `<option value="all">සියලු ශ්‍රේණි (All 1–11)</option>` + GRADES.map((g) => `<option value="${g}">ශ්‍රේණිය ${g}</option>`).join('');
   });
 }
 
@@ -1959,6 +2171,21 @@ $('#docsSearch').addEventListener('input', (e) => {
   renderDocs();
 });
 
+$('#nameSubjSearch').addEventListener('input', (e) => {
+  nameSubjSearchQuery = e.target.value;
+  renderNameBankPick();
+});
+
+$('#nameQuickSubj').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); handleAction('nb-quick-add', e.target, e); }
+});
+
+$('#ghTokenInput').addEventListener('input', (e) => {
+  ghToken = e.target.value.trim();
+  try { localStorage.setItem(K.GH_TOKEN, ghToken); } catch { /* ignore */ }
+  syncDriveUI();
+});
+
 document.addEventListener('click', (e) => {
   const tabEl = e.target.closest('[data-tab]');
   if (tabEl) {
@@ -2129,18 +2356,35 @@ function handleAction(act, el, e) {
     case 'nb-all': {
       if (!state.name.bankQty) state.name.bankQty = {};
       const q = clamp(parseInt(state.name.perSubject, 10) || 1, 1, 500);
-      (state.banks[state.name.bankGrade] || []).forEach((s) => { state.name.bankQty[s.id] = q; });
+      getNameBankSubjects(state.name.bankGrade).forEach((s) => { state.name.bankQty[s.id] = q; });
       renderNameBankPick();
       commit();
       break;
     }
     case 'nb-none':
       if (!state.name.bankQty) state.name.bankQty = {};
-      (state.banks[state.name.bankGrade] || []).forEach((s) => { state.name.bankQty[s.id] = 0; });
+      getNameBankSubjects(state.name.bankGrade).forEach((s) => { state.name.bankQty[s.id] = 0; });
       state.name.bankPick = [];
       renderNameBankPick();
       commit();
       break;
+    case 'nb-quick-add': {
+      const inp = $('#nameQuickSubj');
+      const name = inp.value.trim();
+      if (!name) { toast('විෂය නම type කරන්න'); break; }
+      const item = makeSubject(name);
+      const tg = state.name.bankGrade === 'all' ? '5' : state.name.bankGrade;
+      state.banks[tg].push(item);
+      if (!state.name.bankQty) state.name.bankQty = {};
+      state.name.bankQty[item.id] = clamp(parseInt(state.name.perSubject, 10) || 1, 1, 500);
+      inp.value = '';
+      renderNameBankPick();
+      renderSubjectPicker();
+      renderBank();
+      commit();
+      toast(`+ ${name} (ශ්‍රේණිය ${tg})`);
+      break;
+    }
 
     case 'fm-convert': {
       const out = convertFM($('#fmInput').value.trim());
@@ -2499,6 +2743,32 @@ function handleAction(act, el, e) {
       }
       break;
     }
+    case 'gh-sync-or-setup':
+      if (ghToken && getGitHubCfg().owner && getGitHubCfg().repo) {
+        pushToGitHub(false);
+      } else {
+        switchTab('docs');
+        toast('🐙 GitHub Live Sync සඳහා Token & Repo setup කරන්න');
+      }
+      break;
+    case 'gh-push':
+      pushToGitHub(false);
+      break;
+    case 'gh-pull':
+      fetchGitHubLive(true);
+      break;
+    case 'gh-export-file': {
+      const payload = buildGitHubPayload();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'studio-data.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast('💾 data/studio-data.json downloaded');
+      break;
+    }
     default: break;
   }
 }
@@ -2546,6 +2816,9 @@ window.addEventListener('resize', () => {
 /* ---------------- Init ---------------- */
 async function init() {
   try {
+    ghToken = localStorage.getItem(K.GH_TOKEN) || '';
+  } catch { ghToken = ''; }
+  try {
     const raw = localStorage.getItem(K.STATE);
     if (raw) state = mergeDeep(defaultState(), JSON.parse(raw));
   } catch (e) { state = defaultState(); }
@@ -2565,6 +2838,7 @@ async function init() {
   }
   fullRefresh();
   pushHistory();
+  fetchGitHubLive(false);
 
   try {
     const rf = localStorage.getItem(K.FONTS);

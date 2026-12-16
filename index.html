@@ -33,6 +33,7 @@
           <button type="button" class="doc-new-btn" data-act="doc-new" title="Start a new document">+ New</button>
         </div>
         <span class="save-status" id="saveStatus">✓ Auto-saved</span>
+        <button type="button" class="drive-pill" id="ghStatusBtn" data-act="gh-sync-or-setup" title="GitHub Live Data Sync">🐙 GitHub</button>
         <button type="button" class="drive-pill" id="driveStatusBtn" data-act="drive-sync-or-setup" title="Google Drive Auto-Backup">☁️ Drive</button>
       </div>
 
@@ -246,8 +247,12 @@
                 </select>
               </label>
               <div class="bank-pick-box" data-if="name.subjectMode:bank">
+                <div class="inline wrap" style="justify-content:space-between">
+                  <span class="muted small">ඔබට අවශ්‍ය විෂයන් තෝරා එක් එක් විෂයට අවශ්‍ය ගණන (+/-) දෙන්න:</span>
+                  <span class="pill-info" id="nameSubjSummary">0 selected</span>
+                </div>
                 <div class="row-3">
-                  <label class="fld"><span>Grade</span><select data-bind="name.bankGrade" data-grades></select></label>
+                  <label class="fld"><span>Grade</span><select data-bind="name.bankGrade" data-grades-all></select></label>
                   <label class="fld"><span>All × (Custom count)</span><input type="number" min="1" max="500" data-bind="name.perSubject" /></label>
                   <div class="fld"><span>&nbsp;</span>
                     <div class="inline">
@@ -256,7 +261,12 @@
                     </div>
                   </div>
                 </div>
+                <input type="search" id="nameSubjSearch" placeholder="🔍 Search subject..." />
                 <div class="sp-list" id="nameBankPick"></div>
+                <div class="inline">
+                  <input type="text" id="nameQuickSubj" class="grow" placeholder="➕ අලුත් විෂයක් (උදා: Science / ගණිතය) මෙතනින් add කරන්න..." />
+                  <button type="button" class="btn sm primary" data-act="nb-quick-add">+ Add &amp; Select</button>
+                </div>
               </div>
 
               <details class="mini-details">
@@ -582,6 +592,48 @@
           </div>
 
           <div class="grid-2">
+            <!-- GitHub Live Data Sync Card (Full Width) -->
+            <div class="card span-2">
+              <div class="card-h">
+                <div>
+                  <h3>🐙 GitHub Live Data Sync (Auto-Serve &amp; Auto-Save on Any PC)</h3>
+                  <p class="hint">සියලුම Documents, Grade 1–11 Subject Banks, Saved Students, සහ Logos ඔබේ GitHub repo එකේ <code>data/studio-data.json</code> ලෙස save වී ඕනෑම පරිගණකයකින් live load වේ.</p>
+                </div>
+                <span class="pill-info" id="ghSyncMeta">Live Serve Ready</span>
+              </div>
+
+              <div class="row-auto">
+                <label class="fld"><span>GitHub Username / Owner</span><input type="text" data-bind="github.owner" placeholder="your-github-username" /></label>
+                <label class="fld"><span>Repository Name</span><input type="text" data-bind="github.repo" placeholder="name-sticker-maker" /></label>
+                <label class="fld"><span>Branch</span><input type="text" data-bind="github.branch" placeholder="main" /></label>
+                <label class="fld"><span>GitHub Personal Access Token (Local Only)</span><input type="password" id="ghTokenInput" placeholder="github_pat_... (never saved to repo)" autocomplete="off" /></label>
+              </div>
+
+              <div class="inline wrap" style="justify-content:space-between">
+                <label class="switch">
+                  <input type="checkbox" data-bind="github.autoSave" />
+                  <i></i>
+                  <span>වෙනස්කම් ස්වයංක්‍රීයව GitHub එකට Auto-Save කරන්න (Auto-Commit to Repo)</span>
+                </label>
+                <div class="inline wrap">
+                  <button type="button" class="btn sm" data-act="gh-pull">⬇ Pull Latest from GitHub</button>
+                  <button type="button" class="btn sm" data-act="gh-export-file">💾 Download data/studio-data.json</button>
+                  <button type="button" class="btn success" data-act="gh-push">🐙 Save All Data to GitHub Now</button>
+                </div>
+              </div>
+
+              <details class="mini-details">
+                <summary>🔑 GitHub Token හදන විදිය (එක් වරක් පමණි — විනාඩි 1න්)</summary>
+                <ol class="setup-steps">
+                  <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Fine-grained Tokens</a> වෙත යන්න.</li>
+                  <li><b>Repository access → Only select repositories</b> තෝරා ඔබේ repository එක select කරන්න.</li>
+                  <li><b>Permissions → Repository permissions → Contents</b> යටතේ <b>Read and write</b> තෝරා <b>Generate token</b> ඔබන්න.</li>
+                  <li>ලැබෙන Token එක ඉහත <b>GitHub Personal Access Token</b> box එකේ paste කරන්න (එය ඔබේ browser එකේ පමණක් save වේ, GitHub repo එකට upload නොවේ).</li>
+                  <li>එතැන් සිට ඔබ හදන හැම document, subject bank, student, සහ logo එකක්ම <code>data/studio-data.json</code> හි live save වී ඕනෑම පරිගණකයකින් GitHub Pages link එක open කළ සැණින් auto-load වේ!</li>
+                </ol>
+              </details>
+            </div>
+
             <!-- Saved Documents Library -->
             <div class="card">
               <div class="card-h">
