@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Name Sticker Maker | පොත් නේම් ස්ටිකර්</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar: Controls -->
+    <aside class="sidebar no-print">
+      <header class="sidebar-header">
+        <div class="brand">
+          <span class="brand-icon">🏷️</span>
+          <div>
+            <h1>Name Sticker Maker</h1>
+            <p>පාසල් පොත් ස්ටිකර් නිර්මාණකරු (A4 Print)</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="controls-scroll">
+        <!-- 1. Language & Mode -->
+        <section class="control-group">
+          <h2>1. භාෂාව සහ ආකෘතිය (Language & Mode)</h2>
+
+          <label class="field-label" for="langMode">භාෂාව (Language)</label>
+          <select id="langMode">
+            <option value="si">සිංහල පමණයි (Sinhala Only)</option>
+            <option value="en">English Only</option>
+            <option value="both" selected>සිංහල + English (Bilingual)</option>
+          </select>
+
+          <label class="field-label" for="stickerMode">ස්ටිකර් ආකෘතිය (Sticker Mode)</label>
+          <select id="stickerMode">
+            <option value="basic">නම, පාසල, ශ්‍රේණිය පමණයි (No Subject)</option>
+            <option value="single-subject">විෂය සමඟ (Single Subject / Blank)</option>
+            <option value="multi-subject" selected>විෂයන් වෙන වෙනම (Separate Box per Subject)</option>
+          </select>
+        </section>
+
+        <!-- 2. Student Details -->
+        <section class="control-group">
+          <h2>2. ළමයාගේ විස්තර (Student Details)</h2>
+
+          <label class="field-label" for="studentName">නම (Name)</label>
+          <input type="text" id="studentName" placeholder="උදා: කසුන් පෙරේරා / Kasun Perera" value="කසුන් පෙරේරා" />
+
+          <label class="field-label" for="schoolName">පාසල (School)</label>
+          <input type="text" id="schoolName" placeholder="උදා: රාජකීය විද්‍යාලය / Royal College" value="රාජකීය විද්‍යාලය" />
+
+          <div class="two-col">
+            <div>
+              <label class="field-label" for="grade">ශ්‍රේණිය (Grade)</label>
+              <input type="text" id="grade" placeholder="උදා: 5-B / Grade 5" value="5 ශ්‍රේණිය" />
+            </div>
+            <div id="singleSubjectWrap" class="hidden">
+              <label class="field-label" for="singleSubject">විෂය (Subject)</label>
+              <input type="text" id="singleSubject" placeholder="හිස්ව තබන්න හෝ ලියන්න" value="" />
+            </div>
+          </div>
+
+          <!-- Multi-subject list -->
+          <div id="multiSubjectWrap">
+            <label class="field-label" for="subjectList">
+              විෂයන් ලැයිස්තුව (පේළියකට එක බැගින් / One per line)
+            </label>
+            <textarea id="subjectList" rows="5" placeholder="සිංහල&#10;ගණිතය&#10;විද්‍යාව&#10;ඉංග්‍රීසි&#10;බුද්ධ ධර්මය">සිංහල
+ගණිතය
+විද්‍යාව
+ඉංග්‍රීසි
+ඉතිහාසය
+බුද්ධ ධර්මය
+පරිසරය
+චිත්‍ර</textarea>
+            <div class="quick-actions">
+              <button type="button" id="presetSiBtn" class="btn-chip">+ සිංහල විෂයන්</button>
+              <button type="button" id="presetEnBtn" class="btn-chip">+ English Subjects</button>
+            </div>
+          </div>
+
+          <div id="repeatCountWrap" class="hidden">
+            <label class="field-label" for="repeatCount">ස්ටිකර් ගණන (Copies on A4)</label>
+            <input type="number" id="repeatCount" min="1" max="14" value="10" />
+          </div>
+        </section>
+
+        <!-- 3. School Logo -->
+        <section class="control-group">
+          <h2>3. පාසල් ලොගෝව (School Logo)</h2>
+          <div class="logo-upload-row">
+            <input type="file" id="logoInput" accept="image/*" />
+            <button type="button" id="removeLogoBtn" class="btn-secondary hidden">ඉවත් කරන්න</button>
+          </div>
+          <p class="hint">PNG හෝ JPG ලොගෝ එකක් තෝරන්න (අත්‍යවශ්‍ය නොවේ).</p>
+        </section>
+
+        <!-- 4. Size, Border & Style -->
+        <section class="control-group">
+          <h2>4. ප්‍රමාණය සහ බෝඩරය (Size & Border)</h2>
+
+          <div class="two-col">
+            <div>
+              <label class="field-label" for="stickerWidth">පළල (Width)</label>
+              <select id="stickerWidth">
+                <option value="3.8">3.8" (96.5mm)</option>
+                <option value="4.0" selected>4.0" (101.6mm)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="stickerHeight">උස (Height)</label>
+              <select id="stickerHeight">
+                <option value="1.5" selected>1.5" (38.1mm)</option>
+                <option value="1.75">1.75" (44.5mm)</option>
+                <option value="2.0">2.0" (50.8mm)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <label class="field-label" for="borderStyle">බෝඩර් රටාව (Border)</label>
+              <select id="borderStyle">
+                <option value="solid">Solid (තනි ඉර)</option>
+                <option value="dashed" selected>Dashed (කපන ඉර)</option>
+                <option value="double">Double (ද්විත්ව ඉර)</option>
+                <option value="rounded">Rounded + Inner</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="themeColor">වර්ණය (Theme Color)</label>
+              <input type="color" id="themeColor" value="#2563eb" />
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="showCutMarks" checked />
+            <span>වටේට කපන්න ඉඩ සහ කැපුම් ඉරි පෙන්වන්න (Cut spacing)</span>
+          </label>
+        </section>
+      </div>
+
+      <footer class="sidebar-footer">
+        <div class="footer-actions">
+          <button type="button" id="printBtn" class="btn-primary">
+            🖨️ Print / Save PDF (A4)
+          </button>
+          <button type="button" id="resetBtn" class="btn-secondary" title="Reset to defaults">
+            ↺ Reset
+          </button>
+        </div>
+        <p id="saveStatus" class="save-status">✓ Auto-saved</p>
+      </footer>
+    </aside>
+
+    <!-- Right Area: Live A4 Preview -->
+    <main class="preview-area">
+      <div class="preview-toolbar no-print">
+        <span id="sheetInfo">A4 Sheet Preview — 2 Columns × 4" × 1.5"</span>
+        <span class="preview-tip">💡 Print කරන විට Margins: "Default" හෝ "Minimum" දෙන්න</span>
+      </div>
+
+      <div id="pagesContainer" class="pages-container">
+        <!-- A4 pages rendered here by app.js -->
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
