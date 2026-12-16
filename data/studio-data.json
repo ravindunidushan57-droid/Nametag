@@ -1,11 +1,11 @@
 {
   "app": "sticker-studio-pro",
   "version": 4,
-  "exportedAt": 1797448114211,
+  "exportedAt": 1797448118987,
   "state": {
     "version": 4,
-    "docId": "doc_mxqi72yp0ne4",
-    "docTitle": "සිතුෂ සනුල් — Document 1 (Copy)",
+    "docId": "doc_mxqi76pzvara",
+    "docTitle": "Document 1",
     "name": {
       "design": "crest",
       "fieldStyle": "plain",
@@ -1014,7 +1014,7 @@
       "folderUrl": "https://drive.google.com/drive/folders/12e7B7GhduC0ig_LhNoz4qhjTHTqS_RuK?usp=sharing",
       "scriptUrl": "https://script.google.com/macros/s/AKfycbyJBW2XkV-OKVa4wvu3LcMZsG09zcoTM13jIpjV4N_GnINQryukRT_E2LUqZckPhOHL/exec",
       "autoBackup": true,
-      "lastSync": 1797448095858
+      "lastSync": 1797448114836
     },
     "github": {
       "owner": "ravindunidushan57-droid",
@@ -1022,15 +1022,15 @@
       "branch": "main",
       "path": "data/studio-data.json",
       "autoSave": true,
-      "lastSync": 1797448098362
+      "lastSync": 1797448116197
     },
-    "updatedAt": 1797448114211
+    "updatedAt": 1797448118987
   },
   "docs": [
     {
-      "id": "doc_mxqi72yp0ne4",
-      "title": "සිතුෂ සනුල් — Document 1 (Copy)",
-      "updatedAt": 1797448114211,
+      "id": "doc_mxqi76pzvara",
+      "title": "Document 1",
+      "updatedAt": 1797448118594,
       "syncedAt": 0,
       "batchCount": 0,
       "stickerCount": 6,
