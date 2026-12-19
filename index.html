@@ -33,14 +33,15 @@
 
         <div class="top-sep"></div>
 
-        <div class="doc-bar" title="Current Document Name (Auto-saved inside system)">
+        <div class="doc-bar" title="Document Name — නමක් දී Save කළ පසු Auto-save වේ">
           <svg class="doc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
           </svg>
           <input type="text" id="docTitleInput" class="doc-title-in" placeholder="Document Name..." />
-          <button type="button" class="doc-new-btn" data-act="doc-new" title="Start a new document">+ New</button>
+          <button type="button" class="doc-save-btn" id="docSaveBtn" data-act="doc-save" title="Save document with name (enables auto-save)">Save</button>
+          <button type="button" class="doc-new-btn" data-act="doc-new" title="Start a new blank document">+ New</button>
         </div>
-        <span class="save-status" id="saveStatus">✓ Auto-saved</span>
+        <span class="save-status unsaved" id="saveStatus">● Unsaved</span>
       </div>
 
       <div class="top-mid">
@@ -245,7 +246,10 @@
                 </span>
                 <h3>Design Gallery <small>20 styles</small></h3>
               </div>
-              <div class="chips" id="nameCatChips"></div>
+              <div class="inline wrap">
+                <div class="chips" id="nameCatChips"></div>
+                <label class="switch compact" title="Design Gallery පෙන්වන්න / සඟවන්න"><input type="checkbox" id="toggleNameGallery" /><i></i><span>Show</span></label>
+              </div>
             </div>
             <div class="gallery" id="nameGallery"></div>
           </div>
@@ -284,6 +288,24 @@
               <label class="switch"><input type="checkbox" data-bind="name.blank" /><i></i><span>Blank — අතින් ලියන්න (Empty lines)</span></label>
 
               <div class="fields" id="fieldsEditor"></div>
+
+              <div class="two-stu-wrap">
+                <label class="switch"><input type="checkbox" data-bind="name.twoStudents" /><i></i><span>👥 ළමයි දෙන්නෙක්ගේ නම් එක පාර හදන්න (2 Students at Once)</span></label>
+                <div class="two-stu-box" data-if="name.twoStudents:true">
+                  <div class="two-stu-head">
+                    <strong>2nd Student (දෙවන ළමයා)</strong>
+                    <button type="button" class="btn sm" data-act="split-two-students" title="Set 7 + 7 copies to fit both on 1 A4 page">7 + 7 (1 Page)</button>
+                  </div>
+                  <div class="row-2">
+                    <label class="fld"><span>නම (Student 2 Name)</span><input type="text" data-bind="name.student2Name" placeholder="දෙවන ළමයාගේ නම..." /></label>
+                    <label class="fld"><span>Copies (Student 2)</span><input type="number" min="1" max="500" data-bind="name.student2Copies" /></label>
+                  </div>
+                  <div class="row-2">
+                    <label class="fld"><span>පාසල (Optional — හිස් නම් පළමු පාසල ගනී)</span><input type="text" data-bind="name.student2School" placeholder="පාසල..." /></label>
+                    <label class="fld"><span>ශ්‍රේණිය (Optional)</span><input type="text" data-bind="name.student2Grade" placeholder="ශ්‍රේණිය..." /></label>
+                  </div>
+                </div>
+              </div>
 
               <details class="mini-details">
                 <summary>Label words edit කරන්න (නම → Name, Class...)</summary>
@@ -516,6 +538,7 @@
             </div>
             <div class="head-actions">
               <button type="button" class="btn success" data-act="add-subject">+ Add to A4 Sheet</button>
+              <button type="button" class="btn primary" data-act="add-subject-newpage" title="Add Subject Tags starting on a new A4 page (Page 2)">📄 + Add as New Page</button>
             </div>
           </div>
 
@@ -527,7 +550,10 @@
                 </span>
                 <h3>Subject Tag Designs</h3>
               </div>
-              <div class="chips" id="subjCatChips"></div>
+              <div class="inline wrap">
+                <div class="chips" id="subjCatChips"></div>
+                <label class="switch compact" title="Design Gallery පෙන්වන්න / සඟවන්න"><input type="checkbox" id="toggleSubjGallery" /><i></i><span>Show</span></label>
+              </div>
             </div>
             <div class="gallery sj-gallery" id="subjGallery"></div>
           </div>

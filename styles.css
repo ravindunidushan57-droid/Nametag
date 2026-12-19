@@ -176,6 +176,19 @@ a:hover { text-decoration: underline; }
   font-size: 12px !important;
   box-shadow: none !important;
 }
+.doc-save-btn {
+  height: 24px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 7px;
+  background: var(--success);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  transition: all 0.15s;
+}
+.doc-save-btn:hover { filter: brightness(1.08); }
+.doc-save-btn.saved { background: var(--surface-3); color: var(--text-2); }
 .doc-new-btn {
   height: 24px;
   padding: 0 9px;
@@ -197,6 +210,10 @@ a:hover { text-decoration: underline; }
   padding: 3px 9px;
   border-radius: 999px;
   white-space: nowrap;
+}
+.save-status.unsaved {
+  color: var(--amber);
+  background: var(--amber-soft);
 }
 
 .top-mid { display: flex; align-items: center; gap: 8px; }
@@ -560,6 +577,10 @@ input[type="range"] { width: 100%; accent-color: var(--primary); height: 20px; c
 }
 .switch input:checked + i { background: linear-gradient(135deg, var(--primary), var(--primary-2)); }
 .switch input:checked + i::after { transform: translateX(15px); }
+.switch.compact { min-height: 26px; font-size: 11.5px; gap: 6px; }
+.switch.compact i { width: 32px; height: 18px; }
+.switch.compact i::after { width: 13px; height: 13px; top: 2.5px; left: 2.5px; }
+.switch.compact input:checked + i::after { transform: translateX(14px); }
 
 /* Chips & Pills */
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -677,6 +698,18 @@ input[type="range"] { width: 100%; accent-color: var(--primary); height: 20px; c
 
 /* Bank Pick */
 .bank-pick-box { display: flex; flex-direction: column; gap: 9px; padding: 11px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
+
+.two-stu-wrap { display: flex; flex-direction: column; gap: 8px; }
+.two-stu-box {
+  display: flex; flex-direction: column; gap: 9px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  border: 1px solid color-mix(in srgb, var(--primary) 26%, transparent);
+}
+.two-stu-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.two-stu-head strong { font-size: 12px; color: var(--primary); }
+.btn.sm.active-pb { background: var(--primary); color: #fff; border-color: transparent; }
 
 /* Upload */
 .upload {

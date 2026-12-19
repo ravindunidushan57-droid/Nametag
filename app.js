@@ -242,17 +242,19 @@ function defaultState() {
   return {
     version: 4,
     docId: uid('doc'),
-    docTitle: 'සිතුෂ සනුල් — Document 1',
+    docTitle: '',
+    docSaved: false,
     name: {
       design: 'crest', fieldStyle: 'plain', labelLang: 'si', blank: false,
       header: '', headerSize: 15,
       fields: [
-        { key: 'name', si: 'නම', en: 'Name', value: 'සිතුෂ සනුල් ගුණවර්ධන', show: true, size: 19, bold: true },
-        { key: 'school', si: 'පාසල', en: 'School', value: 'ශ්‍රී සුමංගල විදුහල', show: true, size: 16.5, bold: false },
-        { key: 'grade', si: 'ශ්‍රේණිය', en: 'Class', value: '5 ශ්‍රේණිය B', show: true, size: 15.5, bold: false },
+        { key: 'name', si: 'නම', en: 'Name', value: '', show: true, size: 19, bold: true },
+        { key: 'school', si: 'පාසල', en: 'School', value: '', show: true, size: 16.5, bold: false },
+        { key: 'grade', si: 'ශ්‍රේණිය', en: 'Class', value: '', show: true, size: 15.5, bold: false },
         { key: 'subject', si: 'විෂය', en: 'Subject', value: '', show: true, size: 15, bold: false },
       ],
       subjectMode: 'none', bankGrade: '5', bankPick: [], bankQty: {}, perSubject: 1,
+      twoStudents: false, student2Name: '', student2School: '', student2Grade: '', student2Copies: 7,
       copies: 14, w: 3.9, h: 1.5, autoFit: true,
       font: 'abhaya', scale: 100, bold: true, italic: false, underline: false, upper: false, align: 'center', lineH: 1.15,
       textColor: '#0f172a', labelColor: '#334155', useAccent: false, accent: '#4f46e5', mixColors: true, useBg: false, bg: '#ffffff',
@@ -279,7 +281,7 @@ function defaultState() {
     github: { ...detectGitHubRepo(), branch: 'main', path: 'data/studio-data.json', autoSave: true, lastSync: 0 },
   };
 }
-const DEFAULT_VIEW = { tab: 'name', lastCtx: 'name', previewMode: 'live', zoom: 0, dark: false, previewW: 520, bankGrade: '5', nameCat: 'all', subjCat: 'all', subjSearch: '' };
+const DEFAULT_VIEW = { tab: 'name', lastCtx: 'name', previewMode: 'live', zoom: 0, dark: false, previewW: 520, bankGrade: '5', nameCat: 'all', subjCat: 'all', subjSearch: '', showNameGallery: true, showSubjGallery: true };
 
 let state = defaultState();
 let view = { ...DEFAULT_VIEW };
@@ -437,9 +439,9 @@ async function saveActiveDoc() {
   if (idx >= 0) docsCache[idx] = rec;
   else docsCache.unshift(rec);
   docsCache.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-  await DocDB.put(rec);
   renderDocs();
   syncDriveUI();
+  await DocDB.put(rec);
   return rec;
 }
 
@@ -701,21 +703,43 @@ function scheduleGitHubSync() {
   ghTimer = setTimeout(() => { pushToGitHub(true); }, 2800);
 }
 
-function setStatus(t) { $('#saveStatus').textContent = t; }
+function setStatus(t, isUnsaved = false) {
+  const el = $('#saveStatus');
+  if (!el) return;
+  el.textContent = t;
+  el.classList.toggle('unsaved', !!isUnsaved);
+}
+function saveLibraryPrefs() {
+  try {
+    localStorage.setItem(K.STATE, JSON.stringify({
+      version: 4,
+      banks: state.banks,
+      logos: state.logos,
+      students: state.students,
+      print: state.print,
+      drive: state.drive,
+      github: state.github,
+    }));
+  } catch (e) { /* ignore */ }
+}
 function saveSoon() {
   clearTimeout(saveTimer);
-  setStatus('● Saving…');
+  if (!state.docSaved) {
+    setStatus('● Unsaved', true);
+    saveTimer = setTimeout(saveLibraryPrefs, 350);
+    return;
+  }
+  setStatus('● Saving…', false);
   saveTimer = setTimeout(saveNow, 350);
 }
 function saveNow() {
   state.updatedAt = Date.now();
-  try {
-    localStorage.setItem(K.STATE, JSON.stringify(state));
-    setStatus('✓ Auto-saved');
-  } catch (e) {
-    setStatus('⚠ Storage full');
-    toast('⚠ Storage full — saved logos / sheet batches අඩු කරන්න');
+  saveLibraryPrefs();
+  if (!state.docSaved) {
+    setStatus('● Unsaved', true);
+    return;
   }
+  setStatus('✓ Auto-saved', false);
   saveActiveDoc().then(() => {
     scheduleDriveSync();
     scheduleGitHubSync();
@@ -764,20 +788,36 @@ function getNameBankSubjects(grade) {
 }
 
 function nameItems(cfg) {
-  const vals = {};
-  cfg.fields.forEach((f) => { vals[f.key] = cfg.blank ? '' : f.value || ''; });
-  if (cfg.subjectMode === 'bank' && !cfg.blank) {
-    const bank = getNameBankSubjects(cfg.bankGrade);
-    const out = [];
-    bank.forEach((s) => {
-      const q = nameSubjectQty(cfg, s.id);
-      for (let k = 0; k < q; k++) out.push({ ...vals, subject: s.name });
-    });
-    if (out.length) return out;
-    vals.subject = '';
+  const buildForStudent = (vals, copies) => {
+    if (cfg.subjectMode === 'bank' && !cfg.blank) {
+      const bank = getNameBankSubjects(cfg.bankGrade);
+      const out = [];
+      bank.forEach((s) => {
+        const q = nameSubjectQty(cfg, s.id);
+        for (let k = 0; k < q; k++) out.push({ ...vals, subject: s.name });
+      });
+      if (out.length) return out;
+      vals.subject = '';
+    }
+    const n = clamp(parseInt(copies, 10) || 1, 1, 500);
+    return Array.from({ length: n }, () => ({ ...vals }));
+  };
+
+  const vals1 = {};
+  cfg.fields.forEach((f) => { vals1[f.key] = cfg.blank ? '' : f.value || ''; });
+  const list1 = buildForStudent(vals1, cfg.copies);
+
+  if (cfg.twoStudents && !cfg.blank && String(cfg.student2Name || '').trim()) {
+    const vals2 = {
+      ...vals1,
+      name: String(cfg.student2Name || '').trim(),
+      school: String(cfg.student2School || '').trim() || vals1.school || '',
+      grade: String(cfg.student2Grade || '').trim() || vals1.grade || '',
+    };
+    const list2 = buildForStudent(vals2, cfg.student2Copies ?? cfg.copies);
+    return [...list1, ...list2];
   }
-  const n = clamp(parseInt(cfg.copies, 10) || 1, 1, 500);
-  return Array.from({ length: n }, () => ({ ...vals }));
+  return list1;
 }
 
 function subjectItems(cfg) {
@@ -1376,6 +1416,9 @@ function paginate(blocks) {
   newPage();
   blocks.forEach((block) => {
     if (!block.items || !block.items.length) return;
+    if (block.pageBreak && flow.children.length > 0) {
+      newPage();
+    }
     const nodes = block.items.map((it, i) => (block.kind === 'name' ? renderNameSticker(block.cfg, it, i) : renderSubjectTag(block.cfg, it, i)));
     nodes.forEach((n) => measure.appendChild(n));
     if (block.kind === 'name') {
@@ -1429,7 +1472,7 @@ function renderPreview() {
   let blocks = [];
   let label = '';
   if (view.previewMode === 'sheet') {
-    blocks = state.sheet.map((b) => ({ kind: b.kind, cfg: b.cfg, items: b.items }));
+    blocks = state.sheet.map((b) => ({ kind: b.kind, cfg: b.cfg, items: b.items, pageBreak: !!b.pageBreak }));
     label = '🗂️ A4 Sheet';
   } else if (ctx() === 'subject') {
     blocks = [{ kind: 'subject', cfg: state.subject, items: subjectItems(state.subject) }];
@@ -1511,7 +1554,14 @@ function syncDynamic() {
 
 function syncDriveUI() {
   const titleEl = $('#docTitleInput');
-  if (titleEl && titleEl !== document.activeElement) titleEl.value = state.docTitle || 'Untitled Document';
+  if (titleEl && titleEl !== document.activeElement) titleEl.value = state.docTitle || '';
+  const saveBtn = $('#docSaveBtn');
+  if (saveBtn) {
+    saveBtn.textContent = state.docSaved ? '✓ Saved' : '💾 Save';
+    saveBtn.classList.toggle('saved', !!state.docSaved);
+  }
+  if (!state.docSaved) setStatus('● Unsaved', true);
+  else if (!saveTimer) setStatus('✓ Auto-saved', false);
 
   const ghTokEl = $('#ghTokenInput');
   if (ghTokEl && ghTokEl !== document.activeElement && ghTokEl.value !== ghToken) ghTokEl.value = ghToken;
@@ -1758,8 +1808,9 @@ function renderSheet() {
   list.innerHTML = state.sheet.length ? '' : '<div class="empty">A4 Sheet එක හිස්.<br>Name Tags හෝ Subject Tags වල “➕ Add to A4 Sheet” ඔබලා batches එකතු කරන්න.</div>';
   state.sheet.forEach((b, i) => {
     const row = h('div', 'l-item');
-    row.innerHTML = `<div class="l-main"><span class="l-ic">${b.kind === 'name' ? '🏷️' : '📘'}</span><div style="min-width:0"><strong>${esc(b.label)}</strong><small>${b.kind === 'name' ? 'Name tags' : 'Subject tags'} · ${b.items.length} stickers · ${esc(designOf(b.cfg.design).name)}</small></div></div>
+    row.innerHTML = `<div class="l-main"><span class="l-ic">${b.kind === 'name' ? '🏷️' : '📘'}</span><div style="min-width:0"><strong>${esc(b.label)}${b.pageBreak ? ' · 📄 New Page' : ''}</strong><small>${b.kind === 'name' ? 'Name tags' : 'Subject tags'} · ${b.items.length} stickers · ${esc(designOf(b.cfg.design).name)}</small></div></div>
       <div class="l-actions">
+        <button type="button" class="btn sm${b.pageBreak ? ' active-pb' : ''}" data-act="sheet-pagebreak" data-idx="${i}" title="Start this batch on a new A4 page">📄 New Page</button>
         <button type="button" class="btn sm" data-act="sheet-edit" data-idx="${i}" title="Load to editor">✏️ Edit</button>
         <button type="button" class="icon-sm" data-act="sheet-up" data-idx="${i}" title="Move up">↑</button>
         <button type="button" class="icon-sm" data-act="sheet-down" data-idx="${i}" title="Move down">↓</button>
@@ -1828,6 +1879,21 @@ function applyView() {
   document.body.classList.toggle('dark', !!view.dark);
   $('#main').style.setProperty('--pw', `${clamp(view.previewW, 320, 1100)}px`);
   $('#subjSearch').value = view.subjSearch || '';
+
+  const showNG = view.showNameGallery !== false;
+  const showSG = view.showSubjGallery !== false;
+  const ngEl = $('#nameGallery');
+  const ncEl = $('#nameCatChips');
+  const sgEl = $('#subjGallery');
+  const scEl = $('#subjCatChips');
+  if (ngEl) ngEl.classList.toggle('hidden', !showNG);
+  if (ncEl) ncEl.classList.toggle('hidden', !showNG);
+  if (sgEl) sgEl.classList.toggle('hidden', !showSG);
+  if (scEl) scEl.classList.toggle('hidden', !showSG);
+  const tng = $('#toggleNameGallery');
+  const tsg = $('#toggleSubjGallery');
+  if (tng) tng.checked = showNG;
+  if (tsg) tsg.checked = showSG;
 }
 
 function fullRefresh() {
@@ -1896,21 +1962,24 @@ function pickDesign(target, id) {
   toast(`🎨 ${d.name}`);
 }
 
-function addBatch(kind) {
+function addBatch(kind, pageBreak = false) {
   const cfg = clone(state[kind]);
   const items = kind === 'name' ? nameItems(cfg) : subjectItems(cfg);
   if (!items.length) {
     toast(kind === 'subject' ? '📘 අවම වශයෙන් විෂයක් (+) තෝරන්න' : 'Nothing to add');
     return;
   }
-  const label = kind === 'name'
+  let label = kind === 'name'
     ? `${fieldVal(cfg, 'name') || (cfg.blank ? 'Blank tags' : 'Name tags')}${cfg.subjectMode === 'bank' ? ' + subjects' : ''}`
     : `Subjects · ශ්‍රේණිය ${cfg.grade}`;
+  if (kind === 'name' && cfg.twoStudents && String(cfg.student2Name || '').trim()) {
+    label = `${fieldVal(cfg, 'name') || 'Student 1'} & ${String(cfg.student2Name).trim()}`;
+  }
   if (kind === 'name') delete cfg.bankPick;
-  state.sheet.push({ id: uid('b'), kind, label, cfg, items });
+  state.sheet.push({ id: uid('b'), kind, label, cfg, items, pageBreak: !!pageBreak });
   renderSheet();
   commit();
-  toast(`✓ ${items.length} ${kind === 'name' ? 'name tags' : 'subject tags'} A4 Sheet එකට එකතු කළා`);
+  toast(`✓ ${items.length} ${kind === 'name' ? 'name tags' : 'subject tags'} A4 Sheet එකට එකතු කළා${pageBreak ? ' (New Page)' : ''}`);
 }
 
 function saveStudent() {
@@ -1991,6 +2060,7 @@ async function doRestore(file) {
       const def = defaultState();
       state.docId = doc.id || uid('doc');
       state.docTitle = doc.title || 'Restored Document';
+      state.docSaved = true;
       state.name = mergeDeep(def.name, clone(doc.data.name));
       state.subject = mergeDeep(def.subject, clone(doc.data.subject));
       state.sheet = Array.isArray(doc.data.sheet) ? clone(doc.data.sheet) : [];
@@ -1999,6 +2069,7 @@ async function doRestore(file) {
       if (Array.isArray(data.students)) state.students = data.students;
     } else {
       state = mergeDeep(defaultState(), data.state);
+      state.docSaved = true;
     }
     if (Array.isArray(data.docs)) {
       for (const d of data.docs) {
@@ -2112,11 +2183,11 @@ function getExportStickerCSS() {
 *{box-sizing:border-box;margin:0;padding:0;}
 body{background:#fff;color:#0f172a;font-family:'Inter','Noto Sans Sinhala',system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
 .a4-page{position:relative;width:793.7px;height:1122.5px;background:#fff;overflow:hidden;color:#0f172a;}
-.a4-content{position:absolute;overflow:hidden;transform:translate(var(--offx,0mm),var(--offy,0mm));}
+.a4-content{position:absolute;overflow:visible;transform:translate(var(--offx,0mm),var(--offy,0mm));}
 .a4-flow{display:flex;flex-direction:column;align-items:stretch;}
 .a4-sec{display:flex;flex-wrap:wrap;align-content:flex-start;}
-.guides-dashed .st,.guides-dashed .sj{outline:0.25mm dashed #94a3b8;outline-offset:calc(var(--gap,0mm) / 2);}
-.guides-dotted .st,.guides-dotted .sj{outline:0.3mm dotted #64748b;outline-offset:calc(var(--gap,0mm) / 2);}
+.guides-dashed .st,.guides-dashed .sj{outline:0.35mm dashed #64748b;outline-offset:calc(var(--gap,0mm) / 2);}
+.guides-dotted .st,.guides-dotted .sj{outline:0.4mm dotted #475569;outline-offset:calc(var(--gap,0mm) / 2);}
 .st,.sj,.st *,.sj *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
 .st{position:relative;flex:0 0 auto;overflow:hidden;background:#fff;color:#0f172a;}
 .st-panel{position:absolute;inset:0;z-index:1;display:flex;align-items:center;gap:2mm;padding:1.3mm 3mm;overflow:hidden;}
@@ -2575,9 +2646,21 @@ $('#bankNewName').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') { e.preventDefault(); handleAction('bank-add', e.target, e); }
 });
 
+$('#toggleNameGallery').addEventListener('change', (e) => {
+  view.showNameGallery = e.target.checked;
+  applyView();
+  saveView();
+});
+
+$('#toggleSubjGallery').addEventListener('change', (e) => {
+  view.showSubjGallery = e.target.checked;
+  applyView();
+  saveView();
+});
+
 $('#docTitleInput').addEventListener('input', (e) => {
   state.docTitle = e.target.value;
-  saveSoon();
+  if (state.docSaved) saveSoon();
 });
 
 $('#docsSearch').addEventListener('input', (e) => {
@@ -2717,6 +2800,17 @@ function handleAction(act, el, e) {
     case 'add-ctx': addBatch(ctx()); break;
     case 'add-name': addBatch('name'); break;
     case 'add-subject': addBatch('subject'); break;
+    case 'add-subject-newpage':
+      addBatch('subject', true);
+      setPreview('sheet');
+      break;
+    case 'split-two-students':
+      state.name.copies = 7;
+      state.name.student2Copies = 7;
+      syncInputs();
+      commit();
+      toast('👥 7 + 7 = 14 stickers (1 A4 Page)');
+      break;
     case 'save-student': saveStudent(); break;
 
     case 'field-up':
@@ -3029,6 +3123,15 @@ function handleAction(act, el, e) {
       break;
     }
 
+    case 'sheet-pagebreak': {
+      const b = state.sheet[idx];
+      if (!b) break;
+      b.pageBreak = !b.pageBreak;
+      renderSheet();
+      commit();
+      toast(b.pageBreak ? '📄 Starts on a new A4 page' : 'Flowing on previous page');
+      break;
+    }
     case 'sheet-edit': {
       const b = state.sheet[idx];
       if (!b) break;
@@ -3078,30 +3181,43 @@ function handleAction(act, el, e) {
       break;
     }
 
+    case 'doc-save': {
+      const title = String(state.docTitle || '').trim();
+      if (!title) {
+        const inp = $('#docTitleInput');
+        if (inp) { inp.focus(); }
+        toast('📄 කරුණාකර Document එකට නමක් type කරලා Save ඔබන්න');
+        break;
+      }
+      state.docSaved = true;
+      saveNow();
+      toast(`✓ "${title}" saved! මෙතැන් සිට Auto-save වේ`);
+      break;
+    }
     case 'doc-new': {
-      saveActiveDoc().then(() => {
-        const def = defaultState();
-        state.docId = uid('doc');
-        state.docTitle = `Document ${docsCache.length + 1}`;
-        state.name = def.name;
-        state.subject = def.subject;
-        state.sheet = [];
-        state.print = def.print;
-        fullRefresh();
-        pushHistory();
-        saveNow();
-        toast(`📄 New document created`);
-      });
+      if (state.docSaved) saveActiveDoc();
+      const def = defaultState();
+      state.docId = uid('doc');
+      state.docTitle = '';
+      state.docSaved = false;
+      state.name = def.name;
+      state.subject = def.subject;
+      state.sheet = [];
+      fullRefresh();
+      pushHistory();
+      toast('📄 අලුත් හිස් Document එකක් ආරම්භ කළා');
       break;
     }
     case 'doc-save-copy': {
+      const baseTitle = String(state.docTitle || '').trim() || `Document ${docsCache.length + 1}`;
       const copyId = uid('doc');
-      const copyTitle = `${state.docTitle || 'Document'} (Copy)`;
+      const copyTitle = `${baseTitle} (Copy)`;
       const rec = buildDocRecord(copyId, copyTitle);
       docsCache.unshift(rec);
       DocDB.put(rec).then(() => {
         state.docId = copyId;
         state.docTitle = copyTitle;
+        state.docSaved = true;
         renderDocs();
         syncDriveUI();
         saveNow();
@@ -3113,19 +3229,19 @@ function handleAction(act, el, e) {
       const did = el.dataset.docId;
       const doc = docsCache.find((d) => d.id === did);
       if (!doc || !doc.data) break;
-      saveActiveDoc().then(() => {
-        const def = defaultState();
-        state.docId = doc.id;
-        state.docTitle = doc.title;
-        state.name = mergeDeep(def.name, clone(doc.data.name));
-        state.subject = mergeDeep(def.subject, clone(doc.data.subject));
-        state.sheet = Array.isArray(doc.data.sheet) ? clone(doc.data.sheet) : [];
-        state.print = mergeDeep(def.print, clone(doc.data.print));
-        fullRefresh();
-        pushHistory();
-        saveNow();
-        toast(`📂 Opened "${doc.title}"`);
-      });
+      if (state.docSaved) saveActiveDoc();
+      const def = defaultState();
+      state.docId = doc.id;
+      state.docTitle = doc.title;
+      state.docSaved = true;
+      state.name = mergeDeep(def.name, clone(doc.data.name));
+      state.subject = mergeDeep(def.subject, clone(doc.data.subject));
+      state.sheet = Array.isArray(doc.data.sheet) ? clone(doc.data.sheet) : [];
+      state.print = mergeDeep(def.print, clone(doc.data.print));
+      fullRefresh();
+      pushHistory();
+      saveNow();
+      toast(`📂 Opened "${doc.title}"`);
       break;
     }
     case 'doc-export': {
@@ -3153,13 +3269,18 @@ function handleAction(act, el, e) {
             const def = defaultState();
             state.docId = next.id;
             state.docTitle = next.title;
+            state.docSaved = true;
             state.name = mergeDeep(def.name, clone(next.data.name));
             state.subject = mergeDeep(def.subject, clone(next.data.subject));
             state.sheet = Array.isArray(next.data.sheet) ? clone(next.data.sheet) : [];
             state.print = mergeDeep(def.print, clone(next.data.print));
           } else {
+            const def = defaultState();
             state.docId = uid('doc');
-            state.docTitle = 'Document 1';
+            state.docTitle = '';
+            state.docSaved = false;
+            state.name = def.name;
+            state.subject = def.subject;
             state.sheet = [];
           }
           fullRefresh();
@@ -3344,15 +3465,20 @@ async function init() {
   try {
     ghToken = localStorage.getItem(K.GH_TOKEN) || '';
   } catch { ghToken = ''; }
+  // Always start with a fresh blank unsaved document on app launch, preserving saved libraries (banks, students, logos, settings)
+  state = defaultState();
   try {
     const raw = localStorage.getItem(K.STATE);
-    if (raw) state = mergeDeep(defaultState(), JSON.parse(raw));
-  } catch (e) { state = defaultState(); }
-  ['name', 'subject'].forEach((k) => {
-    if (state[k] && (!FONTS[state[k].font] && !String(state[k].font || '').startsWith('cf:'))) {
-      state[k].font = 'abhaya';
+    if (raw) {
+      const prev = JSON.parse(raw);
+      if (prev.banks) state.banks = mergeDeep(state.banks, prev.banks);
+      if (Array.isArray(prev.logos)) state.logos = prev.logos;
+      if (Array.isArray(prev.students)) state.students = prev.students;
+      if (prev.print) state.print = mergeDeep(state.print, prev.print);
+      if (prev.drive) state.drive = mergeDeep(state.drive, prev.drive);
+      if (prev.github) state.github = mergeDeep(state.github, prev.github);
     }
-  });
+  } catch (e) { /* keep defaults */ }
   try {
     const rv = localStorage.getItem(K.VIEW);
     if (rv) view = { ...DEFAULT_VIEW, ...JSON.parse(rv) };
@@ -3362,11 +3488,6 @@ async function init() {
   fillGradeSelects();
   renderEmojiPalette();
   docsCache = (await DocDB.getAll()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-  if (!docsCache.some((d) => d.id === state.docId)) {
-    const rec = buildDocRecord();
-    docsCache.unshift(rec);
-    await DocDB.put(rec);
-  }
   fullRefresh();
   pushHistory();
   fetchGitHubLive(false);
