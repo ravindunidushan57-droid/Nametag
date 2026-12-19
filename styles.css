@@ -2,6 +2,14 @@
    Sticker Studio Pro — 2026 Modern Creative Studio UI
    ========================================================= */
 
+@font-face {
+  font-family: 'FM Emanee';
+  src: url('fonts/FMEmanee%20x.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ---------------- Design Tokens ---------------- */
 :root {
   --bg: #f4f6fb;

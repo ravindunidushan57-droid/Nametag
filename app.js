@@ -55,6 +55,7 @@ function mergeDeep(def, src) {
 const GOOGLE_FONTS_URL = 'https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800&family=Baloo+2:wght@500;700;800&family=Comic+Neue:ital,wght@0,700;1,700&family=Fredoka:wght@500;600;700&family=Gemunu+Libre:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=League+Spartan:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Serif+Sinhala:wght@400;500;600;700;800&family=Nunito:ital,wght@0,600;0,800;1,700&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:ital,wght@0,400;0,600;0,700;1,600&family=Stick+No+Bills:wght@400;500;600;700;800&family=Yaldevi:wght@400;500;600;700&display=swap';
 
 const FONTS = {
+  fm_emanee: { label: 'FM Emanee (Bundled)', css: "'FM Emanee','Abhaya Libre','Noto Sans Sinhala',serif", g: 'si', fm: 'FM Emanee' },
   abhaya: { label: 'Abhaya Libre (Classic Sinhala)', css: "'Abhaya Libre','Noto Sans Sinhala',serif", g: 'si' },
   notosans: { label: 'Noto Sans Sinhala (Modern)', css: "'Noto Sans Sinhala',sans-serif", g: 'si' },
   notoserif: { label: 'Noto Serif Sinhala (Book)', css: "'Noto Serif Sinhala',serif", g: 'si' },
@@ -811,9 +812,177 @@ function makeRibbon(colors, size) {
   return r;
 }
 
-/* ---------------- Text Helper (Unicode Sinhala + English) ---------------- */
-function setStickerText(el, rawText) {
-  el.textContent = String(rawText ?? '');
+/* ---------------- Text Helper (Unicode Sinhala + FM Emanee) ---------------- */
+const UNI_INDEP = {
+  '\u0D85': 'w', '\u0D86': 'wd', '\u0D87': 'we', '\u0D88': 'wE',
+  '\u0D89': 'b', '\u0D8A': 'B', '\u0D8B': 'W', '\u0D8C': 'W!',
+  '\u0D8D': 'R', '\u0D8E': 'RD', '\u0D8F': 'bx', '\u0D90': 'Bx',
+  '\u0D91': 't', '\u0D92': 'ta', '\u0D93': 'ft', '\u0D94': 'T', '\u0D95': '\u00B4', '\u0D96': 'T!',
+  '\u0D82': 'x', '\u0D83': '#',
+};
+const UNI_CONS = {
+  '\u0D9A': 'l', '\u0D9B': 'L', '\u0D9C': '.', '\u0D9D': '>', '\u0D9E': 'X', '\u0D9F': 'Õ',
+  '\u0DA0': 'p', '\u0DA1': 'P', '\u0DA2': 'c', '\u0DA3': 'C', '\u0DA4': '[', '\u0DA5': '{', '\u0DA6': 'J',
+  '\u0DA7': 'g', '\u0DA8': 'G', '\u0DA9': 'v', '\u0DAA': 'V', '\u0DAB': 'K', '\u0DAC': '~',
+  '\u0DAD': ';', '\u0DAE': ':', '\u0DAF': 'o', '\u0DB0': 'O', '\u0DB1': 'k', '\u0DB3': '|',
+  '\u0DB4': 'm', '\u0DB5': 'M', '\u0DB6': 'n', '\u0DB7': 'N', '\u0DB8': 'u', '\u0DB9': 'U',
+  '\u0DBA': 'h', '\u0DBB': 'r', '\u0DBD': ',', '\u0DC0': 'j',
+  '\u0DC1': 'Y', '\u0DC2': 'I', '\u0DC3': 'i', '\u0DC4': 'y', '\u0DC5': '<', '\u0DC6': 'F',
+};
+const FM_HAL_GLYPHS = {
+  '\u0D9B': '\u00C4', '\u0DA0': '\u00C9', '\u0DA1': '\u00CA', '\u0DA2': '\u00FE',
+  '\u0DA7': '\u00DC', '\u0DA8': '\u2039', '\u0DA9': '\u00E2', '\u0DAA': '\u00D9',
+  '\u0DAB': '\u201C', '\u0DAC': '\u00E5', '\u0DB0': '\u00E8', '\u0DB6': '\u00ED',
+  '\u0DB8': '\u00EF', '\u0DB9': '\u00F2', '\u0DBB': '\u00BE', '\u0DC0': '\u00F5',
+  KVA: '\u02C9',
+};
+const FM_I_GLYPHS = {
+  '\u0D9B': ['\u00C5', '\u00C7'], '\u0DA0': ['\u00D1', '\u00D6'], '\u0DA1': ['\u00D4', '\u00C2'],
+  '\u0DA2': ['\u00FD', '\u00F0'], '\u0DA7': ['\u00E1', '\u00E0'], '\u0DA8': ['\u00C0', '\u00C1'],
+  '\u0DA9': ['\u00E4', '\u00E3'], '\u0DAA': ['\u00CE', '\u00D0'], '\u0DAB': ['\u201A', '\u0152'],
+  '\u0DAC': ['\u00E7', '\u00E9'], '\u0DAE': ['\u00D3', '\u00D2'], '\u0DAF': ['\u00C8', '\u00A7'],
+  '\u0DB0': ['\u00EA', '\u00EB'], '\u0DB3': ['\u00A2', '\u00A3'], '\u0DB5': ['\u00DD', '\u00DA'],
+  '\u0DB6': ['\u00EC', '\u00EE'], '\u0DB8': ['\u00F1', '\u00F3'], '\u0DB9': ['\u00F4', '\u00F6'],
+  '\u0DBB': ['\u00DF', '\u00CD'], '\u0DC0': ['\u00FA', '\u00F9'], KVA: ['\u00AF', '\u00B0'],
+};
+const FM_U_SPEC = {
+  '\u0DA4': ['\u00FB', '\u00FC'], '\u0DAF': ['\u00FF', '\u00A5'],
+  '\u0DB3': ['\u00F7', '\u00AA'], '\u0DBD': ['\u00A8', '\u00C6'],
+};
+const FM_U_EQ = new Set(['\u0D9A', '\u0D9C', '\u0D9F', '\u0DA5', '\u0DAD', '\u0DB7', '\u0DBB', '\u0DC1', '\u0DC6']);
+const FM_CONJUNCTS = {
+  '\u0D9A\u0DC2': ['KSHA', '\u00CB'], '\u0D9A\u0DC0': ['KVA', '\u00AE'],
+  '\u0DAD\u0DC0': ['TVA', '\u2026'], '\u0DAD\u0DAE': ['TTHA', '\u2020'],
+  '\u0DB1\u0DAF': ['NDA', '\u2021'], '\u0DB1\u0DB0': ['NDHA', '\u02C6'],
+  '\u0DAF\u0DC0': ['DVA', '\u00B1'],
+};
+
+function unicodeToFM(input) {
+  let out = '';
+  let i = 0;
+  const n = input.length;
+  while (i < n) {
+    let hasRepaya = false;
+    if (input[i] === '\u0DBB' && input[i + 1] === '\u0DCA' && input[i + 2] === '\u200D' && UNI_CONS[input[i + 3]]) {
+      hasRepaya = true;
+      i += 3;
+    }
+    let consKey = input[i];
+    let fmBase = UNI_CONS[consKey];
+    let step = 1;
+    if (fmBase && input[i + 1] === '\u0DCA' && input[i + 2] === '\u200D' && input[i + 3]) {
+      const conj = FM_CONJUNCTS[consKey + input[i + 3]];
+      if (conj) { consKey = conj[0]; fmBase = conj[1]; step = 4; }
+    }
+    if (fmBase) {
+      i += step;
+      let medial = '';
+      if (input[i] === '\u0DCA' && input[i + 1] === '\u200D') {
+        if (input[i + 2] === '\u0DBB') { medial = '%'; i += 3; }
+        else if (input[i + 2] === '\u0DBA') { medial = 'H'; i += 3; }
+        else {
+          if (hasRepaya) out += '\u00BE';
+          out += FM_HAL_GLYPHS[consKey] || (fmBase + 'a');
+          i += 2;
+          continue;
+        }
+      }
+      const sign = input[i] || '';
+      const isSign = (sign >= '\u0DCA' && sign <= '\u0DDF') || sign === '\u0DF2' || sign === '\u0DF3';
+      if (isSign) {
+        i += 1;
+        if (sign === '\u0DCA' && input[i] === '\u200C') i += 1;
+      }
+      const hasTopMark = sign === '\u0DCA' || sign === '\u0DD2' || sign === '\u0DD3' || sign === '\u0DDA';
+      const repPrefix = hasRepaya && hasTopMark ? '\u00BE' : '';
+      const repMark = hasRepaya && !hasTopMark ? '_' : '';
+
+      if (consKey === '\u0DC1' && medial === '%' && sign === '\u0DD3') { out += repPrefix + '\u203A'; continue; }
+      if (consKey === '\u0DAF' && medial === '%' && sign !== '\u0DD2' && sign !== '\u0DD3' && sign !== '\u0DD4' && sign !== '\u0DD6') {
+        const dra = '\u00F8';
+        if (!isSign) out += repPrefix + dra + repMark;
+        else if (sign === '\u0DCA') out += repPrefix + dra + 'a';
+        else if (sign === '\u0DCF') out += repPrefix + dra + repMark + 'd';
+        else if (sign === '\u0DD0') out += repPrefix + dra + repMark + 'e';
+        else if (sign === '\u0DD1') out += repPrefix + dra + repMark + 'E';
+        else if (sign === '\u0DD9') out += repPrefix + 'f' + dra + repMark;
+        else if (sign === '\u0DDA') out += repPrefix + 'f' + dra + 'a';
+        else if (sign === '\u0DDB') out += repPrefix + 'ff' + dra + repMark;
+        else if (sign === '\u0DDC') out += repPrefix + 'f' + dra + repMark + 'd';
+        else if (sign === '\u0DDD') out += repPrefix + 'f' + dra + repMark + 'da';
+        else if (sign === '\u0DDE') out += repPrefix + 'f' + dra + repMark + '!';
+        else out += repPrefix + dra + repMark;
+        continue;
+      }
+      const core = fmBase + medial;
+      if (!isSign) out += repPrefix + core + repMark;
+      else if (sign === '\u0DCA') {
+        if (medial === '') out += repPrefix + (FM_HAL_GLYPHS[consKey] || (fmBase + 'a'));
+        else if (medial === '%') out += repPrefix + (FM_HAL_GLYPHS[consKey] ? FM_HAL_GLYPHS[consKey] + '%' : fmBase + '%a');
+        else out += repPrefix + core + 'a';
+      } else if (sign === '\u0DCF') out += repPrefix + core + repMark + 'd';
+      else if (sign === '\u0DD0') out += repPrefix + (medial === '' && consKey === '\u0DBB' ? '/' : core + 'e') + repMark;
+      else if (sign === '\u0DD1') out += repPrefix + (medial === '' && consKey === '\u0DBB' ? '?' : core + 'E') + repMark;
+      else if (sign === '\u0DD2' || sign === '\u0DD3') {
+        const long = sign === '\u0DD3';
+        if (medial === '') out += repPrefix + (FM_I_GLYPHS[consKey] ? FM_I_GLYPHS[consKey][long ? 1 : 0] : fmBase + (long ? 'S' : 's'));
+        else if (medial === '%') out += repPrefix + (FM_I_GLYPHS[consKey] ? FM_I_GLYPHS[consKey][long ? 1 : 0] + '%' : fmBase + '%' + (long ? 'S' : 's'));
+        else out += repPrefix + core + (long ? 'S' : 's');
+      } else if (sign === '\u0DD4' || sign === '\u0DD6') {
+        const long = sign === '\u0DD6';
+        if (medial === '' && FM_U_SPEC[consKey]) out += repPrefix + FM_U_SPEC[consKey][long ? 1 : 0] + repMark;
+        else if (medial === '%' || (medial === '' && FM_U_EQ.has(consKey))) out += repPrefix + core + (long ? '+' : '=') + repMark;
+        else out += repPrefix + core + (long ? 'Q' : 'q') + repMark;
+      } else if (sign === '\u0DD8') out += repPrefix + core + repMark + 'D';
+      else if (sign === '\u0DF2') out += repPrefix + core + repMark + 'DD';
+      else if (sign === '\u0DD9') out += repPrefix + 'f' + core + repMark;
+      else if (sign === '\u0DDA') {
+        if (medial === '') out += repPrefix + 'f' + (FM_HAL_GLYPHS[consKey] || (fmBase + 'a'));
+        else if (medial === '%') out += repPrefix + 'f' + (FM_HAL_GLYPHS[consKey] ? FM_HAL_GLYPHS[consKey] + '%' : fmBase + '%a');
+        else out += repPrefix + 'f' + core + 'a';
+      } else if (sign === '\u0DDB') out += repPrefix + 'ff' + core + repMark;
+      else if (sign === '\u0DDC') out += repPrefix + 'f' + core + repMark + 'd';
+      else if (sign === '\u0DDD') out += repPrefix + 'f' + core + repMark + 'da';
+      else if (sign === '\u0DDE') out += repPrefix + 'f' + core + repMark + '!';
+      else if (sign === '\u0DDF' || sign === '\u0DF3') out += repPrefix + core + repMark + '!';
+      else out += repPrefix + core + repMark;
+      continue;
+    }
+    if (UNI_INDEP[input[i]]) { out += UNI_INDEP[input[i]]; i += 1; continue; }
+    if (input[i] !== '\u200D' && input[i] !== '\u200C') out += input[i];
+    i += 1;
+  }
+  return out;
+}
+
+function setStickerText(el, rawText, cfg) {
+  el.textContent = '';
+  const text = String(rawText ?? '');
+  if (!text) return;
+  const entry = fontEntry(cfg.font);
+  if (!entry.fm) {
+    el.textContent = text;
+    return;
+  }
+  const latinFont = "'Abhaya Libre','Inter','Noto Sans Sinhala',sans-serif";
+  const parts = text.split(/([\u0D80-\u0DFF\u200D\u200C]+)/);
+  parts.forEach((part) => {
+    if (!part) return;
+    if (/[\u0D80-\u0DFF]/.test(part)) {
+      const sp = document.createElement('span');
+      sp.className = 'fm-seg';
+      sp.style.fontFamily = `'${entry.fm}', 'Abhaya Libre', serif`;
+      sp.style.textTransform = 'none';
+      sp.textContent = unicodeToFM(part);
+      el.appendChild(sp);
+    } else {
+      const sp = document.createElement('span');
+      sp.className = 'latin-seg';
+      sp.style.fontFamily = latinFont;
+      sp.textContent = part;
+      el.appendChild(sp);
+    }
+  });
 }
 
 function applyBoxExtras(el, cfg, a) {
@@ -1862,8 +2031,15 @@ async function fetchUrlAsDataURL(url) {
   }
 }
 
-async function buildEmbeddedFontCSS() {
+async function buildEmbeddedFontCSS(pages) {
   const rules = [];
+  const usesEmanee = Array.isArray(pages) && pages.some((p) => p.innerHTML.includes('FM Emanee'));
+  if (usesEmanee) {
+    const dataUrl = await fetchUrlAsDataURL('fonts/FMEmanee%20x.ttf');
+    if (dataUrl) {
+      rules.push(`@font-face{font-family:'FM Emanee';src:url('${dataUrl.replace(/^data:[^;]*;/, 'data:font/ttf;')}') format('truetype');font-weight:100 900;font-style:normal;}`);
+    }
+  }
   // Embed Google Fonts (.woff2) as base64 data URLs so exported PDF / PNG / JPG / HTML render cleanly offline too
   try {
     const res = await fetch(GOOGLE_FONTS_URL);
@@ -2136,8 +2312,21 @@ async function exportDocument(format) {
       // If native PDF failed unexpectedly, fall through to JS PDF builder
     }
 
-    setDownloadProgress(15, 'Embedding Google Sinhala fonts…');
-    const fontCSS = await buildEmbeddedFontCSS();
+    setDownloadProgress(15, 'Embedding fonts…');
+    const fontCSS = await buildEmbeddedFontCSS(pageEls);
+    const usesEmanee = pageEls.some((p) => p.innerHTML.includes('FM Emanee'));
+    if (usesEmanee && !fontCSS.includes('FM Emanee')) {
+      if (format === 'pdf') {
+        toast('📄 Opening Print → Save as PDF (local file mode)');
+        closeDownloadModal();
+        doPrint();
+        return;
+      }
+      if (format === 'png' || format === 'jpg') {
+        toast('⚠ Direct file:// mode එකේදී FM Emanee PNG/JPG සඳහා Print → Save as PDF හෝ Electron app භාවිතා කරන්න');
+        return;
+      }
+    }
 
     // 2. Standalone Printable HTML
     if (format === 'html') {
@@ -2244,7 +2433,12 @@ function onBound(e) {
     syncInputs();
   }
   if (p === 'name.font' || p === 'subject.font') {
-    renderGalleries();
+    const entry = fontEntry(v);
+    if (entry.fm && document.fonts) {
+      document.fonts.load(`20px "${entry.fm}"`).then(() => { renderGalleries(); queueRender(); });
+    } else {
+      renderGalleries();
+    }
   }
   commit();
 }
