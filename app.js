@@ -256,7 +256,7 @@ function defaultState() {
       copies: 14, w: 3.9, h: 1.5, autoFit: true,
       font: 'abhaya', scale: 100, bold: true, italic: false, underline: false, upper: false, align: 'center', lineH: 1.15,
       textColor: '#0f172a', labelColor: '#334155', useAccent: false, accent: '#4f46e5', mixColors: true, useBg: false, bg: '#ffffff',
-      borderMode: 'auto', shadow: false,
+      borderMode: 'auto', borderWidth: 0, borderRadius: -1, useBorderColor: false, borderColor: '#1e293b', shadow: false,
       image: '', imagePos: 'left', imageSize: 62, imageX: 0, imageY: 0,
       charMode: 'auto', charEmoji: '🦁', charPos: 'auto', charSize: 34, deco: true,
       ribbon: true, ribbonColors: ['#16a34a', '#facc15', '#2563eb'],
@@ -265,7 +265,7 @@ function defaultState() {
       design: 'classic', grade: '5', qty: {}, defaultQty: 1,
       font: 'abhaya', scale: 100, size: 21, bold: true, italic: false, underline: false, upper: false, align: 'center',
       textColor: '#111827', labelColor: '#374151', useAccent: false, accent: '#4f46e5', mixColors: true, useBg: false, bg: '#ffffff',
-      borderMode: 'auto', shadow: false,
+      borderMode: 'auto', borderWidth: 0, borderRadius: -1, useBorderColor: false, borderColor: '#1e293b', shadow: false,
       padX: 4, padY: 1.75, autoPad: true, widthMode: 'auto', fixedW: 2.2, minW: 0.8,
       icons: false, extra: 'none', extraText: '', extraScale: 52, deco: false,
       ribbon: false, ribbonColors: ['#16a34a', '#facc15', '#2563eb'], sheetAlign: 'left',
@@ -985,13 +985,55 @@ function setStickerText(el, rawText, cfg) {
   });
 }
 
-function applyBoxExtras(el, cfg, a) {
+function applyBoxExtras(el, panel, cfg, a, isSubject = false) {
   const m = cfg.borderMode || 'auto';
-  if (m === 'double') el.style.border = `3.5px double ${a}`;
-  else if (m === 'solid') el.style.border = `1.8px solid ${a}`;
-  else if (m === 'thick') el.style.border = `3.5px solid ${a}`;
-  else if (m === 'dashed') el.style.border = `2px dashed ${a}`;
-  if (cfg.shadow) el.style.boxShadow = '0 2px 8px rgba(15, 23, 42, 0.14)';
+  const bw = clamp(num(cfg.borderWidth, 0), 0, 12);
+  const col = cfg.useBorderColor && cfg.borderColor ? cfg.borderColor : a;
+  if (cfg.useBorderColor && cfg.borderColor) el.style.setProperty('--a', col);
+
+  if (m === 'none') {
+    el.style.border = 'none';
+    if (panel) panel.style.border = 'none';
+    if (isSubject) el.style.padding = '0';
+    else if (panel) panel.style.inset = '0';
+  } else if (m === 'auto') {
+    if (bw > 0) {
+      if (el.style.borderTop && el.style.borderTop !== 'none' && !el.style.border) {
+        el.style.borderWidth = `${bw}px`;
+        el.style.borderTopWidth = `${Math.max(bw * 2.5, bw + 4)}px`;
+      } else if (el.style.border && el.style.border !== 'none') {
+        el.style.borderWidth = `${bw}px`;
+      } else if (panel && panel.style.inset && panel.style.inset !== '0' && panel.style.inset !== '0px') {
+        if (isSubject) el.style.padding = `${bw}px`;
+        else panel.style.inset = `${bw}px`;
+      } else {
+        el.style.border = `${bw}px solid ${col}`;
+      }
+    }
+    if (cfg.useBorderColor && el.style.border) el.style.borderColor = col;
+  } else {
+    const w = bw > 0 ? bw : (m === 'double' || m === 'ridge' || m === 'groove' ? 4 : 2);
+    if (m === 'rounded') {
+      el.style.border = `${w}px solid ${col}`;
+      if (num(cfg.borderRadius, -1) < 0) el.style.borderRadius = '14px';
+    } else if (m === 'inset-frame') {
+      el.style.border = `${w}px solid ${col}`;
+      if (panel) {
+        panel.style.outline = `1.5px solid ${col}`;
+        panel.style.outlineOffset = '-4px';
+      }
+    } else {
+      el.style.border = `${w}px ${m} ${col}`;
+    }
+  }
+
+  const br = num(cfg.borderRadius, -1);
+  if (br >= 0) {
+    const r = clamp(br, 0, 32);
+    el.style.borderRadius = `${r}px`;
+    if (panel) panel.style.borderRadius = `${Math.max(0, r - 2)}px`;
+  }
+  if (cfg.shadow) el.style.boxShadow = '0 3px 10px rgba(15, 23, 42, 0.16)';
 }
 
 /* ---------------- Render: Name Sticker ---------------- */
@@ -1012,7 +1054,6 @@ function renderNameSticker(cfg, item, i) {
   st.style.setProperty('--a', a);
   st.style.setProperty('--b', b);
   Object.assign(st.style, d.frame);
-  applyBoxExtras(st, cfg, a);
   st.style.width = `${wIn}in`;
   st.style.height = `${hIn}in`;
   st.style.fontFamily = fontCss(cfg.font);
@@ -1021,6 +1062,7 @@ function renderNameSticker(cfg, item, i) {
   Object.assign(panel.style, d.panel);
   if (!d.panel.inset) panel.style.inset = '0';
   if (cfg.useBg) panel.style.background = cfg.bg;
+  applyBoxExtras(st, panel, cfg, a, false);
   st.appendChild(panel);
 
   if (cfg.ribbon) st.appendChild(makeRibbon(cfg.ribbonColors, Math.round(hIn * 96 * 0.42)));
@@ -1184,7 +1226,6 @@ function renderSubjectTag(cfg, item, i) {
   sj.style.setProperty('--a', a);
   sj.style.setProperty('--b', b);
   Object.assign(sj.style, d.frame);
-  applyBoxExtras(sj, cfg, a);
   sj.style.padding = d.panel.inset || '0';
   sj.style.fontFamily = fontCss(cfg.font);
 
@@ -1192,6 +1233,7 @@ function renderSubjectTag(cfg, item, i) {
   const panel = h('div', 'sj-panel');
   Object.assign(panel.style, panelStyle);
   if (cfg.useBg) panel.style.background = cfg.bg;
+  applyBoxExtras(sj, panel, cfg, a, true);
   const padScale = cfg.autoPad !== false ? clamp(fs / 21, 0.55, 2.2) : 1;
   const pxMm = clamp(num(cfg.padX, 4), 0, 30) * padScale;
   const pyMm = clamp(num(cfg.padY, 1.75), 0, 20) * padScale;
@@ -1433,6 +1475,8 @@ function syncInputs(root = document) {
 function syncDynamic() {
   const c = ctx();
   $$('[data-out]').forEach((el) => { const v = getPath(state, el.dataset.out); el.textContent = v == null ? '' : v; });
+  $$('[data-out-border]').forEach((el) => { const v = num(getPath(state, el.dataset.outBorder), 0); el.textContent = v <= 0 ? 'Auto' : `${v}px`; });
+  $$('[data-out-radius]').forEach((el) => { const v = num(getPath(state, el.dataset.outRadius), -1); el.textContent = v < 0 ? 'Auto' : `${v}px`; });
   $$('[data-cset]').forEach((el) => el.classList.toggle('active', String(getPath(state, `${c}.${el.dataset.cset}`)) === el.dataset.val));
   $$('[data-ctoggle]').forEach((el) => el.classList.toggle('active', !!getPath(state, `${c}.${el.dataset.ctoggle}`)));
   $$('[data-set]').forEach((el) => el.classList.toggle('active', String(getPath(state, el.dataset.set) ?? '') === el.dataset.val));

@@ -339,7 +339,8 @@ body.dark .ic-moon { display: none; }
 .rb-font { width: 168px; }
 .rb-size { width: 64px; text-align: center; }
 .rb-mini { width: 60px; }
-.rb-border-sel { width: 102px; }
+.rb-border-sel { width: 106px; }
+.rb-bwidth-sel { width: 92px; }
 
 .rb-btn {
   height: 28px; min-width: 28px;

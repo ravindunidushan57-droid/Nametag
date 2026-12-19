@@ -147,10 +147,28 @@
         <label class="rb-color" title="Label / secondary text color"><span class="rb-color-a lbl">L</span><input type="color" data-cbind="labelColor" /></label>
         <select class="rb-select rb-border-sel" data-cbind="borderMode" title="Border style">
           <option value="auto">Design Border</option>
-          <option value="double">Double</option>
+          <option value="none">No Border</option>
           <option value="solid">Solid</option>
-          <option value="thick">Thick</option>
+          <option value="double">Double</option>
           <option value="dashed">Dashed</option>
+          <option value="dotted">Dotted</option>
+          <option value="ridge">3D Ridge</option>
+          <option value="groove">3D Groove</option>
+          <option value="inset-frame">Inner Frame</option>
+          <option value="rounded">Rounded</option>
+        </select>
+        <select class="rb-select rb-bwidth-sel" data-cbind="borderWidth" data-num title="Border size / thickness (px)">
+          <option value="0">Border: Auto</option>
+          <option value="1">1 px</option>
+          <option value="1.5">1.5 px</option>
+          <option value="2">2 px</option>
+          <option value="3">3 px</option>
+          <option value="4">4 px</option>
+          <option value="5">5 px</option>
+          <option value="6">6 px</option>
+          <option value="8">8 px</option>
+          <option value="10">10 px</option>
+          <option value="12">12 px</option>
         </select>
         <label class="rb-check" title="Override design accent color"><input type="checkbox" data-cbind="useAccent" /><span>Accent</span></label>
         <input type="color" class="rb-swatch" data-cbind="accent" title="Accent color" />
@@ -460,6 +478,31 @@
                 <label class="switch"><input type="checkbox" data-bind="name.useBg" /><i></i><span>Custom background</span></label>
                 <label class="fld color" data-if="name.useBg:true"><span>Background</span><input type="color" data-bind="name.bg" /></label>
               </div>
+              <div class="divider"></div>
+              <div class="row-auto">
+                <label class="fld"><span>Border style</span>
+                  <select data-bind="name.borderMode">
+                    <option value="auto">Design Border (Auto)</option>
+                    <option value="none">No Border</option>
+                    <option value="solid">Solid (තනි ඉර)</option>
+                    <option value="double">Double (ද්විත්ව ඉර)</option>
+                    <option value="dashed">Dashed (කඩ ඉරි)</option>
+                    <option value="dotted">Dotted (තිත් ඉරි)</option>
+                    <option value="ridge">3D Ridge</option>
+                    <option value="groove">3D Groove</option>
+                    <option value="inset-frame">Inner Frame</option>
+                    <option value="rounded">Rounded Solid</option>
+                  </select>
+                </label>
+                <label class="fld"><span>Border size: <output data-out-border="name.borderWidth"></output></span>
+                  <input type="range" min="0" max="12" step="0.5" data-bind="name.borderWidth" />
+                </label>
+                <label class="fld"><span>Corner roundness: <output data-out-radius="name.borderRadius"></output></span>
+                  <input type="range" min="-1" max="28" step="1" data-bind="name.borderRadius" />
+                </label>
+                <label class="switch"><input type="checkbox" data-bind="name.useBorderColor" /><i></i><span>Border color</span></label>
+                <label class="fld color" data-if="name.useBorderColor:true"><span>Color</span><input type="color" data-bind="name.borderColor" /></label>
+              </div>
             </div>
           </div>
         </div>
@@ -575,6 +618,35 @@
                 <label class="switch"><input type="checkbox" data-bind="subject.mixColors" /><i></i><span>Mix colors</span></label>
                 <label class="switch"><input type="checkbox" data-bind="subject.useBg" /><i></i><span>Custom background</span></label>
                 <label class="fld color" data-if="subject.useBg:true"><span>Background</span><input type="color" data-bind="subject.bg" /></label>
+              </div>
+              <div class="divider"></div>
+              <div class="row-2">
+                <label class="fld"><span>Border style</span>
+                  <select data-bind="subject.borderMode">
+                    <option value="auto">Design Border (Auto)</option>
+                    <option value="none">No Border</option>
+                    <option value="solid">Solid (තනි ඉර)</option>
+                    <option value="double">Double (ද්විත්ව ඉර)</option>
+                    <option value="dashed">Dashed (කඩ ඉරි)</option>
+                    <option value="dotted">Dotted (තිත් ඉරි)</option>
+                    <option value="ridge">3D Ridge</option>
+                    <option value="groove">3D Groove</option>
+                    <option value="inset-frame">Inner Frame</option>
+                    <option value="rounded">Rounded Solid</option>
+                  </select>
+                </label>
+                <label class="fld"><span>Border size: <output data-out-border="subject.borderWidth"></output></span>
+                  <input type="range" min="0" max="12" step="0.5" data-bind="subject.borderWidth" />
+                </label>
+              </div>
+              <div class="row-2">
+                <label class="fld"><span>Corner roundness: <output data-out-radius="subject.borderRadius"></output></span>
+                  <input type="range" min="-1" max="28" step="1" data-bind="subject.borderRadius" />
+                </label>
+                <div class="inline wrap" style="align-items:center">
+                  <label class="switch"><input type="checkbox" data-bind="subject.useBorderColor" /><i></i><span>Border color</span></label>
+                  <input type="color" data-bind="subject.borderColor" data-if="subject.useBorderColor:true" />
+                </div>
               </div>
               <label class="fld"><span>Arrange on A4</span>
                 <select data-bind="subject.sheetAlign">
