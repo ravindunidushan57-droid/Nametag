@@ -53,33 +53,35 @@ function mergeDeep(def, src) {
 
 /* ---------------- Fonts ---------------- */
 const FM_FONTS = [
-  ['fm_abhaya', 'FM Abhaya', 'FM Abhaya'],
-  ['fm_abhaya_bold', 'FM Abhaya Bold', 'FM Abhaya Bold'],
-  ['fm_malithi', 'FM Malithi', 'FM Malithi'],
-  ['fm_bindumathi', 'FM Bindumathi', 'FM Bindumathi'],
-  ['fm_gemunu', 'FM Gemunu', 'FM Gemunu'],
-  ['fm_samantha', 'FM Samantha', 'FM Samantha'],
-  ['fm_arjunn', 'FM Arjunn', 'FM Arjunn'],
-  ['fm_basuru', 'FM Basuru', 'FM Basuru'],
-  ['fm_derana', 'FM Derana', 'FM Derana'],
-  ['fm_emanee', 'FM Emanee', 'FM Emanee'],
-  ['fm_ganganee', 'FM Ganganee', 'FM Ganganee'],
-  ['fm_rajantha', 'FM Rajantha', 'FM Rajantha'],
-  ['fm_rashmee', 'FM Rashmee', 'FM Rashmee'],
-  ['fm_sandhyanee', 'FM Sandhyanee', 'FM Sandhyanee'],
-  ['fm_ajantha_bold', 'FM Ajantha Bold', 'FM Ajantha Bold'],
-  ['fm_buwaneka', 'FM Buwaneka Heavy', 'FM Buwaneka Heavy'],
-  ['fm_econ_bold', 'FM Econ Bold', 'FM Econ Bold'],
-  ['fm_ganaka', 'FM Ganaka Box', 'FM Ganaka Box'],
-  ['fm_geethika', 'FM Geethika Bold', 'FM Geethika Bold'],
-  ['fm_hiruni', 'FM Hiruni Light', 'FM Hiruni Light'],
-  ['fm_latha', 'FM Latha Light', 'FM Latha Light'],
-  ['fm_maduri', 'FM Maduri Thin', 'FM Maduri Thin'],
-  ['fm_praneeth', 'FM Praneeth Bold', 'FM Praneeth Bold'],
-  ['fm_rajasinghe', 'FM Rajasinghe Thin', 'FM Rajasinghe Thin'],
-  ['fm_renuka', 'FM Renuka Bold', 'FM Renuka Bold'],
-  ['fm_rukshika', 'FM Rukshika', 'FM Rukshika'],
+  ['fm_abhaya', 'FM Abhaya', 'FM Abhaya', [{ url: 'fonts/FMAbhaya%20x.ttf', weight: '400' }, { url: 'fonts/FMAbabld%20Bold.ttf', weight: '700 900' }]],
+  ['fm_abhaya_bold', 'FM Abhaya Bold', 'FM Abhaya Bold', [{ url: 'fonts/FMAbabld%20Bold.ttf', weight: '100 900' }]],
+  ['fm_malithi', 'FM Malithi', 'FM Malithi', [{ url: 'fonts/FMMalithi%20x.ttf', weight: '400' }]],
+  ['fm_bindumathi', 'FM Bindumathi', 'FM Bindumathi', [{ url: 'fonts/FMBindumathi%20x.ttf', weight: '400' }]],
+  ['fm_gemunu', 'FM Gemunu', 'FM Gemunu', [{ url: 'fonts/FMGemunu%20x.ttf', weight: '400' }]],
+  ['fm_samantha', 'FM Samantha', 'FM Samantha', [{ url: 'fonts/FMSamantha%20x.ttf', weight: '400' }]],
+  ['fm_arjunn', 'FM Arjunn', 'FM Arjunn', [{ url: 'fonts/FMArjunn%20x.ttf', weight: '400' }]],
+  ['fm_basuru', 'FM Basuru', 'FM Basuru', [{ url: 'fonts/FMBasuru%20x.ttf', weight: '400' }]],
+  ['fm_derana', 'FM Derana', 'FM Derana', [{ url: 'fonts/FMDerana%20x.ttf', weight: '400' }]],
+  ['fm_emanee', 'FM Emanee', 'FM Emanee', [{ url: 'fonts/FMEmanee%20x.ttf', weight: '400' }]],
+  ['fm_ganganee', 'FM Ganganee', 'FM Ganganee', [{ url: 'fonts/FMGanganee%20x.ttf', weight: '400' }]],
+  ['fm_rajantha', 'FM Rajantha', 'FM Rajantha', [{ url: 'fonts/FMRajantha%20x.ttf', weight: '400' }]],
+  ['fm_rashmee', 'FM Rashmee', 'FM Rashmee', [{ url: 'fonts/FMRashmee%20%20x.ttf', weight: '400' }]],
+  ['fm_sandhyanee', 'FM Sandhyanee', 'FM Sandhyanee', [{ url: 'fonts/FMSandhyanee%20x.ttf', weight: '400' }]],
+  ['fm_ajantha_bold', 'FM Ajantha Bold', 'FM Ajantha Bold', [{ url: 'fonts/fmajb_0.ttf', weight: '100 900' }]],
+  ['fm_buwaneka', 'FM Buwaneka Heavy', 'FM Buwaneka Heavy', [{ url: 'fonts/fmbuh_0.ttf', weight: '100 900' }]],
+  ['fm_econ_bold', 'FM Econ Bold', 'FM Econ Bold', [{ url: 'fonts/FMEconbld%20%20Bold.ttf', weight: '100 900' }]],
+  ['fm_ganaka', 'FM Ganaka Box', 'FM Ganaka Box', [{ url: 'fonts/fmgab_0.ttf', weight: '400' }]],
+  ['fm_geethika', 'FM Geethika Bold', 'FM Geethika Bold', [{ url: 'fonts/fmgeb_0.ttf', weight: '100 900' }]],
+  ['fm_hiruni', 'FM Hiruni Light', 'FM Hiruni Light', [{ url: 'fonts/fmhil_0.ttf', weight: '400' }]],
+  ['fm_latha', 'FM Latha Light', 'FM Latha Light', [{ url: 'fonts/fmlal_0.ttf', weight: '400' }]],
+  ['fm_maduri', 'FM Maduri Thin', 'FM Maduri Thin', [{ url: 'fonts/fmmat_0.ttf', weight: '400' }]],
+  ['fm_praneeth', 'FM Praneeth Bold', 'FM Praneeth Bold', [{ url: 'fonts/fmprb_0.ttf', weight: '100 900' }]],
+  ['fm_rajasinghe', 'FM Rajasinghe Thin', 'FM Rajasinghe Thin', [{ url: 'fonts/fmrat_0.ttf', weight: '400' }]],
+  ['fm_renuka', 'FM Renuka Bold', 'FM Renuka Bold', [{ url: 'fonts/fmreb_0.ttf', weight: '100 900' }]],
+  ['fm_rukshika', 'FM Rukshika', 'FM Rukshika', [{ url: 'fonts/fmrukshi_0.ttf', weight: '400' }]],
 ];
+
+const FM_FONT_FILES = Object.fromEntries(FM_FONTS.map(([, , fam, files]) => [fam, files]));
 
 const FONTS = {
   ...Object.fromEntries(FM_FONTS.map(([k, label, fam]) => [k, { label, css: `'${fam}','Abhaya Libre','Noto Sans Sinhala',serif`, g: 'fm', fm: fam }])),
@@ -282,16 +284,16 @@ function defaultState() {
       ],
       subjectMode: 'none', bankGrade: '5', bankPick: [], bankQty: {}, perSubject: 1,
       copies: 14, w: 3.9, h: 1.5, autoFit: true,
-      font: 'fm_abhaya', scale: 100, bold: true, italic: false, underline: false, upper: false, align: 'center', lineH: 1.15,
+      font: 'fm_abhaya', fmDirect: false, scale: 100, bold: true, italic: false, underline: false, upper: false, align: 'center', lineH: 1.15,
       textColor: '#0f172a', labelColor: '#334155', useAccent: false, accent: '#4f46e5', mixColors: true, useBg: false, bg: '#ffffff',
       borderMode: 'auto', shadow: false,
-      image: '', imagePos: 'left', imageSize: 62,
+      image: '', imagePos: 'left', imageSize: 62, imageX: 0, imageY: 0,
       charMode: 'auto', charEmoji: '🦁', charPos: 'auto', charSize: 34, deco: true,
       ribbon: true, ribbonColors: ['#16a34a', '#facc15', '#2563eb'],
     },
     subject: {
       design: 'classic', grade: '5', qty: {}, defaultQty: 1,
-      font: 'fm_abhaya', scale: 100, size: 21, bold: true, italic: false, underline: false, upper: false, align: 'center',
+      font: 'fm_abhaya', fmDirect: false, scale: 100, size: 21, bold: true, italic: false, underline: false, upper: false, align: 'center',
       textColor: '#111827', labelColor: '#374151', useAccent: false, accent: '#4f46e5', mixColors: true, useBg: false, bg: '#ffffff',
       borderMode: 'auto', shadow: false,
       padX: 4, padY: 1.75, autoPad: true, widthMode: 'auto', fixedW: 2.2, minW: 0.8,
@@ -840,12 +842,12 @@ function makeRibbon(colors, size) {
   return r;
 }
 
-/* ---------------- Sinhala Unicode -> FM Converter ---------------- */
+/* ---------------- Sinhala Unicode -> FM Converter (100% Verified against FM TTFs) ---------------- */
 const UNI_INDEP = {
   '\u0D85': 'w', '\u0D86': 'wd', '\u0D87': 'we', '\u0D88': 'wE',
   '\u0D89': 'b', '\u0D8A': 'B', '\u0D8B': 'W', '\u0D8C': 'W!',
   '\u0D8D': 'R', '\u0D8E': 'RD', '\u0D8F': 'bx', '\u0D90': 'Bx',
-  '\u0D91': 't', '\u0D92': 'ta', '\u0D93': 'ft', '\u0D94': 'T', '\u0D95': 'Td', '\u0D96': 'T!',
+  '\u0D91': 't', '\u0D92': 'ta', '\u0D93': 'ft', '\u0D94': 'T', '\u0D95': '\u00B4', '\u0D96': 'T!',
   '\u0D82': 'x', '\u0D83': '#',
 };
 
@@ -859,119 +861,248 @@ const UNI_CONS = {
   '\u0DC1': 'Y', '\u0DC2': 'I', '\u0DC3': 'i', '\u0DC4': 'y', '\u0DC5': '<', '\u0DC6': 'F',
 };
 
+// Precomposed Hal-Kirima (Al-Lakuna) glyphs for round-top consonants in FM fonts
+const FM_HAL_GLYPHS = {
+  '\u0D9B': '\u00C4', // ඛ් (Ä)
+  '\u0DA0': '\u00C9', // ච් (É)
+  '\u0DA1': '\u00CA', // ඡ් (Ê)
+  '\u0DA2': '\u00FE', // ජ් (þ)
+  '\u0DA7': '\u00DC', // ට් (Ü)
+  '\u0DA8': '\u2039', // ඨ් (‹)
+  '\u0DA9': '\u00E2', // ඩ් (â)
+  '\u0DAA': '\u00D9', // ඪ් (Ù)
+  '\u0DAB': '\u201C', // ණ් (“)
+  '\u0DAC': '\u00E5', // ඬ් (å)
+  '\u0DB0': '\u00E8', // ධ් (è)
+  '\u0DB6': '\u00ED', // බ් (í)
+  '\u0DB8': '\u00EF', // ම් (ï)
+  '\u0DB9': '\u00F2', // ඹ් (ò)
+  '\u0DBB': '\u00BE', // ර් (¾)
+  '\u0DC0': '\u00F5', // ව් (õ)
+  KVA: '\u02C9',      // ක්‍ව් (ˉ)
+};
+
+// Precomposed Ispilla (ි) & Diga Ispilla (ී) glyphs — verified directly from FMAbhaya x.ttf
 const FM_I_GLYPHS = {
-  '\u0D9B': ['Ä', 'Ç'], '\u0DA0': ['Ñ', 'Ö'], '\u0DA2': ['ý', 'þ'],
-  '\u0DA7': ['á', 'à'], '\u0DA8': ['À', 'Á'], '\u0DA9': ['ä', 'ã'], '\u0DAC': ['å', 'ç'],
-  '\u0DAB': ['\u201A', '\u0152'], '\u0DAE': ['Ó', 'Ò'], '\u0DAF': ['È', '§'], '\u0DB3': ['¢', '£'],
-  '\u0DB0': ['è', 'é'], '\u0DB6': ['ì', 'î'], '\u0DB8': ['ñ', 'ó'], '\u0DB9': ['ò', 'ô'],
-  '\u0DBB': ['ß', 'Í'], '\u0DC0': ['ú', 'ù'],
+  '\u0D9B': ['\u00C5', '\u00C7'], // ඛි (Å), ඛී (Ç)
+  '\u0DA0': ['\u00D1', '\u00D6'], // චි (Ñ), චී (Ö)
+  '\u0DA1': ['\u00D4', '\u00C2'], // ඡි (Ô), ඡී (Â)
+  '\u0DA2': ['\u00FD', '\u00F0'], // ජි (ý), ජී (ð)
+  '\u0DA7': ['\u00E1', '\u00E0'], // ටි (á), ටී (à)
+  '\u0DA8': ['\u00C0', '\u00C1'], // ඨි (À), ඨී (Á)
+  '\u0DA9': ['\u00E4', '\u00E3'], // ඩි (ä), ඩී (ã)
+  '\u0DAA': ['\u00CE', '\u00D0'], // ඪි (Î), ඪී (Ð)
+  '\u0DAB': ['\u201A', '\u0152'], // ණි (‚), ණී (Œ)
+  '\u0DAC': ['\u00E7', '\u00E9'], // ඬි (ç), ඬී (é)
+  '\u0DAE': ['\u00D3', '\u00D2'], // ථි (Ó), ථී (Ò)
+  '\u0DAF': ['\u00C8', '\u00A7'], // දි (È), දී (§)
+  '\u0DB0': ['\u00EA', '\u00EB'], // ධි (ê), ධී (ë)
+  '\u0DB3': ['\u00A2', '\u00A3'], // ඳි (¢), ඳී (£)
+  '\u0DB5': ['\u00DD', '\u00DA'], // ඵි (Ý), ඵී (Ú)
+  '\u0DB6': ['\u00EC', '\u00EE'], // බි (ì), බී (î)
+  '\u0DB8': ['\u00F1', '\u00F3'], // මි (ñ), මී (ó)
+  '\u0DB9': ['\u00F4', '\u00F6'], // ඹි (ô), ඹී (ö)
+  '\u0DBB': ['\u00DF', '\u00CD'], // රි (ß), රී (Í)
+  '\u0DC0': ['\u00FA', '\u00F9'], // වි (ú), වී (ù)
+  KVA: ['\u00AF', '\u00B0'],      // ක්‍වි (¯), ක්‍වී (°)
 };
 
+// Precomposed Paapilla (ු / ූ) glyphs
 const FM_U_SPEC = {
-  '\u0DAF': ['ÿ', '¥'], '\u0DB3': ['÷', 'ª'], '\u0DBD': ['¨', 'Æ'],
+  '\u0DA4': ['\u00FB', '\u00FC'], // ඤු (û), ඤූ (ü)
+  '\u0DAF': ['\u00FF', '\u00A5'], // දු (ÿ), දූ (¥)
+  '\u0DB3': ['\u00F7', '\u00AA'], // ඳු (÷), ඳූ (ª)
+  '\u0DBD': ['\u00A8', '\u00C6'], // ලු (¨), ලූ (Æ)
 };
 
-const FM_U_EQ = new Set(['\u0D9C', '\u0D9F', '\u0DAD', '\u0DB7', '\u0DBB', '\u0DC1']);
+// Consonants that take curved-tail Paapilla (= / +) instead of square bottom Paapilla (q / Q)
+const FM_U_EQ = new Set(['\u0D9A', '\u0D9C', '\u0D9F', '\u0DA5', '\u0DAD', '\u0DB7', '\u0DBB', '\u0DC1', '\u0DC6']);
 
-function unicodeToFM(input) {
+// Conjunct ligatures (C1 + ් + ZWJ + C2) present in FM fonts
+const FM_CONJUNCTS = {
+  '\u0D9A\u0DC2': ['KSHA', '\u00CB'], // ක්‍ෂ (Ë)
+  '\u0D9A\u0DC0': ['KVA', '\u00AE'],  // ක්‍ව (®)
+  '\u0DAD\u0DC0': ['TVA', '\u2026'],  // ත්‍ව (…)
+  '\u0DAD\u0DAE': ['TTHA', '\u2020'], // ත්‍ථ (†)
+  '\u0DB1\u0DAF': ['NDA', '\u2021'],  // න්‍ද (‡)
+  '\u0DB1\u0DB0': ['NDHA', '\u02C6'], // න්‍ධ (ˆ)
+  '\u0DAF\u0DC0': ['DVA', '\u00B1'],  // ද්‍ව (±)
+};
+
+// FM Renuka Bold (fmreb_0.ttf) & FM Rukshika (fmrukshi_0.ttf) have swapped s/S, broken a/q, and un-looped outlines on some precomposed slots
+const QUIRKY_FM_KEYS = new Set(['fm_renuka', 'fm_rukshika']);
+const QUIRKY_SAFE_I = new Set(['\u0DA1', '\u0DA8', '\u0DAA', '\u0DAB', '\u0DAE', '\u0DAF', '\u0DB3', '\u0DB5', '\u0DBB', 'KVA']);
+const QUIRKY_SAFE_HAL = new Set(['\u0DA1', '\u0DA2', '\u0DAB', '\u0DBB']);
+
+function unicodeToFM(input, fontKey = '') {
+  const quirky = QUIRKY_FM_KEYS.has(fontKey);
+  const HAL = quirky ? 'A' : 'a';
+  const I_SHORT = quirky ? 'S' : 's';
+  const I_LONG = quirky ? 's' : 'S';
+  const U_SQ = quirky ? '=' : 'q';
+  const U_SQ_LONG = 'Q';
+
+  const halFor = (consKey, fmBase) => {
+    if (FM_HAL_GLYPHS[consKey] && (!quirky || QUIRKY_SAFE_HAL.has(consKey))) {
+      return FM_HAL_GLYPHS[consKey];
+    }
+    return fmBase + HAL;
+  };
+  const iFor = (consKey, fmBase, long) => {
+    if (FM_I_GLYPHS[consKey] && (!quirky || QUIRKY_SAFE_I.has(consKey))) {
+      return FM_I_GLYPHS[consKey][long ? 1 : 0];
+    }
+    return fmBase + (long ? I_LONG : I_SHORT);
+  };
+
   let out = '';
   let i = 0;
   const n = input.length;
+
   while (i < n) {
-    // 1. Repaya: ර + ් + ZWJ + consonant -> ¾
+    // 1. Repaya: ර + ් + ZWJ + consonant
+    let hasRepaya = false;
     if (input[i] === '\u0DBB' && input[i + 1] === '\u0DCA' && input[i + 2] === '\u200D' && UNI_CONS[input[i + 3]]) {
-      out += '¾';
+      hasRepaya = true;
       i += 3;
-      continue;
     }
 
-    // 2. Consonant (or ක්‍ෂ ligature)
+    // 2. Consonant (or conjunct ligature C1 + ් + ZWJ + C2)
     let consKey = input[i];
     let fmBase = UNI_CONS[consKey];
     let step = 1;
-    if (consKey === '\u0D9A' && input.slice(i, i + 4) === '\u0D9A\u0DCA\u200D\u0DC2') {
-      consKey = 'KSHA';
-      fmBase = 'Ë';
-      step = 4;
+    if (fmBase && input[i + 1] === '\u0DCA' && input[i + 2] === '\u200D' && input[i + 3]) {
+      const conj = FM_CONJUNCTS[consKey + input[i + 3]];
+      if (conj) {
+        consKey = conj[0];
+        fmBase = conj[1];
+        step = 4;
+      }
     }
 
     if (fmBase) {
       i += step;
-      // Optional rakaransaya / yansaya
+      // Optional rakaransaya (්‍ර) or yansaya (්‍ය), or touching consonant
       let medial = '';
       if (input[i] === '\u0DCA' && input[i + 1] === '\u200D') {
-        if (input[i + 2] === '\u0DBB') { medial = '%'; i += 3; }
-        else if (input[i + 2] === '\u0DBA') { medial = 'H'; i += 3; }
-        else {
-          // Stray ZWJ after hal-kirima (touching consonant)
-          out += fmBase + 'a';
+        if (input[i + 2] === '\u0DBB') {
+          medial = '%';
+          i += 3;
+        } else if (input[i + 2] === '\u0DBA') {
+          medial = 'H';
+          i += 3;
+        } else {
+          // Touching consonant without dedicated ligature: emit clean hal-form and continue to next consonant
+          if (hasRepaya) out += '\u00BE';
+          out += halFor(consKey, fmBase);
           i += 2;
           continue;
         }
       }
 
-      const sign = input[i] || '';
+      let sign = input[i] || '';
       const isSign = (sign >= '\u0DCA' && sign <= '\u0DDF') || sign === '\u0DF2' || sign === '\u0DF3';
-      if (isSign) i += 1;
+      if (isSign) {
+        i += 1;
+        // Skip optional ZWNJ immediately after hal-kirima (e.g. ර + ් + ZWNJ + ධ)
+        if (sign === '\u0DCA' && input[i] === '\u200C') i += 1;
+      }
+
+      // If repaya precedes a syllable that already has a top mark (ි, ී, ්, ේ), use ර් (¾) before the syllable so marks never collide
+      const hasTopMark = sign === '\u0DCA' || sign === '\u0DD2' || sign === '\u0DD3' || sign === '\u0DDA';
+      const repPrefix = hasRepaya && hasTopMark ? '\u00BE' : '';
+      const repMark = hasRepaya && !hasTopMark ? '_' : '';
+
+      // Special dedicated glyphs: ශ්‍රී (›) and ද්‍ර (ø)
+      if (consKey === '\u0DC1' && medial === '%' && sign === '\u0DD3') {
+        out += repPrefix + '\u203A';
+        continue;
+      }
+      if (consKey === '\u0DAF' && medial === '%' && sign !== '\u0DD2' && sign !== '\u0DD3' && sign !== '\u0DD4' && sign !== '\u0DD6') {
+        const dra = '\u00F8';
+        if (!isSign) out += repPrefix + dra + repMark;
+        else if (sign === '\u0DCA') out += repPrefix + dra + HAL;
+        else if (sign === '\u0DCF') out += repPrefix + dra + repMark + 'd';
+        else if (sign === '\u0DD0') out += repPrefix + dra + repMark + 'e';
+        else if (sign === '\u0DD1') out += repPrefix + dra + repMark + 'E';
+        else if (sign === '\u0DD9') out += repPrefix + 'f' + dra + repMark;
+        else if (sign === '\u0DDA') out += repPrefix + 'f' + dra + HAL;
+        else if (sign === '\u0DDB') out += repPrefix + 'ff' + dra + repMark;
+        else if (sign === '\u0DDC') out += repPrefix + 'f' + dra + repMark + 'd';
+        else if (sign === '\u0DDD') out += repPrefix + 'f' + dra + repMark + 'd' + HAL;
+        else if (sign === '\u0DDE') out += repPrefix + 'f' + dra + repMark + '!';
+        else out += repPrefix + dra + repMark;
+        continue;
+      }
 
       const core = fmBase + medial;
       if (!isSign) {
-        out += core;
+        out += repPrefix + core + repMark;
       } else if (sign === '\u0DCA') {
-        out += core + 'a';
+        if (medial === '') out += repPrefix + halFor(consKey, fmBase);
+        else if (medial === '%') out += repPrefix + (FM_HAL_GLYPHS[consKey] && (!quirky || QUIRKY_SAFE_HAL.has(consKey)) ? FM_HAL_GLYPHS[consKey] + '%' : fmBase + '%' + HAL);
+        else out += repPrefix + core + HAL;
       } else if (sign === '\u0DCF') {
-        out += core + 'd';
+        out += repPrefix + core + repMark + 'd';
       } else if (sign === '\u0DD0') {
-        if (medial === '' && consKey === '\u0DBB') out += '/';
-        else if (medial === '' && consKey === '\u0DB3') out += '\u2021';
-        else out += core + 'e';
+        if (medial === '' && consKey === '\u0DBB') out += repPrefix + '/' + repMark;
+        else out += repPrefix + core + repMark + 'e';
       } else if (sign === '\u0DD1') {
-        if (medial === '' && consKey === '\u0DBB') out += '?';
-        else if (medial === '' && consKey === '\u0DB3') out += '\u02C6';
-        else out += core + 'E';
+        if (medial === '' && consKey === '\u0DBB') out += repPrefix + '?' + repMark;
+        else out += repPrefix + core + repMark + 'E';
       } else if (sign === '\u0DD2' || sign === '\u0DD3') {
         const long = sign === '\u0DD3';
-        if (medial === '' && FM_I_GLYPHS[consKey]) {
-          out += FM_I_GLYPHS[consKey][long ? 1 : 0];
+        if (medial === '') {
+          out += repPrefix + iFor(consKey, fmBase, long);
+        } else if (medial === '%') {
+          if (FM_I_GLYPHS[consKey] && (!quirky || QUIRKY_SAFE_I.has(consKey))) {
+            out += repPrefix + FM_I_GLYPHS[consKey][long ? 1 : 0] + '%';
+          } else {
+            out += repPrefix + fmBase + '%' + (long ? I_LONG : I_SHORT);
+          }
         } else {
-          out += core + (long ? 'S' : 's');
+          out += repPrefix + core + (long ? I_LONG : I_SHORT);
         }
       } else if (sign === '\u0DD4' || sign === '\u0DD6') {
         const long = sign === '\u0DD6';
         if (medial === '' && FM_U_SPEC[consKey]) {
-          out += FM_U_SPEC[consKey][long ? 1 : 0];
+          out += repPrefix + FM_U_SPEC[consKey][long ? 1 : 0] + repMark;
         } else if (medial === '%' || (medial === '' && FM_U_EQ.has(consKey))) {
-          out += core + (long ? '+' : '=');
+          out += repPrefix + core + (long ? '+' : '=') + repMark;
         } else {
-          out += core + (long ? 'Q' : 'q');
+          out += repPrefix + core + (long ? U_SQ_LONG : U_SQ) + repMark;
         }
       } else if (sign === '\u0DD8') {
-        out += core + 'D';
+        out += repPrefix + core + repMark + 'D';
       } else if (sign === '\u0DF2') {
-        out += core + 'DD';
+        out += repPrefix + core + repMark + 'DD';
       } else if (sign === '\u0DD9') {
-        out += 'f' + core;
+        out += repPrefix + 'f' + core + repMark;
       } else if (sign === '\u0DDA') {
-        out += 'f' + core + 'a';
+        if (medial === '') out += repPrefix + 'f' + halFor(consKey, fmBase);
+        else if (medial === '%') out += repPrefix + 'f' + (FM_HAL_GLYPHS[consKey] && (!quirky || QUIRKY_SAFE_HAL.has(consKey)) ? FM_HAL_GLYPHS[consKey] + '%' : fmBase + '%' + HAL);
+        else out += repPrefix + 'f' + core + HAL;
       } else if (sign === '\u0DDB') {
-        out += 'ff' + core;
+        out += repPrefix + 'ff' + core + repMark;
       } else if (sign === '\u0DDC') {
-        out += 'f' + core + 'd';
+        out += repPrefix + 'f' + core + repMark + 'd';
       } else if (sign === '\u0DDD') {
-        out += 'f' + core + 'da';
+        out += repPrefix + 'f' + core + repMark + 'd' + HAL;
       } else if (sign === '\u0DDE') {
-        out += 'f' + core + '!';
+        out += repPrefix + 'f' + core + repMark + '!';
       } else if (sign === '\u0DDF' || sign === '\u0DF3') {
-        out += core + '!';
+        out += repPrefix + core + repMark + '!';
       } else {
-        out += core;
+        out += repPrefix + core + repMark;
       }
       continue;
     }
 
     // 3. Independent vowels / anusvara / visarga
     if (UNI_INDEP[input[i]]) {
-      out += UNI_INDEP[input[i]];
+      let ind = UNI_INDEP[input[i]];
+      if (quirky && ind === 'ta') ind = 'tA';
+      out += ind;
       i += 1;
       continue;
     }
@@ -992,8 +1123,18 @@ function setStickerText(el, rawText, cfg) {
     el.textContent = text;
     return;
   }
+  // Direct FM Keyboard mode: pass raw legacy keystrokes directly to the FM font
+  if (cfg.fmDirect && !/[\u0D80-\u0DFF]/.test(text)) {
+    const sp = document.createElement('span');
+    sp.className = 'fm-seg';
+    sp.style.fontFamily = `'${entry.fm}', 'Abhaya Libre', serif`;
+    sp.style.textTransform = 'none';
+    sp.textContent = text;
+    el.appendChild(sp);
+    return;
+  }
   const latinFont = "'Abhaya Libre','Inter','Noto Sans Sinhala',sans-serif";
-  const parts = text.split(/([\u0D80-\u0DFF\u200D]+)/);
+  const parts = text.split(/([\u0D80-\u0DFF\u200D\u200C]+)/);
   parts.forEach((part) => {
     if (!part) return;
     if (/[\u0D80-\u0DFF]/.test(part)) {
@@ -1001,7 +1142,7 @@ function setStickerText(el, rawText, cfg) {
       sp.className = 'fm-seg';
       sp.style.fontFamily = `'${entry.fm}', 'Abhaya Libre', serif`;
       sp.style.textTransform = 'none';
-      sp.textContent = unicodeToFM(part);
+      sp.textContent = unicodeToFM(part, cfg.font);
       el.appendChild(sp);
     } else {
       const sp = document.createElement('span');
@@ -1023,6 +1164,13 @@ function applyBoxExtras(el, cfg, a) {
 }
 
 /* ---------------- Render: Name Sticker ---------------- */
+function logoTransform(pos, x, y) {
+  const ix = Math.round(num(x, 0));
+  const iy = Math.round(num(y, 0));
+  if (pos === 'free') return `translate(calc(-50% + ${ix}px), calc(-50% + ${iy}px))`;
+  return ix || iy ? `translate(${ix}px, ${iy}px)` : '';
+}
+
 function renderNameSticker(cfg, item, i) {
   const d = designOf(cfg.design);
   const [a, b] = accentFor(d, cfg, i);
@@ -1076,12 +1224,20 @@ function renderNameSticker(cfg, item, i) {
   // Image
   let imgEl = null;
   if (cfg.image && cfg.imagePos !== 'none') {
-    imgEl = h('img', cfg.imagePos === 'watermark' ? 'st-watermark' : 'st-img');
+    const pos = cfg.imagePos || 'left';
+    imgEl = h('img', pos === 'watermark' ? 'st-watermark' : pos === 'free' ? 'st-img-free' : 'st-img');
     imgEl.src = cfg.image;
     imgEl.alt = '';
-    const s = cfg.imagePos === 'watermark' ? Math.round(hIn * 96 * 0.82) : clamp(num(cfg.imageSize, 62), 14, 200);
+    imgEl.draggable = false;
+    imgEl.dataset.logoImg = '1';
+    imgEl.dataset.logoPos = pos;
+    const s = pos === 'watermark'
+      ? Math.round(clamp(num(cfg.imageSize, 62), 16, 200) * 1.55)
+      : clamp(num(cfg.imageSize, 62), 14, 200);
     imgEl.style.width = `${s}px`;
     imgEl.style.height = `${s}px`;
+    const tf = logoTransform(pos, cfg.imageX, cfg.imageY);
+    if (tf) imgEl.style.transform = tf;
   }
 
   // Body
@@ -1180,6 +1336,7 @@ function renderNameSticker(cfg, item, i) {
   if (imgEl && cfg.imagePos === 'left') panel.appendChild(imgEl);
   panel.appendChild(body);
   if (imgEl && cfg.imagePos === 'right') panel.appendChild(imgEl);
+  if (imgEl && cfg.imagePos === 'free') st.appendChild(imgEl);
   panel.style.paddingLeft = `calc(3mm + ${reserveL}px)`;
   panel.style.paddingRight = `calc(3mm + ${reserveR}px)`;
   return st;
@@ -1408,6 +1565,8 @@ function renderPreview() {
     blocks = [{ kind: 'name', cfg: state.name, items: nameItems(state.name) }];
     label = '🏷️ Name Tags · Live';
   }
+  const vp = $('#viewport');
+  if (vp) vp.classList.toggle('live-name', view.previewMode === 'live' && ctx() === 'name');
   const r = paginate(blocks);
   $('#previewMeta').textContent = `${label} — ${r.stickerCount} sticker${r.stickerCount === 1 ? '' : 's'} · ${r.pageCount} A4 page${r.pageCount === 1 ? '' : 's'}`;
   $('#zoomVal').textContent = view.zoom > 0 ? `${Math.round(view.zoom * 100)}%` : `Fit ${Math.round(currentZoom() * 100)}%`;
@@ -1471,6 +1630,8 @@ function syncDynamic() {
   $('#subjSummary').textContent = `${total} tags selected`;
   const nbTotal = getNameBankSubjects(state.name.bankGrade).reduce((sum, s) => sum + nameSubjectQty(state.name, s.id), 0);
   $('#nameSubjSummary').textContent = `${nbTotal} selected`;
+  const fmBadge = $('#fmModeWrap');
+  if (fmBadge) fmBadge.classList.toggle('hidden', !isFMKey(state[c].font));
   syncDriveUI();
   syncUndo();
 }
@@ -1897,20 +2058,35 @@ function bulkRows() {
 }
 
 function convertFM(input) {
-  const MAP2 = { wE: 'ඈ', we: 'ඇ', wd: 'ආ', 'W!': 'ඌ', ta: 'ඒ', Td: 'ඕ', 'T!': 'ඖ', ft: 'ඓ', RD: 'ෲ', DD: 'ෲ' };
+  const MAP2 = { wE: 'ඈ', we: 'ඇ', wd: 'ආ', 'W!': 'ඌ', ta: 'ඒ', tA: 'ඒ', Td: 'ඕ', 'T!': 'ඖ', ft: 'ඓ', RD: 'ෲ', DD: 'ෲ' };
   const MAP1 = {
-    '‚': 'ණි', '\u0152': 'ණී', 'ú': 'වි', 'ù': 'වී', 'ß': 'රි', 'Í': 'රී',
-    'ÿ': 'දු', '¥': 'දූ', 'È': 'දි', '§': 'දී',
-    '÷': 'ඳු', 'ª': 'ඳූ', '¢': 'ඳි', '£': 'ඳී', '\u2021': 'ඳැ', '\u02C6': 'ඳෑ',
-    'ñ': 'මි', 'ó': 'මී', 'ò': 'ඹි', 'ô': 'ඹී',
-    'Ñ': 'චි', 'Ö': 'චී', 'ý': 'ජි', 'þ': 'ජී', 'ð': 'ජි',
-    'á': 'ටි', 'à': 'ටී', 'À': 'ඨි', 'Á': 'ඨී',
-    'ä': 'ඩි', 'ã': 'ඩී', 'å': 'ඬි', 'ç': 'ඬී',
-    'Ó': 'ථි', 'Ò': 'ථී', 'è': 'ධි', 'é': 'ධී',
-    'ì': 'බි', 'î': 'බී', 'Ä': 'ඛි', 'Ç': 'ඛී',
-    '¨': 'ලු', 'Æ': 'ලූ', '\u2030': 'ලි', '\u203A': 'ශ්‍රී',
-    'Ë': 'ක්‍ෂ', '/': 'රැ', '?': 'රෑ', 'Õ': 'ඟ', 'J': 'ඦ', 'R': 'ඍ',
-    '¾': 'ර්', H: '්‍ය', '%': '්‍ර',
+    '\u00B4': 'ඕ',
+    '\u00C4': 'ඛ්', '\u00C5': 'ඛි', '\u00C7': 'ඛී',
+    '\u00C9': 'ච්', '\u00D1': 'චි', '\u00D6': 'චී',
+    '\u00CA': 'ඡ්', '\u00D4': 'ඡි', '\u00C2': 'ඡී',
+    '\u00FE': 'ජ්', '\u00FD': 'ජි', '\u00F0': 'ජී',
+    '\u00DC': 'ට්', '\u00E1': 'ටි', '\u00E0': 'ටී',
+    '\u2039': 'ඨ්', '\u00C0': 'ඨි', '\u00C1': 'ඨී',
+    '\u00E2': 'ඩ්', '\u00E4': 'ඩි', '\u00E3': 'ඩී',
+    '\u00D9': 'ඪ්', '\u00CE': 'ඪි', '\u00D0': 'ඪී',
+    '\u201C': 'ණ්', '\u201A': 'ණි', '\u0152': 'ණී',
+    '\u00E5': 'ඬ්', '\u00E7': 'ඬි', '\u00E9': 'ඬී',
+    '\u00D3': 'ථි', '\u00D2': 'ථී',
+    '\u00C8': 'දි', '\u00A7': 'දී', '\u00FF': 'දු', '\u00A5': 'දූ', '\u00F8': 'ද්‍ර', '\u00B1': 'ද්‍ව',
+    '\u00E8': 'ධ්', '\u00EA': 'ධි', '\u00EB': 'ධී',
+    '\u00A2': 'ඳි', '\u00A3': 'ඳී', '\u00F7': 'ඳු', '\u00AA': 'ඳූ',
+    '\u00DD': 'ඵි', '\u00DA': 'ඵී',
+    '\u00ED': 'බ්', '\u00EC': 'බි', '\u00EE': 'බී',
+    '\u00EF': 'ම්', '\u00F1': 'මි', '\u00F3': 'මී',
+    '\u00F2': 'ඹ්', '\u00F4': 'ඹි', '\u00F6': 'ඹී',
+    '\u00BE': 'ර්', '\u00DF': 'රි', '\u00CD': 'රී', '/': 'රැ', '?': 'රෑ',
+    '\u00A8': 'ලු', '\u00C6': 'ලූ',
+    '\u00F5': 'ව්', '\u00FA': 'වි', '\u00F9': 'වී',
+    '\u00FB': 'ඤු', '\u00FC': 'ඤූ',
+    '\u203A': 'ශ්‍රී', '\u00CB': 'ක්‍ෂ', '\u00AE': 'ක්‍ව', '\u00AF': 'ක්‍වි', '\u00B0': 'ක්‍වී', '\u02C9': 'ක්‍ව්',
+    '\u2026': 'ත්‍ව', '\u2020': 'ත්‍ථ', '\u2021': 'න්‍ද', '\u02C6': 'න්‍ධ',
+    '\u00D5': 'ඟ', J: 'ඦ', R: 'ඍ',
+    H: '\u0DCA\u200D\u0DBA', '%': '\u0DCA\u200D\u0DBB', _: '\uE001',
     w: 'අ', b: 'ඉ', B: 'ඊ', W: 'උ', t: 'එ', T: 'ඔ',
     l: 'ක', L: 'ඛ', '.': 'ග', '>': 'ඝ', X: 'ඞ', '`': 'ඟ', p: 'ච', P: 'ඡ', c: 'ජ', C: 'ඣ', '[': 'ඤ', '{': 'ඥ',
     g: 'ට', G: 'ඨ', v: 'ඩ', V: 'ඪ', K: 'ණ', '~': 'ඬ', ';': 'ත', ':': 'ථ', o: 'ද', O: 'ධ', '|': 'ඳ', k: 'න',
@@ -1926,6 +2102,9 @@ function convertFM(input) {
     const ch = input[i];
     out += MAP1[ch] !== undefined ? MAP1[ch] : ch;
   }
+  // Convert repaya marker (\uE001) after consonant into ර + ් + ZWJ before consonant
+  out = out.replace(/([\u0D9A-\u0DC6](?:\u0DCA\u200D[\u0DBA\u0DBB])?)\uE001/g, '\u0DBB\u0DCA\u200D$1');
+  // Convert kombuwa (\uE000) before consonant + trailing sign
   out = out.replace(/\uE000(\uE000)?([\u0D9A-\u0DC6](?:\u0DCA\u200D[\u0DBA\u0DBB])?)(\u0DCF\u0DCA|\u0DCA|\u0DCF|\u0DDF)?/g, (m, dbl, cons, sign) => {
     if (dbl) return `${cons}\u0DDB${sign || ''}`;
     if (!sign) return `${cons}\u0DD9`;
@@ -1934,7 +2113,7 @@ function convertFM(input) {
     if (sign === '\u0DCF') return `${cons}\u0DDC`;
     return `${cons}\u0DDE`;
   });
-  return out.replace(/\uE000/g, '\u0DD9');
+  return out.replace(/\uE000/g, '\u0DD9').replace(/\uE001/g, '');
 }
 
 function readImageFile(file, max = 520) {
@@ -1992,9 +2171,10 @@ function doBackup() {
 async function doRestore(file) {
   try {
     const data = JSON.parse(await file.text());
-    if (!data.state && !data.document) throw new Error('bad');
-    if (data.document && data.document.data) {
-      const doc = data.document;
+    const docRecord = data.document && data.document.data ? data.document : (data.data && data.data.name ? data : null);
+    if (!data.state && !docRecord) throw new Error('bad');
+    if (docRecord) {
+      const doc = docRecord;
       const def = defaultState();
       state.docId = doc.id || uid('doc');
       state.docTitle = doc.title || 'Restored Document';
@@ -2038,6 +2218,410 @@ function doPrint() {
   setTimeout(() => window.print(), 60);
 }
 
+/* ---------------- Document Download Engine (PDF / PNG / JPG / HTML / JSON) ---------------- */
+const fontDataUrlCache = new Map();
+let exportBusy = false;
+let dlModalScope = 'current';
+let dlModalScale = 2.5;
+
+function sanitizeFileName(name, fallback = 'sticker-document') {
+  const clean = String(name || '').trim().replace(/[<>:"/\\|?*\x00-\x1F]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return clean || fallback;
+}
+
+function triggerBlobDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+async function fetchUrlAsDataURL(url) {
+  if (fontDataUrlCache.has(url)) return fontDataUrlCache.get(url);
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const blob = await res.blob();
+    const dataUrl = await new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(fr.result);
+      fr.onerror = reject;
+      fr.readAsDataURL(blob);
+    });
+    fontDataUrlCache.set(url, dataUrl);
+    return dataUrl;
+  } catch {
+    return null;
+  }
+}
+
+function collectUsedFontFamilies(pages) {
+  const fams = new Set();
+  const inspect = (str) => {
+    if (!str) return;
+    Object.keys(FM_FONT_FILES).forEach((fam) => {
+      if (str.includes(fam)) fams.add(fam);
+    });
+    customFonts.forEach((cf) => {
+      if (str.includes(cf.name)) fams.add(cf.name);
+    });
+  };
+  pages.forEach((p) => {
+    inspect(p.innerHTML);
+  });
+  return Array.from(fams);
+}
+
+async function buildEmbeddedFontCSS(pages) {
+  const fams = collectUsedFontFamilies(pages);
+  const rules = [];
+  for (const fam of fams) {
+    if (FM_FONT_FILES[fam]) {
+      for (const spec of FM_FONT_FILES[fam]) {
+        const dataUrl = await fetchUrlAsDataURL(spec.url);
+        if (dataUrl) {
+          rules.push(`@font-face{font-family:'${fam}';src:url('${dataUrl}') format('truetype');font-weight:${spec.weight};font-style:normal;}`);
+        }
+      }
+    } else {
+      const cf = customFonts.find((x) => x.name === fam);
+      if (cf && cf.data) {
+        rules.push(`@font-face{font-family:'${fam}';src:url('${cf.data}');font-weight:100 900;font-style:normal;}`);
+      }
+    }
+  }
+  return rules.join('\n');
+}
+
+function getExportStickerCSS() {
+  return `
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#fff;color:#0f172a;font-family:'Inter','Noto Sans Sinhala',system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+.a4-page{position:relative;width:793.7px;height:1122.5px;background:#fff;overflow:hidden;color:#0f172a;}
+.a4-content{position:absolute;overflow:hidden;transform:translate(var(--offx,0mm),var(--offy,0mm));}
+.a4-flow{display:flex;flex-direction:column;align-items:stretch;}
+.a4-sec{display:flex;flex-wrap:wrap;align-content:flex-start;}
+.guides-dashed .st,.guides-dashed .sj{outline:0.25mm dashed #94a3b8;outline-offset:calc(var(--gap,0mm) / 2);}
+.guides-dotted .st,.guides-dotted .sj{outline:0.3mm dotted #64748b;outline-offset:calc(var(--gap,0mm) / 2);}
+.st,.sj,.st *,.sj *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.st{position:relative;flex:0 0 auto;overflow:hidden;background:#fff;color:#0f172a;}
+.st-panel{position:absolute;inset:0;z-index:1;display:flex;align-items:center;gap:2mm;padding:1.3mm 3mm;overflow:hidden;}
+.st-body{position:relative;z-index:1;flex:1 1 auto;min-width:0;height:100%;overflow:hidden;display:flex;flex-direction:column;justify-content:center;}
+.st-body.pills{gap:1.1mm;}
+.st-body.grid{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);align-content:center;align-items:end;column-gap:1.2mm;row-gap:1mm;}
+.st-line{max-width:100%;white-space:nowrap;overflow:hidden;padding:0.06em 0;}
+.st-header{grid-column:1 / -1;max-width:100%;white-space:nowrap;overflow:hidden;font-weight:800;margin-bottom:0.5mm;padding:0.04em 0;}
+.st-lab{white-space:nowrap;font-weight:700;}
+.st-colon{font-weight:700;}
+.st-val{min-width:0;white-space:nowrap;overflow:hidden;border-bottom:1.3px dotted var(--line,#94a3b8);padding:0.06em 0.8mm 0.15mm;line-height:1.28;}
+.st-body.ls-line .st-val{border-bottom-style:solid;}
+.st-pill{display:flex;align-items:baseline;gap:1.4mm;min-height:1.6em;padding:0.35mm 3mm;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(15,23,42,0.08);white-space:nowrap;overflow:hidden;}
+.st-plab{font-size:0.8em;font-weight:600;}
+.st-deco{position:absolute;z-index:3;line-height:1;pointer-events:none;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;font-style:normal;font-weight:400;white-space:nowrap;}
+.st-ribbon{position:absolute;top:0;left:0;z-index:2;pointer-events:none;}
+.st-img{position:relative;z-index:1;flex:0 0 auto;object-fit:contain;}
+.st-img-free{position:absolute;left:50%;top:50%;z-index:4;object-fit:contain;}
+.st-watermark{position:absolute;inset:0;margin:auto;z-index:0;object-fit:contain;opacity:0.13;}
+.sj{position:relative;display:inline-flex;flex:0 0 auto;width:max-content;max-width:100%;overflow:hidden;background:#fff;color:#0f172a;}
+.sj-panel{position:relative;z-index:1;flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:1.6mm;}
+.sj-text{display:flex;flex-direction:column;flex:0 1 auto;min-width:0;line-height:1.22;}
+.sj-name,.sj-extra{max-width:100%;white-space:nowrap;overflow:hidden;padding:0.06em 0;}
+.sj-icon{flex:0 0 auto;line-height:1;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;font-style:normal;}
+.fm-seg{display:inline;}
+.latin-seg{display:inline;}
+`;
+}
+
+async function renderA4PageToCanvas(pageEl, scale, fontCSS) {
+  const W = Math.round(A4W);
+  const H = Math.round(A4H);
+  const clonePage = pageEl.cloneNode(true);
+  clonePage.style.transform = 'none';
+  clonePage.style.position = 'relative';
+  clonePage.style.width = `${A4W}px`;
+  clonePage.style.height = `${A4H}px`;
+  $$('.no-print,.a4-empty', clonePage).forEach((el) => el.remove());
+
+  // Serialize cloned page as valid XHTML for SVG foreignObject
+  const serializer = new XMLSerializer();
+  const xhtml = serializer.serializeToString(clonePage);
+  const css = `${fontCSS}\n${getExportStickerCSS()}`.replace(/<\/style/gi, '<\\/style');
+  const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+    <foreignObject width="100%" height="100%">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="width:${W}px;height:${H}px;background:#ffffff;overflow:hidden;">
+        <style>${css}</style>
+        ${xhtml}
+      </div>
+    </foreignObject>
+  </svg>`;
+
+  const svgDataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgStr)}`;
+  const img = await new Promise((resolve, reject) => {
+    const im = new Image();
+    im.onload = () => resolve(im);
+    im.onerror = (err) => reject(err);
+    im.src = svgDataUrl;
+  });
+
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(W * scale);
+  canvas.height = Math.round(H * scale);
+  const c2d = canvas.getContext('2d');
+  c2d.fillStyle = '#ffffff';
+  c2d.fillRect(0, 0, canvas.width, canvas.height);
+  c2d.scale(scale, scale);
+  c2d.drawImage(img, 0, 0, W, H);
+  return canvas;
+}
+
+function buildMultiPageA4PDF(jpegPages) {
+  // Pure-JS ISO A4 (595.28 x 841.89 pt) multi-page PDF 1.4 builder (100% offline, zero dependencies)
+  const enc = new TextEncoder();
+  const chunks = [];
+  let offset = 0;
+  const pushStr = (s) => { const b = enc.encode(s); chunks.push(b); offset += b.length; };
+  const pushBytes = (b) => { chunks.push(b); offset += b.length; };
+
+  const offsets = [0]; // obj 0 unused
+  const startObj = (id) => { offsets[id] = offset; pushStr(`${id} 0 obj\n`); };
+  const endObj = () => pushStr('\nendobj\n');
+
+  pushStr('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+
+  const n = jpegPages.length;
+  // Obj 1: Catalog, Obj 2: Pages
+  // For page i (0..n-1): Page = 3 + i*3, Content = 4 + i*3, Image = 5 + i*3
+  const kids = Array.from({ length: n }, (_, i) => `${3 + i * 3} 0 R`).join(' ');
+
+  startObj(1);
+  pushStr('<< /Type /Catalog /Pages 2 0 R >>');
+  endObj();
+
+  startObj(2);
+  pushStr(`<< /Type /Pages /Kids [${kids}] /Count ${n} >>`);
+  endObj();
+
+  const pw = '595.28';
+  const ph = '841.89';
+
+  for (let i = 0; i < n; i++) {
+    const { bytes, width, height } = jpegPages[i];
+    const pageId = 3 + i * 3;
+    const contentId = 4 + i * 3;
+    const imgId = 5 + i * 3;
+
+    startObj(pageId);
+    pushStr(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${contentId} 0 R >>`);
+    endObj();
+
+    const streamStr = `q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q\n`;
+    startObj(contentId);
+    pushStr(`<< /Length ${streamStr.length} >>\nstream\n${streamStr}endstream`);
+    endObj();
+
+    startObj(imgId);
+    pushStr(`<< /Type /XObject /Subtype /Image /Width ${width} /Height ${height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>\nstream\n`);
+    pushBytes(bytes);
+    pushStr('\nendstream');
+    endObj();
+  }
+
+  const xrefOff = offset;
+  const totalObjs = 2 + n * 3 + 1;
+  pushStr(`xref\n0 ${totalObjs}\n0000000000 65535 f \n`);
+  for (let id = 1; id < totalObjs; id++) {
+    pushStr(`${String(offsets[id]).padStart(10, '0')} 00000 n \n`);
+  }
+  pushStr(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefOff}\n%%EOF`);
+
+  return new Blob(chunks, { type: 'application/pdf' });
+}
+
+function setDownloadProgress(pct, label) {
+  const wrap = $('#dlProgressWrap');
+  const bar = $('#dlProgressBar');
+  const txt = $('#dlProgressText');
+  if (!wrap) return;
+  if (pct == null) {
+    wrap.hidden = true;
+    return;
+  }
+  wrap.hidden = false;
+  bar.style.width = `${clamp(pct, 0, 100)}%`;
+  txt.textContent = label || '';
+}
+
+function openDownloadModal(preferredScope) {
+  const modal = $('#downloadModal');
+  if (!modal) return;
+  dlModalScope = preferredScope || (state.sheet.length && view.previewMode === 'sheet' ? 'sheet' : view.previewMode === 'sheet' ? 'sheet' : 'live');
+  updateDownloadModalInfo();
+  setDownloadProgress(null);
+  modal.hidden = false;
+  requestAnimationFrame(() => modal.classList.add('open'));
+}
+
+function closeDownloadModal() {
+  const modal = $('#downloadModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  setTimeout(() => { modal.hidden = true; }, 160);
+}
+
+function updateDownloadModalInfo() {
+  const modal = $('#downloadModal');
+  if (!modal) return;
+  $$('[data-act="dl-scope"]', modal).forEach((b) => b.classList.toggle('active', b.dataset.val === dlModalScope));
+  $$('[data-act="dl-dpi"]', modal).forEach((b) => b.classList.toggle('active', parseFloat(b.dataset.val) === dlModalScale));
+  const sheetCount = state.sheet.reduce((s, b) => s + b.items.length, 0);
+  const liveCount = ctx() === 'subject' ? subjectItems(state.subject).length : nameItems(state.name).length;
+  const scopeInfo = $('#dlScopeMeta');
+  if (scopeInfo) {
+    scopeInfo.textContent = dlModalScope === 'sheet'
+      ? `A4 Sheet (${state.sheet.length} batches · ${sheetCount} stickers)`
+      : `${ctx() === 'subject' ? 'Subject Tags' : 'Name Tags'} Live (${liveCount} stickers)`;
+  }
+  const fnEl = $('#dlFileNameInput');
+  if (fnEl && !fnEl.matches(':focus')) {
+    fnEl.value = sanitizeFileName(state.docTitle || 'Sticker Document');
+  }
+}
+
+async function exportDocument(format) {
+  if (exportBusy) return;
+  const customName = $('#dlFileNameInput')?.value?.trim();
+  const baseName = sanitizeFileName(customName || state.docTitle || 'Sticker-Document');
+
+  // JSON export doesn't require canvas rendering
+  if (format === 'json') {
+    const rec = buildDocRecord();
+    const payload = { app: 'sticker-studio-pro', version: 4, exported: new Date().toISOString(), document: rec };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    triggerBlobDownload(blob, `${baseName}.json`);
+    toast(`⬇ ${baseName}.json downloaded`);
+    closeDownloadModal();
+    return;
+  }
+
+  // Temporarily ensure the requested scope is rendered in #pages
+  const prevMode = view.previewMode;
+  if (dlModalScope === 'sheet' && !state.sheet.length) {
+    toast('⚠ A4 Sheet එක හිස් — පළමුව stickers එකතු කරන්න හෝ Live Preview තෝරන්න');
+    return;
+  }
+  if (view.previewMode !== dlModalScope) {
+    view.previewMode = dlModalScope;
+    renderPreview();
+  } else {
+    renderPreview();
+  }
+
+  const pageEls = $$('#pages .a4-page').filter((p) => !$('.a4-empty', p));
+  if (!pageEls.length) {
+    if (view.previewMode !== prevMode) { view.previewMode = prevMode; renderPreview(); }
+    toast('⚠ Download කරන්න stickers නැහැ');
+    return;
+  }
+
+  exportBusy = true;
+  try {
+    // 1. Electron native vector PDF export
+    if (format === 'pdf' && window.stickerAPI && typeof window.stickerAPI.exportPDF === 'function') {
+      setDownloadProgress(35, 'Generating vector A4 PDF…');
+      await new Promise((r) => setTimeout(r, 80));
+      const res = await window.stickerAPI.exportPDF(`${baseName}.pdf`);
+      setDownloadProgress(null);
+      if (res && res.ok) {
+        toast(`📄 Saved PDF: ${baseName}.pdf`);
+        closeDownloadModal();
+        return;
+      }
+      if (res && res.canceled) return;
+      // If native PDF failed unexpectedly, fall through to JS PDF builder
+    }
+
+    setDownloadProgress(15, 'Embedding FM fonts…');
+    const fontCSS = await buildEmbeddedFontCSS(pageEls);
+
+    // 2. Standalone Printable HTML
+    if (format === 'html') {
+      setDownloadProgress(65, 'Building standalone printable HTML…');
+      const pagesHtml = pageEls.map((p) => {
+        const c = p.cloneNode(true);
+        c.style.transform = 'none';
+        c.style.position = 'relative';
+        $$('.no-print,.a4-empty', c).forEach((x) => x.remove());
+        return c.outerHTML;
+      }).join('\n');
+      const docHtml = `<!DOCTYPE html>
+<html lang="si"><head><meta charset="UTF-8"><title>${esc(baseName)}</title>
+<style>
+${fontCSS}
+${getExportStickerCSS()}
+@page{size:A4 portrait;margin:0;}
+body{background:#e2e8f0;padding:20px;display:flex;flex-direction:column;align-items:center;gap:20px;}
+.a4-page{box-shadow:0 10px 30px rgba(0,0,0,0.2);}
+@media print{body{background:#fff;padding:0;gap:0;}.a4-page{box-shadow:none;break-after:page;page-break-after:always;}.a4-page:last-child{break-after:auto;page-break-after:auto;}}
+</style></head><body>${pagesHtml}</body></html>`;
+      triggerBlobDownload(new Blob([docHtml], { type: 'text/html;charset=utf-8' }), `${baseName}.html`);
+      setDownloadProgress(100, 'Done!');
+      toast(`🌐 ${baseName}.html downloaded`);
+      closeDownloadModal();
+      return;
+    }
+
+    // 3. High-DPI Canvas rendering for PDF / PNG / JPG
+    const jpegPages = [];
+    for (let i = 0; i < pageEls.length; i++) {
+      const pct = Math.round(20 + ((i + 0.5) / pageEls.length) * 65);
+      setDownloadProgress(pct, `Rendering Page ${i + 1} of ${pageEls.length}…`);
+      const canvas = await renderA4PageToCanvas(pageEls[i], dlModalScale, fontCSS);
+
+      if (format === 'png' || format === 'jpg') {
+        const mime = format === 'png' ? 'image/png' : 'image/jpeg';
+        const ext = format === 'png' ? 'png' : 'jpg';
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, mime, 0.95));
+        if (!blob) throw new Error('Canvas export failed');
+        const fname = pageEls.length === 1 ? `${baseName}.${ext}` : `${baseName}-page-${i + 1}.${ext}`;
+        triggerBlobDownload(blob, fname);
+        if (pageEls.length > 1) await new Promise((r) => setTimeout(r, 220));
+      } else if (format === 'pdf') {
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.94));
+        if (!blob) throw new Error('Canvas export failed');
+        const bytes = new Uint8Array(await blob.arrayBuffer());
+        jpegPages.push({ bytes, width: canvas.width, height: canvas.height });
+      }
+    }
+
+    if (format === 'pdf') {
+      setDownloadProgress(92, 'Packaging A4 PDF…');
+      const pdfBlob = buildMultiPageA4PDF(jpegPages);
+      triggerBlobDownload(pdfBlob, `${baseName}.pdf`);
+      toast(`📄 ${baseName}.pdf (${pageEls.length} A4 page${pageEls.length > 1 ? 's' : ''}) downloaded`);
+    } else {
+      toast(`🖼️ ${pageEls.length} ${format.toUpperCase()} image${pageEls.length > 1 ? 's' : ''} downloaded`);
+    }
+    setDownloadProgress(100, 'Complete!');
+    closeDownloadModal();
+  } catch (err) {
+    console.error('Export failed:', err);
+    toast('⚠ Direct export blocked by browser — opening Print / Save as PDF instead');
+    if (format === 'pdf') doPrint();
+  } finally {
+    exportBusy = false;
+    setDownloadProgress(null);
+    if (view.previewMode !== prevMode) {
+      view.previewMode = prevMode;
+      syncDynamic();
+      renderPreview();
+    }
+  }
+}
+
 /* ---------------- Event wiring ---------------- */
 function readInput(el) {
   if (el.type === 'checkbox') return el.checked;
@@ -2062,6 +2646,11 @@ function onBound(e) {
   if (p.startsWith('banks.')) { renderSubjectPicker(); renderNameBankPick(); }
   if (/^name\.fields\.\d+\.(si|en)$/.test(p)) renderFields();
   if (p === 'name.w' || p === 'name.h') syncPreset();
+  if (p === 'name.imagePos') {
+    state.name.imageX = 0;
+    state.name.imageY = 0;
+    syncInputs();
+  }
   if (p === 'name.font' || p === 'subject.font') {
     const entry = fontEntry(v);
     if (entry.fm && document.fonts) {
@@ -2243,6 +2832,22 @@ function handleAction(act, el, e) {
       saveView();
       break;
     case 'backup': doBackup(); break;
+    case 'open-download': openDownloadModal(); break;
+    case 'open-download-sheet': openDownloadModal('sheet'); break;
+    case 'close-download': closeDownloadModal(); break;
+    case 'dl-scope':
+      dlModalScope = el.dataset.val === 'sheet' ? 'sheet' : 'live';
+      updateDownloadModalInfo();
+      break;
+    case 'dl-dpi':
+      dlModalScale = clamp(parseFloat(el.dataset.val) || 2.5, 1.5, 3.5);
+      updateDownloadModalInfo();
+      break;
+    case 'dl-pdf': exportDocument('pdf'); break;
+    case 'dl-png': exportDocument('png'); break;
+    case 'dl-jpg': exportDocument('jpg'); break;
+    case 'dl-html': exportDocument('html'); break;
+    case 'dl-json': exportDocument('json'); break;
     case 'print': doPrint(); break;
     case 'sheet-print':
       if (!state.sheet.length) { toast('A4 Sheet එක හිස්'); break; }
@@ -2310,10 +2915,47 @@ function handleAction(act, el, e) {
 
     case 'img-remove':
       state.name.image = '';
+      state.name.imageX = 0;
+      state.name.imageY = 0;
       syncInputs();
       commit();
       renderGalleries();
       break;
+    case 'logo-reset':
+      state.name.imageX = 0;
+      state.name.imageY = 0;
+      syncInputs();
+      commit();
+      renderGalleries();
+      toast('↺ Logo position reset');
+      break;
+    case 'logo-nudge': {
+      const mul = e.shiftKey ? 3 : 1;
+      const dx = (parseInt(el.dataset.dx, 10) || 0) * mul;
+      const dy = (parseInt(el.dataset.dy, 10) || 0) * mul;
+      state.name.imageX = clamp(Math.round(num(state.name.imageX, 0) + dx), -220, 220);
+      state.name.imageY = clamp(Math.round(num(state.name.imageY, 0) + dy), -140, 140);
+      syncInputs();
+      commit();
+      renderGalleries();
+      break;
+    }
+    case 'logo-snap': {
+      const wPx = clamp(num(state.name.w, 3.9), 0.8, 8) * 96;
+      const hPx = clamp(num(state.name.h, 1.5), 0.4, 5) * 96;
+      const sz = clamp(num(state.name.imageSize, 62), 14, 200);
+      const pad = 10;
+      const maxX = Math.max(0, Math.round(wPx / 2 - sz / 2 - pad));
+      const maxY = Math.max(0, Math.round(hPx / 2 - sz / 2 - pad));
+      state.name.imagePos = 'free';
+      const v = el.dataset.val;
+      state.name.imageX = v.includes('l') ? -maxX : maxX;
+      state.name.imageY = v.includes('t') ? -maxY : maxY;
+      syncInputs();
+      commit();
+      renderGalleries();
+      break;
+    }
     case 'logo-save':
       if (state.name.image && !state.logos.includes(state.name.image)) {
         state.logos.push(state.name.image);
@@ -2775,6 +3417,10 @@ function handleAction(act, el, e) {
 
 /* Keyboard shortcuts */
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const m = $('#downloadModal');
+    if (m && !m.hidden) { closeDownloadModal(); return; }
+  }
   const mod = e.ctrlKey || e.metaKey;
   if (!mod) return;
   const k = e.key.toLowerCase();
@@ -2782,6 +3428,7 @@ document.addEventListener('keydown', (e) => {
   const typing = (t.tagName === 'INPUT' && ['text', 'number', 'search'].includes(t.type)) || t.tagName === 'TEXTAREA';
   if (k === 's') { e.preventDefault(); saveStudent(); return; }
   if (k === 'p') { e.preventDefault(); doPrint(); return; }
+  if (k === 'd' && e.shiftKey) { e.preventDefault(); openDownloadModal(); return; }
   if (typing) return;
   if (k === 'z' && !e.shiftKey) { e.preventDefault(); undo(); } else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); redo(); }
 });
@@ -2805,6 +3452,77 @@ $('#resizer').addEventListener('mousedown', (e) => {
   };
   document.addEventListener('mousemove', move);
   document.addEventListener('mouseup', up);
+});
+
+/* Direct Logo Drag-to-Move inside Live A4 Preview */
+$('#pages').addEventListener('pointerdown', (e) => {
+  if (e.button !== 0 && e.pointerType === 'mouse') return;
+  if (view.previewMode !== 'live' || ctx() !== 'name') return;
+  const img = e.target.closest('[data-logo-img="1"]');
+  if (!img) return;
+  e.preventDefault();
+
+  const startX = e.clientX;
+  const startY = e.clientY;
+  const origX = num(state.name.imageX, 0);
+  const origY = num(state.name.imageY, 0);
+  const z = currentZoom() || 1;
+  const pos = state.name.imagePos || 'left';
+  const allImgs = $$('#pages [data-logo-img="1"]');
+  const xSlider = $('[data-bind="name.imageX"]');
+  const ySlider = $('[data-bind="name.imageY"]');
+  const xOut = $('[data-out="name.imageX"]');
+  const yOut = $('[data-out="name.imageY"]');
+
+  document.body.classList.add('dragging-logo');
+  allImgs.forEach((el) => el.classList.add('dragging'));
+
+  const badge = h('div', 'drag-coord', `X: ${origX}px · Y: ${origY}px`);
+  badge.style.left = `${e.clientX + 14}px`;
+  badge.style.top = `${e.clientY - 30}px`;
+  document.body.appendChild(badge);
+
+  let moved = false;
+  const onMove = (ev) => {
+    let nx = Math.round(clamp(origX + (ev.clientX - startX) / z, -220, 220));
+    let ny = Math.round(clamp(origY + (ev.clientY - startY) / z, -140, 140));
+    // Gentle magnetic snap to center axis (hold Shift to bypass)
+    if (!ev.shiftKey) {
+      if (Math.abs(nx) <= 3) nx = 0;
+      if (Math.abs(ny) <= 3) ny = 0;
+    }
+    if (nx !== state.name.imageX || ny !== state.name.imageY) moved = true;
+    state.name.imageX = nx;
+    state.name.imageY = ny;
+    const tf = logoTransform(pos, nx, ny);
+    allImgs.forEach((el) => { el.style.transform = tf; });
+    if (xSlider) xSlider.value = String(nx);
+    if (ySlider) ySlider.value = String(ny);
+    if (xOut) xOut.textContent = String(nx);
+    if (yOut) yOut.textContent = String(ny);
+    badge.textContent = `X: ${nx >= 0 ? '+' : ''}${nx}px · Y: ${ny >= 0 ? '+' : ''}${ny}px`;
+    badge.style.left = `${ev.clientX + 14}px`;
+    badge.style.top = `${ev.clientY - 30}px`;
+  };
+
+  const onUp = () => {
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+    document.body.classList.remove('dragging-logo');
+    allImgs.forEach((el) => el.classList.remove('dragging'));
+    badge.remove();
+    if (moved) {
+      renderGalleries();
+      saveSoon();
+      pushHistorySoon();
+      syncDynamic();
+    }
+  };
+
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
 });
 
 let resizeTimer = null;

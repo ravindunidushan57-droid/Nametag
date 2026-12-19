@@ -7,58 +7,108 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500;700;800&family=Baloo+2:wght@500;700;800&family=Comic+Neue:ital,wght@0,700;1,700&family=Fredoka:wght@500;600;700&family=Gemunu+Libre:wght@500;700;800&family=Inter:wght@400;500;600;700;800&family=League+Spartan:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Noto+Serif+Sinhala:wght@500;700;800&family=Nunito:ital,wght@0,600;0,800;1,700&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:ital,wght@0,400;0,600;0,700;1,600&family=Stick+No+Bills:wght@500;700&family=Yaldevi:wght@400;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500;700;800&family=Baloo+2:wght@500;700;800&family=Comic+Neue:ital,wght@0,700;1,700&family=Fredoka:wght@500;600;700&family=Gemunu+Libre:wght@500;700;800&family=Inter:wght@400;500;600;700;800&family=League+Spartan:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Serif+Sinhala:wght@500;700;800&family=Nunito:ital,wght@0,600;0,800;1,700&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:ital,wght@0,400;0,600;0,700;1,600&family=Stick+No+Bills:wght@500;700&family=Yaldevi:wght@400;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app">
-    <!-- ================= TOP BAR ================= -->
+    <!-- ================= TOP STUDIO BAR ================= -->
     <header class="topbar no-print">
-      <div class="brand">
-        <div class="brand-logo">S</div>
-        <div>
-          <div class="brand-name">Sticker Studio <span>Pro</span></div>
-          <div class="brand-sub">Book Name &amp; Subject Tag Maker · A4</div>
+      <div class="top-left">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">Sticker Studio <span>Pro</span></div>
+            <div class="brand-sub">Book Name &amp; Subject Tag Studio · A4</div>
+          </div>
         </div>
-      </div>
 
-      <div class="top-mid">
-        <button type="button" class="icon-btn" id="btnUndo" data-act="undo" title="Undo (Ctrl+Z)">↶</button>
-        <button type="button" class="icon-btn" id="btnRedo" data-act="redo" title="Redo (Ctrl+Y)">↷</button>
+        <div class="top-sep"></div>
+
         <div class="doc-bar" title="Current Document Name (Auto-saved inside system)">
-          <span>📄</span>
+          <svg class="doc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+          </svg>
           <input type="text" id="docTitleInput" class="doc-title-in" placeholder="Document Name..." />
           <button type="button" class="doc-new-btn" data-act="doc-new" title="Start a new document">+ New</button>
         </div>
         <span class="save-status" id="saveStatus">✓ Auto-saved</span>
+      </div>
+
+      <div class="top-mid">
+        <div class="btn-group">
+          <button type="button" class="icon-btn" id="btnUndo" data-act="undo" title="Undo (Ctrl+Z)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="btnRedo" data-act="redo" title="Redo (Ctrl+Y)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
+          </button>
+        </div>
+
         <button type="button" class="drive-pill" id="ghStatusBtn" data-act="gh-sync-or-setup" title="GitHub Live Data Sync">🐙 GitHub</button>
         <button type="button" class="drive-pill" id="driveStatusBtn" data-act="drive-sync-or-setup" title="Google Drive Auto-Backup">☁️ Drive</button>
       </div>
 
       <div class="top-actions">
-        <button type="button" class="btn ghost" data-act="theme" title="Dark / Light mode">🌓</button>
-        <button type="button" class="btn ghost" data-act="backup" title="Download all data as JSON">⬇ Backup</button>
-        <label class="btn ghost" title="Restore from JSON backup">⬆ Restore<input type="file" id="restoreInput" accept=".json" hidden /></label>
-        <button type="button" class="btn primary" data-act="print">🖨️ Print / PDF</button>
+        <button type="button" class="icon-btn" data-act="theme" title="Toggle Dark / Light theme">
+          <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button type="button" class="btn ghost sm" data-act="backup" title="Download all data backup (JSON)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Backup</span>
+        </button>
+        <label class="btn ghost sm" title="Restore from JSON backup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Restore</span>
+          <input type="file" id="restoreInput" accept=".json" hidden />
+        </label>
+        <button type="button" class="btn primary" data-act="open-download" title="Download document as PDF, PNG, JPG, HTML or JSON (Ctrl+Shift+D)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download</span>
+        </button>
+        <button type="button" class="btn subtle" data-act="print" title="Print A4 (Ctrl+P)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Print</span>
+        </button>
       </div>
     </header>
 
-    <!-- ================= WORD-STYLE RIBBON ================= -->
+    <!-- ================= MODERN FORMATTING DOCK ================= -->
     <div class="ribbon no-print" id="ribbon">
       <div class="rb-ctx">
-        <span class="rb-ctx-lbl">Formatting</span>
+        <span class="rb-ctx-dot"></span>
         <span class="rb-ctx-val" id="ribbonCtx">🏷️ Name Tags</span>
       </div>
 
-      <div class="rb-group">
-        <div class="rb-row">
-          <select id="ribbonFont" class="rb-select rb-font" data-cbind="font" title="Font"></select>
-          <label class="rb-btn" title="Upload FM / custom font (.ttf / .otf)">＋ Font<input type="file" id="fontUpload" accept=".ttf,.otf,.woff,.woff2" hidden /></label>
-        </div>
-        <div class="rb-row">
-          <button type="button" class="rb-btn" data-act="shrink" title="Decrease size">A−</button>
+      <div class="rb-sep"></div>
+
+      <div class="rb-cluster">
+        <select id="ribbonFont" class="rb-select rb-font" data-cbind="font" title="Select Font (26 FM Sinhala + Unicode + English)"></select>
+        <label class="rb-btn" title="Upload custom font (.ttf / .otf)">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Font</span>
+          <input type="file" id="fontUpload" accept=".ttf,.otf,.woff,.woff2" hidden />
+        </label>
+        <label class="rb-fm-pill" id="fmModeWrap" title="ON = Direct FM Keyboard (Wijesekara/Keyman FM) · OFF = Auto Sinhala Unicode → FM">
+          <input type="checkbox" data-cbind="fmDirect" />
+          <span>Direct FM</span>
+        </label>
+      </div>
+
+      <div class="rb-sep"></div>
+
+      <div class="rb-cluster">
+        <div class="rb-seg">
+          <button type="button" class="rb-btn sq" data-act="shrink" title="Decrease size">A−</button>
           <select class="rb-select rb-size" data-cbind="scale" data-num title="Text size %">
             <option value="50">50%</option><option value="60">60%</option><option value="70">70%</option>
             <option value="80">80%</option><option value="90">90%</option><option value="100">100%</option>
@@ -66,19 +116,17 @@
             <option value="140">140%</option><option value="150">150%</option><option value="160">160%</option>
             <option value="180">180%</option><option value="200">200%</option>
           </select>
-          <button type="button" class="rb-btn" data-act="grow" title="Increase size">A+</button>
+          <button type="button" class="rb-btn sq" data-act="grow" title="Increase size">A+</button>
         </div>
-        <div class="rb-cap">Font</div>
-      </div>
 
-      <div class="rb-group">
-        <div class="rb-row">
+        <div class="rb-seg">
           <button type="button" class="rb-btn sq" data-ctoggle="bold" title="Bold"><b>B</b></button>
           <button type="button" class="rb-btn sq" data-ctoggle="italic" title="Italic"><i>I</i></button>
           <button type="button" class="rb-btn sq" data-ctoggle="underline" title="Underline"><u>U</u></button>
           <button type="button" class="rb-btn sq" data-ctoggle="upper" title="UPPERCASE (English)">Aa</button>
         </div>
-        <div class="rb-row">
+
+        <div class="rb-seg">
           <button type="button" class="rb-btn sq" data-cset="align" data-val="left" title="Align left">
             <svg viewBox="0 0 16 16"><path d="M2 3h12M2 6.5h8M2 10h12M2 13.5h8" /></svg>
           </button>
@@ -88,47 +136,41 @@
           <button type="button" class="rb-btn sq" data-cset="align" data-val="right" title="Align right">
             <svg viewBox="0 0 16 16"><path d="M2 3h12M6 6.5h8M2 10h12M6 13.5h8" /></svg>
           </button>
-          <select class="rb-select rb-mini" data-cbind="lineH" data-num data-ctx="name" title="Line spacing">
-            <option value="1">1.0</option><option value="1.1">1.1</option><option value="1.15">1.15</option>
-            <option value="1.25">1.25</option><option value="1.4">1.4</option><option value="1.6">1.6</option>
-          </select>
         </div>
-        <div class="rb-cap">Paragraph</div>
+
+        <select class="rb-select rb-mini" data-cbind="lineH" data-num data-ctx="name" title="Line spacing">
+          <option value="1">1.0×</option><option value="1.1">1.1×</option><option value="1.15">1.15×</option>
+          <option value="1.25">1.25×</option><option value="1.4">1.4×</option><option value="1.6">1.6×</option>
+        </select>
       </div>
 
-      <div class="rb-group">
-        <div class="rb-row">
-          <label class="rb-color" title="Text color"><span class="rb-color-a">A</span><input type="color" data-cbind="textColor" /></label>
-          <label class="rb-color" title="Label / small text color"><span class="rb-color-a lbl">L</span><input type="color" data-cbind="labelColor" /></label>
-          <select class="rb-select rb-mini" data-cbind="borderMode" title="Border style override" style="width:90px">
-            <option value="auto">Design Border</option>
-            <option value="double">Double</option>
-            <option value="solid">Solid</option>
-            <option value="thick">Thick</option>
-            <option value="dashed">Dashed</option>
-          </select>
-        </div>
-        <div class="rb-row">
-          <label class="rb-check" title="Use one custom accent color"><input type="checkbox" data-cbind="useAccent" /> Accent</label>
-          <input type="color" class="rb-swatch" data-cbind="accent" title="Accent color" />
-          <label class="rb-check" title="Soft drop shadow"><input type="checkbox" data-cbind="shadow" /> Shadow</label>
-        </div>
-        <div class="rb-cap">Colors &amp; Border</div>
+      <div class="rb-sep"></div>
+
+      <div class="rb-cluster">
+        <label class="rb-color" title="Text color"><span class="rb-color-a">A</span><input type="color" data-cbind="textColor" /></label>
+        <label class="rb-color" title="Label / secondary text color"><span class="rb-color-a lbl">L</span><input type="color" data-cbind="labelColor" /></label>
+        <select class="rb-select rb-border-sel" data-cbind="borderMode" title="Border style">
+          <option value="auto">Design Border</option>
+          <option value="double">Double</option>
+          <option value="solid">Solid</option>
+          <option value="thick">Thick</option>
+          <option value="dashed">Dashed</option>
+        </select>
+        <label class="rb-check" title="Override design accent color"><input type="checkbox" data-cbind="useAccent" /><span>Accent</span></label>
+        <input type="color" class="rb-swatch" data-cbind="accent" title="Accent color" />
+        <label class="rb-check" title="Soft drop shadow"><input type="checkbox" data-cbind="shadow" /><span>Shadow</span></label>
       </div>
 
-      <div class="rb-group rb-grow">
-        <div class="rb-row">
-          <button type="button" class="btn success" data-act="add-ctx">➕ Add to A4 Sheet</button>
-        </div>
-        <div class="rb-row">
-          <button type="button" class="rb-btn" data-act="preview-live">👁 Live</button>
-          <button type="button" class="rb-btn" data-act="preview-sheet">🗂 Sheet <b class="mini-badge" id="sheetBadge2">0</b></button>
-        </div>
-        <div class="rb-cap">Sheet</div>
+      <div class="rb-cluster rb-end">
+        <button type="button" class="btn success sm" data-act="add-ctx">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Add to Sheet</span>
+          <b class="mini-badge on-green" id="sheetBadge2">0</b>
+        </button>
       </div>
     </div>
 
-    <!-- ================= MAIN ================= -->
+    <!-- ================= MAIN WORKSPACE ================= -->
     <div class="main" id="main">
       <!-- Navigation Rail -->
       <nav class="rail no-print">
@@ -138,11 +180,11 @@
         </button>
         <button type="button" class="rail-btn" data-tab="subject">
           <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
-          <span>Subject Tags</span>
+          <span>Subjects</span>
         </button>
         <button type="button" class="rail-btn" data-tab="bank">
           <svg viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z" /><path d="m2 17 10 5 10-5" /><path d="m2 12 10 5 10-5" /></svg>
-          <span>Subject Bank</span>
+          <span>Bank</span>
         </button>
         <button type="button" class="rail-btn" data-tab="students">
           <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
@@ -160,7 +202,7 @@
         </button>
         <div class="rail-spacer"></div>
         <button type="button" class="rail-btn" data-tab="settings">
-          <svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" /></svg>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           <span>Settings</span>
         </button>
       </nav>
@@ -176,14 +218,19 @@
               <p>නම, පාසල, ශ්‍රේණිය සහිත පොත් ස්ටිකර් — Design එකක් තෝරලා විස්තර ටයිප් කරන්න.</p>
             </div>
             <div class="head-actions">
-              <button type="button" class="btn" data-act="save-student" title="Ctrl+S">💾 Save Student</button>
-              <button type="button" class="btn success" data-act="add-name">➕ Add to A4 Sheet</button>
+              <button type="button" class="btn" data-act="save-student" title="Ctrl+S">Save Student</button>
+              <button type="button" class="btn success" data-act="add-name">+ Add to A4 Sheet</button>
             </div>
           </div>
 
           <div class="card">
             <div class="card-h">
-              <h3>🎨 Design Gallery <small>20 designs</small></h3>
+              <div class="card-title">
+                <span class="card-ic purple">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                </span>
+                <h3>Design Gallery <small>20 styles</small></h3>
+              </div>
               <div class="chips" id="nameCatChips"></div>
             </div>
             <div class="gallery" id="nameGallery"></div>
@@ -192,9 +239,17 @@
           <div class="grid-2">
             <!-- Content -->
             <div class="card">
-              <div class="card-h"><h3>✏️ Content</h3></div>
+              <div class="card-h">
+                <div class="card-title">
+                  <span class="card-ic blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                  </span>
+                  <h3>Content &amp; Fields</h3>
+                </div>
+                <span class="pill-info fm-ready-pill">FM Sinhala Ready ✓</span>
+              </div>
 
-              <div class="row-3">
+              <div class="row-2">
                 <label class="fld"><span>Layout style</span>
                   <select data-bind="name.fieldStyle">
                     <option value="plain">Plain text (PDF style)</option>
@@ -211,13 +266,13 @@
                     <option value="none">Labels නැතිව</option>
                   </select>
                 </label>
-                <label class="switch"><input type="checkbox" data-bind="name.blank" /><i></i><span>Blank — අතින් ලියන්න</span></label>
               </div>
+              <label class="switch"><input type="checkbox" data-bind="name.blank" /><i></i><span>Blank — අතින් ලියන්න (Empty lines)</span></label>
 
               <div class="fields" id="fieldsEditor"></div>
 
               <details class="mini-details">
-                <summary>🏷️ Label words edit කරන්න (නම → Name, Class...)</summary>
+                <summary>Label words edit කරන්න (නම → Name, Class...)</summary>
                 <div class="labels-editor" id="labelsEditor"></div>
               </details>
 
@@ -239,7 +294,7 @@
 
               <div class="divider"></div>
 
-              <label class="fld"><span>📘 Subject on name tag</span>
+              <label class="fld"><span>Subject on name tag</span>
                 <select data-bind="name.subjectMode">
                   <option value="none">විෂය නැතිව</option>
                   <option value="text">විෂයක් type කරන්න</option>
@@ -261,24 +316,24 @@
                     </div>
                   </div>
                 </div>
-                <input type="search" id="nameSubjSearch" placeholder="🔍 Search subject..." />
+                <input type="search" id="nameSubjSearch" placeholder="Search subject..." />
                 <div class="sp-list" id="nameBankPick"></div>
                 <div class="inline">
-                  <input type="text" id="nameQuickSubj" class="grow" placeholder="➕ අලුත් විෂයක් (උදා: Science / ගණිතය) මෙතනින් add කරන්න..." />
+                  <input type="text" id="nameQuickSubj" class="grow" placeholder="අලුත් විෂයක් (උදා: Science / ගණිතය) මෙතනින් add කරන්න..." />
                   <button type="button" class="btn sm primary" data-act="nb-quick-add">+ Add &amp; Select</button>
                 </div>
               </div>
 
               <details class="mini-details">
-                <summary>🔄 FM font text → Unicode converter (Beta)</summary>
-                <p class="muted">පරණ FM Abhaya text (උදා: <code>is;=I ikq,a .=Kj¾Ok</code>) paste කරලා Convert කරන්න.</p>
+                <summary>FM font text → Unicode converter</summary>
+                <p class="muted small">පරණ FM Abhaya text (උදා: <code>is;=I ikq,a .=Kj¾Ok</code>) paste කරලා Convert කරන්න.</p>
                 <textarea id="fmInput" rows="2" placeholder="Y%S iqux., úÿy,"></textarea>
                 <div class="inline">
                   <button type="button" class="btn sm primary" data-act="fm-convert">Convert</button>
                   <span class="fm-out" id="fmOutput"></span>
                 </div>
                 <div class="inline" id="fmUseRow" hidden>
-                  <span class="muted">Use as:</span>
+                  <span class="muted small">Use as:</span>
                   <button type="button" class="btn sm" data-act="fm-use" data-key="name">Name</button>
                   <button type="button" class="btn sm" data-act="fm-use" data-key="school">School</button>
                   <button type="button" class="btn sm" data-act="fm-use" data-key="grade">Grade</button>
@@ -288,11 +343,20 @@
 
             <!-- Image & Characters -->
             <div class="card">
-              <div class="card-h"><h3>🖼️ Logo, Image &amp; Characters</h3></div>
+              <div class="card-h">
+                <div class="card-title">
+                  <span class="card-ic emerald">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  </span>
+                  <h3>Logo, Image &amp; Characters</h3>
+                </div>
+              </div>
 
               <label class="upload">
                 <input type="file" id="nameImgInput" accept="image/*" hidden />
-                <span class="up-ic">⬆</span>
+                <span class="up-ic">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </span>
                 <span><b>Upload school logo / image</b><small>PNG · JPG · SVG — auto-optimized</small></span>
               </label>
               <div class="inline" data-if-has="name.image">
@@ -306,13 +370,43 @@
                   <select data-bind="name.imagePos">
                     <option value="left">Left (වමේ)</option>
                     <option value="right">Right (දකුණේ)</option>
+                    <option value="free">Free — Move anywhere (නිදහසේ)</option>
                     <option value="watermark">Watermark (පසුබිමේ)</option>
                     <option value="none">Hide</option>
                   </select>
                 </label>
                 <label class="fld"><span>Image size: <output data-out="name.imageSize"></output>px</span>
-                  <input type="range" min="20" max="130" data-bind="name.imageSize" />
+                  <input type="range" min="16" max="150" data-bind="name.imageSize" />
                 </label>
+              </div>
+
+              <div class="logo-pos-box" data-if-has="name.image">
+                <div class="logo-pos-head">
+                  <span class="logo-drag-tip">✋ Preview එකේ logo එක mouse එකෙන් drag කරලා move කරන්න</span>
+                  <button type="button" class="btn sm ghost" data-act="logo-reset" title="Reset logo position to center (0, 0)">↺ Reset</button>
+                </div>
+                <div class="row-2">
+                  <label class="fld"><span>Move X: <output data-out="name.imageX"></output>px</span>
+                    <input type="range" min="-220" max="220" step="1" data-bind="name.imageX" />
+                  </label>
+                  <label class="fld"><span>Move Y: <output data-out="name.imageY"></output>px</span>
+                    <input type="range" min="-140" max="140" step="1" data-bind="name.imageY" />
+                  </label>
+                </div>
+                <div class="logo-move-bar">
+                  <div class="nudge-pad" title="Click to nudge (hold Shift for bigger steps)">
+                    <button type="button" class="icon-sm" data-act="logo-nudge" data-dx="-5" data-dy="0" title="Move Left">←</button>
+                    <button type="button" class="icon-sm" data-act="logo-nudge" data-dx="0" data-dy="-5" title="Move Up">↑</button>
+                    <button type="button" class="icon-sm" data-act="logo-nudge" data-dx="0" data-dy="5" title="Move Down">↓</button>
+                    <button type="button" class="icon-sm" data-act="logo-nudge" data-dx="5" data-dy="0" title="Move Right">→</button>
+                  </div>
+                  <div class="snap-pad">
+                    <button type="button" class="chip sm-chip" data-act="logo-snap" data-val="tl" title="Snap Top-Left">↖ TL</button>
+                    <button type="button" class="chip sm-chip" data-act="logo-snap" data-val="tr" title="Snap Top-Right">↗ TR</button>
+                    <button type="button" class="chip sm-chip" data-act="logo-snap" data-val="bl" title="Snap Bottom-Left">↙ BL</button>
+                    <button type="button" class="chip sm-chip" data-act="logo-snap" data-val="br" title="Snap Bottom-Right">↘ BR</button>
+                  </div>
+                </div>
               </div>
 
               <div class="divider"></div>
@@ -353,7 +447,12 @@
             <!-- Size & Colors -->
             <div class="card span-2">
               <div class="card-h">
-                <h3>📐 Size, Colors &amp; Copies</h3>
+                <div class="card-title">
+                  <span class="card-ic amber">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                  </span>
+                  <h3>Size, Colors &amp; Copies</h3>
+                </div>
                 <span class="pill-info" id="capInfo"></span>
               </div>
               <div class="row-auto">
@@ -393,13 +492,18 @@
               <p>විෂය නම පමණක් ඇති tags — word එකේ දිග සහ font size එක අනුව box එක auto-adjust වේ.</p>
             </div>
             <div class="head-actions">
-              <button type="button" class="btn success" data-act="add-subject">➕ Add to A4 Sheet</button>
+              <button type="button" class="btn success" data-act="add-subject">+ Add to A4 Sheet</button>
             </div>
           </div>
 
           <div class="card">
             <div class="card-h">
-              <h3>🎨 Subject Tag Designs</h3>
+              <div class="card-title">
+                <span class="card-ic purple">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                </span>
+                <h3>Subject Tag Designs</h3>
+              </div>
               <div class="chips" id="subjCatChips"></div>
             </div>
             <div class="gallery sj-gallery" id="subjGallery"></div>
@@ -408,27 +512,39 @@
           <div class="grid-2">
             <div class="card">
               <div class="card-h">
-                <h3>📚 Select Subjects</h3>
+                <div class="card-title">
+                  <span class="card-ic blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  </span>
+                  <h3>Select Subjects</h3>
+                </div>
                 <span class="pill-info" id="subjSummary"></span>
               </div>
               <div class="grade-chips" id="subjGradeChips"></div>
               <div class="inline wrap">
-                <input type="search" id="subjSearch" class="grow" placeholder="🔍 Search subject..." />
-                <span class="muted">All ×</span>
+                <input type="search" id="subjSearch" class="grow" placeholder="Search subject..." />
+                <span class="muted small">All ×</span>
                 <input type="number" class="num-sm" min="1" max="500" data-bind="subject.defaultQty" />
                 <button type="button" class="btn sm" data-act="subj-all">Select all</button>
                 <button type="button" class="btn sm" data-act="subj-clear">Clear</button>
               </div>
               <div class="sp-list" id="subjPicker"></div>
               <div class="inline">
-                <input type="text" id="quickSubjName" class="grow" placeholder="➕ Quick add subject to this grade..." />
+                <input type="text" id="quickSubjName" class="grow" placeholder="Quick add subject to this grade..." />
                 <button type="button" class="btn sm primary" data-act="quick-subj-add">+ Add &amp; Select</button>
               </div>
-              <p class="muted small">💡 සම්පූර්ණ විෂය ලැයිස්තු edit කරන්න <a href="#" data-tab="bank">Subject Bank</a> එකට යන්න.</p>
+              <p class="muted small">සම්පූර්ණ විෂය ලැයිස්තු edit කරන්න <a href="#" data-tab="bank">Subject Bank</a> එකට යන්න.</p>
             </div>
 
             <div class="card">
-              <div class="card-h"><h3>🧩 Tag Style &amp; Auto Size</h3></div>
+              <div class="card-h">
+                <div class="card-title">
+                  <span class="card-ic emerald">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"/></svg>
+                  </span>
+                  <h3>Tag Style &amp; Auto Size</h3>
+                </div>
+              </div>
               <div class="row-2">
                 <label class="fld"><span>Text size: <output data-out="subject.size"></output>px</span>
                   <input type="range" min="10" max="48" step="0.5" data-bind="subject.size" />
@@ -515,7 +631,7 @@
             </div>
 
             <div class="card">
-              <div class="card-h"><h3>⚡ Quick Tools</h3></div>
+              <div class="card-h"><h3>Quick Tools</h3></div>
               <label class="fld"><span>Bulk add (පේළියකට එක විෂය බැගින්)</span>
                 <textarea id="bankBulk" rows="5" placeholder="ගණිතය&#10;විද්‍යාව&#10;Writing Book"></textarea>
               </label>
@@ -527,7 +643,7 @@
               <div class="divider"></div>
               <div class="inline wrap">
                 <button type="button" class="btn" data-act="bank-reset">↺ Default subjects</button>
-                <button type="button" class="btn danger" data-act="bank-clear">🗑 Clear this grade</button>
+                <button type="button" class="btn danger" data-act="bank-clear">Clear this grade</button>
               </div>
             </div>
           </div>
@@ -543,18 +659,18 @@
           </div>
           <div class="grid-2">
             <div class="card">
-              <div class="card-h"><h3>👨‍🎓 Saved Students</h3></div>
+              <div class="card-h"><h3>Saved Students</h3></div>
               <div class="list" id="studentsList"></div>
             </div>
             <div class="card">
-              <div class="card-h"><h3>📋 Bulk Class List</h3></div>
-              <p class="muted">පේළියකට එක ළමයා: <code>නම | පාසල | ශ්‍රේණිය</code> (Excel එකෙන් copy-paste කරන්නත් පුළුවන්). පාසල / ශ්‍රේණිය නැත්නම් දැනට තියෙන ඒවා ගනී. Design එක Name Tags tab එකේ තියෙන එකමයි.</p>
+              <div class="card-h"><h3>Bulk Class List</h3></div>
+              <p class="muted small">පේළියකට එක ළමයා: <code>නම | පාසල | ශ්‍රේණිය</code> (Excel එකෙන් copy-paste කරන්නත් පුළුවන්). පාසල / ශ්‍රේණිය නැත්නම් දැනට තියෙන ඒවා ගනී. Design එක Name Tags tab එකේ තියෙන එකමයි.</p>
               <textarea id="bulkText" rows="8" placeholder="කසුන් පෙරේරා | ශ්‍රී සුමංගල විදුහල | 5 ශ්‍රේණිය B&#10;නිමාෂා සිල්වා&#10;Amaya Perera | Willow Primary | Grade 4"></textarea>
               <div class="inline wrap">
-                <span class="muted">Copies each</span>
+                <span class="muted small">Copies each</span>
                 <input type="number" id="bulkCopies" class="num-sm" min="1" max="50" value="4" />
-                <button type="button" class="btn success" data-act="bulk-sheet">➕ Add all to A4 Sheet</button>
-                <button type="button" class="btn" data-act="bulk-save">💾 Save all as students</button>
+                <button type="button" class="btn success" data-act="bulk-sheet">+ Add all to A4 Sheet</button>
+                <button type="button" class="btn" data-act="bulk-save">Save all as students</button>
               </div>
             </div>
           </div>
@@ -565,29 +681,31 @@
           <div class="page-head">
             <div>
               <h1>A4 Sheet</h1>
-              <p>Name tags, English tags, වෙනත් ළමයි සහ subject tags — ඔක්කොම එකම A4 කොළ පෙළකට එකතු කරලා print කරන්න.</p>
+              <p>Name tags, English tags, වෙනත් ළමයි සහ subject tags — ඔක්කොම එකම A4 කොළ පෙළකට එකතු කරලා download හෝ print කරන්න.</p>
             </div>
             <div class="head-actions">
-              <button type="button" class="btn danger" data-act="sheet-clear">🗑 Clear</button>
-              <button type="button" class="btn primary" data-act="sheet-print">🖨️ Print Sheet</button>
+              <button type="button" class="btn danger" data-act="sheet-clear">Clear</button>
+              <button type="button" class="btn primary" data-act="open-download-sheet">⬇ Download Sheet</button>
+              <button type="button" class="btn" data-act="sheet-print">Print Sheet</button>
             </div>
           </div>
           <div class="card">
-            <div class="card-h"><h3>🗂️ Batches</h3><span class="pill-info" id="sheetSummary"></span></div>
+            <div class="card-h"><h3>Batches on A4 Sheet</h3><span class="pill-info" id="sheetSummary"></span></div>
             <div class="list" id="sheetList"></div>
           </div>
         </div>
 
-        <!-- =============== TAB: DOCUMENTS & DRIVE SYNC =============== -->
+        <!-- =============== TAB: DOCUMENTS & CLOUD SYNC =============== -->
         <div class="tab" data-panel="docs">
           <div class="page-head">
             <div>
-              <h1>Documents &amp; Google Drive Auto-Backup</h1>
-              <p>හදන හැම document එකක්ම system එක ඇතුළේ (IndexedDB) ස්වයංක්‍රීයව save වේ — ඒ වගේම ඔබේ Google Drive folder එකට auto-backup කළ හැක.</p>
+              <h1>Documents &amp; Cloud Sync</h1>
+              <p>හදන හැම document එකක්ම system එක ඇතුළේ (IndexedDB) ස්වයංක්‍රීයව save වේ — PDF/PNG ලෙස download හෝ Cloud backup කළ හැක.</p>
             </div>
             <div class="head-actions">
+              <button type="button" class="btn" data-act="open-download">⬇ Download Active</button>
               <button type="button" class="btn" data-act="doc-save-copy">⧉ Save As Copy</button>
-              <button type="button" class="btn primary" data-act="doc-new">📄 + New Document</button>
+              <button type="button" class="btn primary" data-act="doc-new">+ New Document</button>
             </div>
           </div>
 
@@ -596,8 +714,8 @@
             <div class="card span-2">
               <div class="card-h">
                 <div>
-                  <h3>🐙 GitHub Live Data Sync (Auto-Serve &amp; Auto-Save on Any PC)</h3>
-                  <p class="hint">සියලුම Documents, Grade 1–11 Subject Banks, Saved Students, සහ Logos ඔබේ GitHub repo එකේ <code>data/studio-data.json</code> ලෙස save වී ඕනෑම පරිගණකයකින් live load වේ.</p>
+                  <h3>🐙 GitHub Live Data Sync</h3>
+                  <p class="muted small">සියලුම Documents, Grade 1–11 Subject Banks, Saved Students, සහ Logos ඔබේ GitHub repo එකේ <code>data/studio-data.json</code> ලෙස save වේ.</p>
                 </div>
                 <span class="pill-info" id="ghSyncMeta">Live Serve Ready</span>
               </div>
@@ -613,23 +731,22 @@
                 <label class="switch">
                   <input type="checkbox" data-bind="github.autoSave" />
                   <i></i>
-                  <span>වෙනස්කම් ස්වයංක්‍රීයව GitHub එකට Auto-Save කරන්න (Auto-Commit to Repo)</span>
+                  <span>වෙනස්කම් ස්වයංක්‍රීයව GitHub එකට Auto-Save කරන්න</span>
                 </label>
                 <div class="inline wrap">
-                  <button type="button" class="btn sm" data-act="gh-pull">⬇ Pull Latest from GitHub</button>
-                  <button type="button" class="btn sm" data-act="gh-export-file">💾 Download data/studio-data.json</button>
-                  <button type="button" class="btn success" data-act="gh-push">🐙 Save All Data to GitHub Now</button>
+                  <button type="button" class="btn sm" data-act="gh-pull">⬇ Pull Latest</button>
+                  <button type="button" class="btn sm" data-act="gh-export-file">Download studio-data.json</button>
+                  <button type="button" class="btn success sm" data-act="gh-push">Save All to GitHub</button>
                 </div>
               </div>
 
               <details class="mini-details">
-                <summary>🔑 GitHub Token හදන විදිය (එක් වරක් පමණි — විනාඩි 1න්)</summary>
+                <summary>GitHub Token හදන විදිය (එක් වරක් පමණි)</summary>
                 <ol class="setup-steps">
                   <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Fine-grained Tokens</a> වෙත යන්න.</li>
                   <li><b>Repository access → Only select repositories</b> තෝරා ඔබේ repository එක select කරන්න.</li>
                   <li><b>Permissions → Repository permissions → Contents</b> යටතේ <b>Read and write</b> තෝරා <b>Generate token</b> ඔබන්න.</li>
-                  <li>ලැබෙන Token එක ඉහත <b>GitHub Personal Access Token</b> box එකේ paste කරන්න (එය ඔබේ browser එකේ පමණක් save වේ, GitHub repo එකට upload නොවේ).</li>
-                  <li>එතැන් සිට ඔබ හදන හැම document, subject bank, student, සහ logo එකක්ම <code>data/studio-data.json</code> හි live save වී ඕනෑම පරිගණකයකින් GitHub Pages link එක open කළ සැණින් auto-load වේ!</li>
+                  <li>ලැබෙන Token එක ඉහත <b>GitHub Personal Access Token</b> box එකේ paste කරන්න.</li>
                 </ol>
               </details>
             </div>
@@ -637,10 +754,10 @@
             <!-- Saved Documents Library -->
             <div class="card">
               <div class="card-h">
-                <h3>📂 Saved Documents Inside System</h3>
+                <h3>Saved Documents</h3>
                 <span class="pill-info" id="docsCountPill">1 document</span>
               </div>
-              <input type="search" id="docsSearch" placeholder="🔍 Search saved documents..." />
+              <input type="search" id="docsSearch" placeholder="Search saved documents..." />
               <div class="list docs-list" id="docsList"></div>
             </div>
 
@@ -648,7 +765,7 @@
             <div class="card">
               <div class="card-h">
                 <h3>☁️ Google Drive Auto-Backup</h3>
-                <a id="driveFolderOpenLink" class="btn sm" href="https://drive.google.com/drive/folders/12e7B7GhduC0ig_LhNoz4qhjTHTqS_RuK?usp=sharing" target="_blank" rel="noopener">↗ Open Drive Folder</a>
+                <a id="driveFolderOpenLink" class="btn sm" href="https://drive.google.com/drive/folders/12e7B7GhduC0ig_LhNoz4qhjTHTqS_RuK?usp=sharing" target="_blank" rel="noopener">↗ Open Folder</a>
               </div>
 
               <label class="fld">
@@ -672,17 +789,17 @@
               </label>
 
               <div class="inline wrap">
-                <button type="button" class="btn success" data-act="drive-sync-now">☁️ Sync Current &amp; All Docs Now</button>
-                <button type="button" class="btn sm" data-act="drive-copy-script">📋 Copy Ready Apps Script</button>
+                <button type="button" class="btn success sm" data-act="drive-sync-now">Sync Docs Now</button>
+                <button type="button" class="btn sm" data-act="drive-copy-script">Copy Ready Apps Script</button>
               </div>
 
               <details class="mini-details">
-                <summary>⚡ 1-Minute Setup (GitHub Pages → Google Drive Auto-Save)</summary>
+                <summary>1-Minute Setup (Google Drive Auto-Save)</summary>
                 <ol class="setup-steps">
-                  <li>ඉහත <b>📋 Copy Ready Apps Script</b> බොත්තම ඔබන්න (ඔබේ Folder ID <code>12e7B7GhduC0ig_LhNoz4qhjTHTqS_RuK</code> එහි ස්වයංක්‍රීයව ඇතුළත් කර ඇත).</li>
+                  <li>ඉහත <b>Copy Ready Apps Script</b> බොත්තම ඔබන්න.</li>
                   <li><a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> වෙත ගොස් code එක paste කර <b>Save</b> කරන්න.</li>
-                  <li><b>Deploy → New deployment → Web app</b> තෝරා <b>Who has access: Anyone</b> දී Deploy කරන්න (මුල් වරට Google Drive permission allow කරන්න).</li>
-                  <li>ලැබෙන <b>Web app URL</b> එක ඉහත box එකේ paste කරන්න — ඉන්පසු හදන හැම document එකක්ම ස්වයංක්‍රීයව ඔබේ Drive folder එකට <code>.json</code> file ලෙස auto-backup වේ!</li>
+                  <li><b>Deploy → New deployment → Web app</b> තෝරා <b>Who has access: Anyone</b> දී Deploy කරන්න.</li>
+                  <li>ලැබෙන <b>Web app URL</b> එක ඉහත box එකේ paste කරන්න.</li>
                 </ol>
               </details>
             </div>
@@ -694,12 +811,12 @@
           <div class="page-head">
             <div>
               <h1>Settings</h1>
-              <p>Print margins, cutting guides, fonts සහ data.</p>
+              <p>Print margins, cutting guides, fonts සහ data management.</p>
             </div>
           </div>
           <div class="grid-2">
             <div class="card">
-              <div class="card-h"><h3>🖨️ Print &amp; Cutting</h3></div>
+              <div class="card-h"><h3>Print &amp; Cutting</h3></div>
               <div class="row-2">
                 <label class="fld"><span>Page margin: <output data-out="print.margin"></output>mm</span>
                   <input type="range" min="0" max="15" step="0.5" data-bind="print.margin" />
@@ -719,24 +836,24 @@
                 <label class="fld"><span>Printer offset X (mm)</span><input type="number" min="-15" max="15" step="0.5" data-bind="print.offX" /></label>
                 <label class="fld"><span>Printer offset Y (mm)</span><input type="number" min="-15" max="15" step="0.5" data-bind="print.offY" /></label>
               </div>
-              <p class="muted small">💡 Print dialog එකේ <b>Margins: None</b>, <b>Scale: 100%</b> සහ <b>Background graphics ✓</b> දෙන්න.</p>
+              <p class="muted small">Print dialog එකේ <b>Margins: None</b>, <b>Scale: 100%</b> සහ <b>Background graphics ✓</b> දෙන්න.</p>
             </div>
 
             <div class="card">
-              <div class="card-h"><h3>🔤 Custom Fonts</h3></div>
-              <p class="muted small">FM Fonts 26ක් දැනටමත් ඇතුළත් කර ඇති අතර Unicode සිංහල ස්වයංක්‍රීයව FM අකුරු වලට convert වේ. අමතර .ttf/.otf font එකක් Ribbon එකේ <b>＋ Font</b> වලින් upload කළ හැක.</p>
+              <div class="card-h"><h3>Custom Fonts &amp; FM Sinhala</h3></div>
+              <p class="muted small">FM Fonts 26ක් දැනටමත් ඇතුළත් කර ඇති අතර Unicode සිංහල ඉස්පිලි, පාපිලි, හල් අකුරු, රකාරාංශය, යංශය සහ රේපය ස්වයංක්‍රීයව නිවැරදිව convert වේ. අමතර .ttf/.otf font එකක් Toolbar එකේ <b>+ Font</b> වලින් upload කළ හැක.</p>
               <div class="list" id="customFontsList"></div>
               <div class="divider"></div>
-              <div class="card-h"><h3>💾 Data</h3></div>
+              <div class="card-h"><h3>Data Backup</h3></div>
               <p class="muted small">හැම දෙයක්ම browser එකේ auto-save වේ. වෙනත් පරිගණකයකට ගෙනයන්න Backup → Restore කරන්න.</p>
               <div class="inline wrap">
                 <button type="button" class="btn" data-act="backup">⬇ Backup (JSON)</button>
                 <label class="btn">⬆ Restore<input type="file" class="restore-input" accept=".json" hidden /></label>
-                <button type="button" class="btn danger" data-act="reset-all">⚠ Reset everything</button>
+                <button type="button" class="btn danger" data-act="reset-all">Reset everything</button>
               </div>
               <div class="divider"></div>
-              <div class="card-h"><h3>⌨️ Shortcuts</h3></div>
-              <p class="muted small"><kbd>Ctrl</kbd>+<kbd>Z</kbd> Undo · <kbd>Ctrl</kbd>+<kbd>Y</kbd> Redo · <kbd>Ctrl</kbd>+<kbd>S</kbd> Save student · <kbd>Ctrl</kbd>+<kbd>P</kbd> Print</p>
+              <div class="card-h"><h3>Shortcuts</h3></div>
+              <p class="muted small"><kbd>Ctrl</kbd>+<kbd>Z</kbd> Undo · <kbd>Ctrl</kbd>+<kbd>Y</kbd> Redo · <kbd>Ctrl</kbd>+<kbd>S</kbd> Save student · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> Download · <kbd>Ctrl</kbd>+<kbd>P</kbd> Print</p>
             </div>
           </div>
         </div>
@@ -751,11 +868,16 @@
             <button type="button" data-act="preview-live">Live</button>
             <button type="button" data-act="preview-sheet">A4 Sheet</button>
           </div>
-          <div class="zoom">
-            <button type="button" data-act="zoom-out" title="Zoom out">−</button>
-            <span id="zoomVal">Fit</span>
-            <button type="button" data-act="zoom-in" title="Zoom in">+</button>
-            <button type="button" data-act="zoom-fit" class="fit">Fit</button>
+          <div class="pv-right">
+            <div class="zoom">
+              <button type="button" data-act="zoom-out" title="Zoom out">−</button>
+              <span id="zoomVal">Fit</span>
+              <button type="button" data-act="zoom-in" title="Zoom in">+</button>
+              <button type="button" data-act="zoom-fit" class="fit">Fit</button>
+            </div>
+            <button type="button" class="pv-dl-btn" data-act="open-download" title="Download this A4 document">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
           </div>
         </div>
         <div class="pv-meta no-print">
@@ -766,6 +888,95 @@
           <div class="pages" id="pages"></div>
         </div>
       </aside>
+    </div>
+  </div>
+
+  <!-- ================= DOWNLOAD DOCUMENT MODAL ================= -->
+  <div class="modal-backdrop no-print" id="downloadModal" hidden>
+    <div class="modal-overlay" data-act="close-download"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="dlModalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="dlModalTitle">Download Document</h2>
+          <p class="muted small">ඔබ හදපු A4 ඩොකියුමන්ට් එක අවශ්‍ය format එකෙන් කෙලින්ම download කරගන්න.</p>
+        </div>
+        <button type="button" class="icon-btn" data-act="close-download" title="Close (Esc)">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="dl-config">
+          <label class="fld">
+            <span>File Name</span>
+            <input type="text" id="dlFileNameInput" placeholder="Sticker Document" />
+          </label>
+          <div class="row-2">
+            <div class="fld">
+              <span>What to download</span>
+              <div class="seg full">
+                <button type="button" data-act="dl-scope" data-val="live">Live Preview</button>
+                <button type="button" data-act="dl-scope" data-val="sheet">A4 Sheet</button>
+              </div>
+            </div>
+            <div class="fld">
+              <span>Export Quality</span>
+              <div class="seg full">
+                <button type="button" data-act="dl-dpi" data-val="2">Standard</button>
+                <button type="button" data-act="dl-dpi" data-val="2.5">Print HD</button>
+                <button type="button" data-act="dl-dpi" data-val="3">Ultra 300</button>
+              </div>
+            </div>
+          </div>
+          <div class="dl-scope-pill" id="dlScopeMeta">—</div>
+        </div>
+
+        <div class="dl-grid">
+          <button type="button" class="dl-option featured" data-act="dl-pdf">
+            <span class="dl-ic pdf">PDF</span>
+            <span class="dl-txt">
+              <strong>Download PDF (A4)</strong>
+              <small>Print-ready A4 PDF · FM අකුරු සමඟ</small>
+            </span>
+            <span class="dl-tag">Recommended</span>
+          </button>
+
+          <button type="button" class="dl-option" data-act="dl-png">
+            <span class="dl-ic png">PNG</span>
+            <span class="dl-txt">
+              <strong>Download PNG Image</strong>
+              <small>High-resolution crisp A4 image(s)</small>
+            </span>
+          </button>
+
+          <button type="button" class="dl-option" data-act="dl-jpg">
+            <span class="dl-ic jpg">JPG</span>
+            <span class="dl-txt">
+              <strong>Download JPG Image</strong>
+              <small>Compact WhatsApp / share-ready image</small>
+            </span>
+          </button>
+
+          <button type="button" class="dl-option" data-act="dl-html">
+            <span class="dl-ic html">HTML</span>
+            <span class="dl-txt">
+              <strong>Printable Web File (.html)</strong>
+              <small>ඕනෑම PC/Phone එකකින් font නැතුව print කරන්න</small>
+            </span>
+          </button>
+
+          <button type="button" class="dl-option" data-act="dl-json">
+            <span class="dl-ic json">JSON</span>
+            <span class="dl-txt">
+              <strong>Editable Document (.json)</strong>
+              <small>පසුව නැවත Restore කර edit කළ හැක</small>
+            </span>
+          </button>
+        </div>
+
+        <div class="dl-progress-wrap" id="dlProgressWrap" hidden>
+          <div class="dl-progress-track"><div class="dl-progress-bar" id="dlProgressBar"></div></div>
+          <span class="dl-progress-text" id="dlProgressText">Preparing…</span>
+        </div>
+      </div>
     </div>
   </div>
 
