@@ -51,46 +51,16 @@ function mergeDeep(def, src) {
   return out;
 }
 
-/* ---------------- Fonts ---------------- */
-const FM_FONTS = [
-  ['fm_abhaya', 'FM Abhaya', 'FM Abhaya', [{ url: 'fonts/FMAbhaya%20x.ttf', weight: '400' }, { url: 'fonts/FMAbabld%20Bold.ttf', weight: '700 900' }]],
-  ['fm_abhaya_bold', 'FM Abhaya Bold', 'FM Abhaya Bold', [{ url: 'fonts/FMAbabld%20Bold.ttf', weight: '100 900' }]],
-  ['fm_malithi', 'FM Malithi', 'FM Malithi', [{ url: 'fonts/FMMalithi%20x.ttf', weight: '400' }]],
-  ['fm_bindumathi', 'FM Bindumathi', 'FM Bindumathi', [{ url: 'fonts/FMBindumathi%20x.ttf', weight: '400' }]],
-  ['fm_gemunu', 'FM Gemunu', 'FM Gemunu', [{ url: 'fonts/FMGemunu%20x.ttf', weight: '400' }]],
-  ['fm_samantha', 'FM Samantha', 'FM Samantha', [{ url: 'fonts/FMSamantha%20x.ttf', weight: '400' }]],
-  ['fm_arjunn', 'FM Arjunn', 'FM Arjunn', [{ url: 'fonts/FMArjunn%20x.ttf', weight: '400' }]],
-  ['fm_basuru', 'FM Basuru', 'FM Basuru', [{ url: 'fonts/FMBasuru%20x.ttf', weight: '400' }]],
-  ['fm_derana', 'FM Derana', 'FM Derana', [{ url: 'fonts/FMDerana%20x.ttf', weight: '400' }]],
-  ['fm_emanee', 'FM Emanee', 'FM Emanee', [{ url: 'fonts/FMEmanee%20x.ttf', weight: '400' }]],
-  ['fm_ganganee', 'FM Ganganee', 'FM Ganganee', [{ url: 'fonts/FMGanganee%20x.ttf', weight: '400' }]],
-  ['fm_rajantha', 'FM Rajantha', 'FM Rajantha', [{ url: 'fonts/FMRajantha%20x.ttf', weight: '400' }]],
-  ['fm_rashmee', 'FM Rashmee', 'FM Rashmee', [{ url: 'fonts/FMRashmee%20%20x.ttf', weight: '400' }]],
-  ['fm_sandhyanee', 'FM Sandhyanee', 'FM Sandhyanee', [{ url: 'fonts/FMSandhyanee%20x.ttf', weight: '400' }]],
-  ['fm_ajantha_bold', 'FM Ajantha Bold', 'FM Ajantha Bold', [{ url: 'fonts/fmajb_0.ttf', weight: '100 900' }]],
-  ['fm_buwaneka', 'FM Buwaneka Heavy', 'FM Buwaneka Heavy', [{ url: 'fonts/fmbuh_0.ttf', weight: '100 900' }]],
-  ['fm_econ_bold', 'FM Econ Bold', 'FM Econ Bold', [{ url: 'fonts/FMEconbld%20%20Bold.ttf', weight: '100 900' }]],
-  ['fm_ganaka', 'FM Ganaka Box', 'FM Ganaka Box', [{ url: 'fonts/fmgab_0.ttf', weight: '400' }]],
-  ['fm_geethika', 'FM Geethika Bold', 'FM Geethika Bold', [{ url: 'fonts/fmgeb_0.ttf', weight: '100 900' }]],
-  ['fm_hiruni', 'FM Hiruni Light', 'FM Hiruni Light', [{ url: 'fonts/fmhil_0.ttf', weight: '400' }]],
-  ['fm_latha', 'FM Latha Light', 'FM Latha Light', [{ url: 'fonts/fmlal_0.ttf', weight: '400' }]],
-  ['fm_maduri', 'FM Maduri Thin', 'FM Maduri Thin', [{ url: 'fonts/fmmat_0.ttf', weight: '400' }]],
-  ['fm_praneeth', 'FM Praneeth Bold', 'FM Praneeth Bold', [{ url: 'fonts/fmprb_0.ttf', weight: '100 900' }]],
-  ['fm_rajasinghe', 'FM Rajasinghe Thin', 'FM Rajasinghe Thin', [{ url: 'fonts/fmrat_0.ttf', weight: '400' }]],
-  ['fm_renuka', 'FM Renuka Bold', 'FM Renuka Bold', [{ url: 'fonts/fmreb_0.ttf', weight: '100 900' }]],
-  ['fm_rukshika', 'FM Rukshika', 'FM Rukshika', [{ url: 'fonts/fmrukshi_0.ttf', weight: '400' }]],
-];
-
-const FM_FONT_FILES = Object.fromEntries(FM_FONTS.map(([, , fam, files]) => [fam, files]));
+/* ---------------- Fonts (Google Sinhala & English Fonts) ---------------- */
+const GOOGLE_FONTS_URL = 'https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800&family=Baloo+2:wght@500;700;800&family=Comic+Neue:ital,wght@0,700;1,700&family=Fredoka:wght@500;600;700&family=Gemunu+Libre:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=League+Spartan:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Serif+Sinhala:wght@400;500;600;700;800&family=Nunito:ital,wght@0,600;0,800;1,700&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:ital,wght@0,400;0,600;0,700;1,600&family=Stick+No+Bills:wght@400;500;600;700;800&family=Yaldevi:wght@400;500;600;700&display=swap';
 
 const FONTS = {
-  ...Object.fromEntries(FM_FONTS.map(([k, label, fam]) => [k, { label, css: `'${fam}','Abhaya Libre','Noto Sans Sinhala',serif`, g: 'fm', fm: fam }])),
-  abhaya: { label: 'Abhaya Libre (Unicode)', css: "'Abhaya Libre','Noto Sans Sinhala',serif", g: 'si' },
-  notosans: { label: 'Noto Sans Sinhala', css: "'Noto Sans Sinhala',sans-serif", g: 'si' },
-  notoserif: { label: 'Noto Serif Sinhala', css: "'Noto Serif Sinhala',serif", g: 'si' },
-  gemunu: { label: 'Gemunu Libre (Bold display)', css: "'Gemunu Libre','Noto Sans Sinhala',sans-serif", g: 'si' },
-  yaldevi: { label: 'Yaldevi (Clean)', css: "'Yaldevi','Noto Sans Sinhala',sans-serif", g: 'si' },
-  sticknobills: { label: 'Stick No Bills', css: "'Stick No Bills','Noto Sans Sinhala',sans-serif", g: 'si' },
+  abhaya: { label: 'Abhaya Libre (Classic Sinhala)', css: "'Abhaya Libre','Noto Sans Sinhala',serif", g: 'si' },
+  notosans: { label: 'Noto Sans Sinhala (Modern)', css: "'Noto Sans Sinhala',sans-serif", g: 'si' },
+  notoserif: { label: 'Noto Serif Sinhala (Book)', css: "'Noto Serif Sinhala',serif", g: 'si' },
+  gemunu: { label: 'Gemunu Libre (Bold Display)', css: "'Gemunu Libre','Noto Sans Sinhala',sans-serif", g: 'si' },
+  yaldevi: { label: 'Yaldevi (Clean Condensed)', css: "'Yaldevi','Noto Sans Sinhala',sans-serif", g: 'si' },
+  sticknobills: { label: 'Stick No Bills (Poster)', css: "'Stick No Bills','Noto Sans Sinhala',sans-serif", g: 'si' },
   poppins: { label: 'Poppins', css: "'Poppins','Noto Sans Sinhala',sans-serif", g: 'en' },
   nunito: { label: 'Nunito (Rounded)', css: "'Nunito','Noto Sans Sinhala',sans-serif", g: 'en' },
   fredoka: { label: 'Fredoka (Kids)', css: "'Fredoka','Noto Sans Sinhala',sans-serif", g: 'en' },
@@ -103,9 +73,8 @@ const FONTS = {
 };
 const customFontMap = {};
 let customFonts = [];
-const fontEntry = (key) => FONTS[key] || customFontMap[key] || FONTS.fm_abhaya;
+const fontEntry = (key) => FONTS[key] || customFontMap[key] || FONTS.abhaya;
 const fontCss = (key) => fontEntry(key).css;
-const isFMKey = (key) => Boolean(fontEntry(key).fm);
 
 /* ---------------- Designs ---------------- */
 const CATS = [
@@ -284,7 +253,7 @@ function defaultState() {
       ],
       subjectMode: 'none', bankGrade: '5', bankPick: [], bankQty: {}, perSubject: 1,
       copies: 14, w: 3.9, h: 1.5, autoFit: true,
-      font: 'fm_abhaya', fmDirect: false, scale: 100, bold: true, italic: false, underline: false, upper: false, align: 'center', lineH: 1.15,
+      font: 'abhaya', scale: 100, bold: true, italic: false, underline: false, upper: false, align: 'center', lineH: 1.15,
       textColor: '#0f172a', labelColor: '#334155', useAccent: false, accent: '#4f46e5', mixColors: true, useBg: false, bg: '#ffffff',
       borderMode: 'auto', shadow: false,
       image: '', imagePos: 'left', imageSize: 62, imageX: 0, imageY: 0,
@@ -293,7 +262,7 @@ function defaultState() {
     },
     subject: {
       design: 'classic', grade: '5', qty: {}, defaultQty: 1,
-      font: 'fm_abhaya', fmDirect: false, scale: 100, size: 21, bold: true, italic: false, underline: false, upper: false, align: 'center',
+      font: 'abhaya', scale: 100, size: 21, bold: true, italic: false, underline: false, upper: false, align: 'center',
       textColor: '#111827', labelColor: '#374151', useAccent: false, accent: '#4f46e5', mixColors: true, useBg: false, bg: '#ffffff',
       borderMode: 'auto', shadow: false,
       padX: 4, padY: 1.75, autoPad: true, widthMode: 'auto', fixedW: 2.2, minW: 0.8,
@@ -842,316 +811,9 @@ function makeRibbon(colors, size) {
   return r;
 }
 
-/* ---------------- Sinhala Unicode -> FM Converter (100% Verified against FM TTFs) ---------------- */
-const UNI_INDEP = {
-  '\u0D85': 'w', '\u0D86': 'wd', '\u0D87': 'we', '\u0D88': 'wE',
-  '\u0D89': 'b', '\u0D8A': 'B', '\u0D8B': 'W', '\u0D8C': 'W!',
-  '\u0D8D': 'R', '\u0D8E': 'RD', '\u0D8F': 'bx', '\u0D90': 'Bx',
-  '\u0D91': 't', '\u0D92': 'ta', '\u0D93': 'ft', '\u0D94': 'T', '\u0D95': '\u00B4', '\u0D96': 'T!',
-  '\u0D82': 'x', '\u0D83': '#',
-};
-
-const UNI_CONS = {
-  '\u0D9A': 'l', '\u0D9B': 'L', '\u0D9C': '.', '\u0D9D': '>', '\u0D9E': 'X', '\u0D9F': 'Õ',
-  '\u0DA0': 'p', '\u0DA1': 'P', '\u0DA2': 'c', '\u0DA3': 'C', '\u0DA4': '[', '\u0DA5': '{', '\u0DA6': 'J',
-  '\u0DA7': 'g', '\u0DA8': 'G', '\u0DA9': 'v', '\u0DAA': 'V', '\u0DAB': 'K', '\u0DAC': '~',
-  '\u0DAD': ';', '\u0DAE': ':', '\u0DAF': 'o', '\u0DB0': 'O', '\u0DB1': 'k', '\u0DB3': '|',
-  '\u0DB4': 'm', '\u0DB5': 'M', '\u0DB6': 'n', '\u0DB7': 'N', '\u0DB8': 'u', '\u0DB9': 'U',
-  '\u0DBA': 'h', '\u0DBB': 'r', '\u0DBD': ',', '\u0DC0': 'j',
-  '\u0DC1': 'Y', '\u0DC2': 'I', '\u0DC3': 'i', '\u0DC4': 'y', '\u0DC5': '<', '\u0DC6': 'F',
-};
-
-// Precomposed Hal-Kirima (Al-Lakuna) glyphs for round-top consonants in FM fonts
-const FM_HAL_GLYPHS = {
-  '\u0D9B': '\u00C4', // ඛ් (Ä)
-  '\u0DA0': '\u00C9', // ච් (É)
-  '\u0DA1': '\u00CA', // ඡ් (Ê)
-  '\u0DA2': '\u00FE', // ජ් (þ)
-  '\u0DA7': '\u00DC', // ට් (Ü)
-  '\u0DA8': '\u2039', // ඨ් (‹)
-  '\u0DA9': '\u00E2', // ඩ් (â)
-  '\u0DAA': '\u00D9', // ඪ් (Ù)
-  '\u0DAB': '\u201C', // ණ් (“)
-  '\u0DAC': '\u00E5', // ඬ් (å)
-  '\u0DB0': '\u00E8', // ධ් (è)
-  '\u0DB6': '\u00ED', // බ් (í)
-  '\u0DB8': '\u00EF', // ම් (ï)
-  '\u0DB9': '\u00F2', // ඹ් (ò)
-  '\u0DBB': '\u00BE', // ර් (¾)
-  '\u0DC0': '\u00F5', // ව් (õ)
-  KVA: '\u02C9',      // ක්‍ව් (ˉ)
-};
-
-// Precomposed Ispilla (ි) & Diga Ispilla (ී) glyphs — verified directly from FMAbhaya x.ttf
-const FM_I_GLYPHS = {
-  '\u0D9B': ['\u00C5', '\u00C7'], // ඛි (Å), ඛී (Ç)
-  '\u0DA0': ['\u00D1', '\u00D6'], // චි (Ñ), චී (Ö)
-  '\u0DA1': ['\u00D4', '\u00C2'], // ඡි (Ô), ඡී (Â)
-  '\u0DA2': ['\u00FD', '\u00F0'], // ජි (ý), ජී (ð)
-  '\u0DA7': ['\u00E1', '\u00E0'], // ටි (á), ටී (à)
-  '\u0DA8': ['\u00C0', '\u00C1'], // ඨි (À), ඨී (Á)
-  '\u0DA9': ['\u00E4', '\u00E3'], // ඩි (ä), ඩී (ã)
-  '\u0DAA': ['\u00CE', '\u00D0'], // ඪි (Î), ඪී (Ð)
-  '\u0DAB': ['\u201A', '\u0152'], // ණි (‚), ණී (Œ)
-  '\u0DAC': ['\u00E7', '\u00E9'], // ඬි (ç), ඬී (é)
-  '\u0DAE': ['\u00D3', '\u00D2'], // ථි (Ó), ථී (Ò)
-  '\u0DAF': ['\u00C8', '\u00A7'], // දි (È), දී (§)
-  '\u0DB0': ['\u00EA', '\u00EB'], // ධි (ê), ධී (ë)
-  '\u0DB3': ['\u00A2', '\u00A3'], // ඳි (¢), ඳී (£)
-  '\u0DB5': ['\u00DD', '\u00DA'], // ඵි (Ý), ඵී (Ú)
-  '\u0DB6': ['\u00EC', '\u00EE'], // බි (ì), බී (î)
-  '\u0DB8': ['\u00F1', '\u00F3'], // මි (ñ), මී (ó)
-  '\u0DB9': ['\u00F4', '\u00F6'], // ඹි (ô), ඹී (ö)
-  '\u0DBB': ['\u00DF', '\u00CD'], // රි (ß), රී (Í)
-  '\u0DC0': ['\u00FA', '\u00F9'], // වි (ú), වී (ù)
-  KVA: ['\u00AF', '\u00B0'],      // ක්‍වි (¯), ක්‍වී (°)
-};
-
-// Precomposed Paapilla (ු / ූ) glyphs
-const FM_U_SPEC = {
-  '\u0DA4': ['\u00FB', '\u00FC'], // ඤු (û), ඤූ (ü)
-  '\u0DAF': ['\u00FF', '\u00A5'], // දු (ÿ), දූ (¥)
-  '\u0DB3': ['\u00F7', '\u00AA'], // ඳු (÷), ඳූ (ª)
-  '\u0DBD': ['\u00A8', '\u00C6'], // ලු (¨), ලූ (Æ)
-};
-
-// Consonants that take curved-tail Paapilla (= / +) instead of square bottom Paapilla (q / Q)
-const FM_U_EQ = new Set(['\u0D9A', '\u0D9C', '\u0D9F', '\u0DA5', '\u0DAD', '\u0DB7', '\u0DBB', '\u0DC1', '\u0DC6']);
-
-// Conjunct ligatures (C1 + ් + ZWJ + C2) present in FM fonts
-const FM_CONJUNCTS = {
-  '\u0D9A\u0DC2': ['KSHA', '\u00CB'], // ක්‍ෂ (Ë)
-  '\u0D9A\u0DC0': ['KVA', '\u00AE'],  // ක්‍ව (®)
-  '\u0DAD\u0DC0': ['TVA', '\u2026'],  // ත්‍ව (…)
-  '\u0DAD\u0DAE': ['TTHA', '\u2020'], // ත්‍ථ (†)
-  '\u0DB1\u0DAF': ['NDA', '\u2021'],  // න්‍ද (‡)
-  '\u0DB1\u0DB0': ['NDHA', '\u02C6'], // න්‍ධ (ˆ)
-  '\u0DAF\u0DC0': ['DVA', '\u00B1'],  // ද්‍ව (±)
-};
-
-// FM Renuka Bold (fmreb_0.ttf) & FM Rukshika (fmrukshi_0.ttf) have swapped s/S, broken a/q, and un-looped outlines on some precomposed slots
-const QUIRKY_FM_KEYS = new Set(['fm_renuka', 'fm_rukshika']);
-const QUIRKY_SAFE_I = new Set(['\u0DA1', '\u0DA8', '\u0DAA', '\u0DAB', '\u0DAE', '\u0DAF', '\u0DB3', '\u0DB5', '\u0DBB', 'KVA']);
-const QUIRKY_SAFE_HAL = new Set(['\u0DA1', '\u0DA2', '\u0DAB', '\u0DBB']);
-
-function unicodeToFM(input, fontKey = '') {
-  const quirky = QUIRKY_FM_KEYS.has(fontKey);
-  const HAL = quirky ? 'A' : 'a';
-  const I_SHORT = quirky ? 'S' : 's';
-  const I_LONG = quirky ? 's' : 'S';
-  const U_SQ = quirky ? '=' : 'q';
-  const U_SQ_LONG = 'Q';
-
-  const halFor = (consKey, fmBase) => {
-    if (FM_HAL_GLYPHS[consKey] && (!quirky || QUIRKY_SAFE_HAL.has(consKey))) {
-      return FM_HAL_GLYPHS[consKey];
-    }
-    return fmBase + HAL;
-  };
-  const iFor = (consKey, fmBase, long) => {
-    if (FM_I_GLYPHS[consKey] && (!quirky || QUIRKY_SAFE_I.has(consKey))) {
-      return FM_I_GLYPHS[consKey][long ? 1 : 0];
-    }
-    return fmBase + (long ? I_LONG : I_SHORT);
-  };
-
-  let out = '';
-  let i = 0;
-  const n = input.length;
-
-  while (i < n) {
-    // 1. Repaya: ර + ් + ZWJ + consonant
-    let hasRepaya = false;
-    if (input[i] === '\u0DBB' && input[i + 1] === '\u0DCA' && input[i + 2] === '\u200D' && UNI_CONS[input[i + 3]]) {
-      hasRepaya = true;
-      i += 3;
-    }
-
-    // 2. Consonant (or conjunct ligature C1 + ් + ZWJ + C2)
-    let consKey = input[i];
-    let fmBase = UNI_CONS[consKey];
-    let step = 1;
-    if (fmBase && input[i + 1] === '\u0DCA' && input[i + 2] === '\u200D' && input[i + 3]) {
-      const conj = FM_CONJUNCTS[consKey + input[i + 3]];
-      if (conj) {
-        consKey = conj[0];
-        fmBase = conj[1];
-        step = 4;
-      }
-    }
-
-    if (fmBase) {
-      i += step;
-      // Optional rakaransaya (්‍ර) or yansaya (්‍ය), or touching consonant
-      let medial = '';
-      if (input[i] === '\u0DCA' && input[i + 1] === '\u200D') {
-        if (input[i + 2] === '\u0DBB') {
-          medial = '%';
-          i += 3;
-        } else if (input[i + 2] === '\u0DBA') {
-          medial = 'H';
-          i += 3;
-        } else {
-          // Touching consonant without dedicated ligature: emit clean hal-form and continue to next consonant
-          if (hasRepaya) out += '\u00BE';
-          out += halFor(consKey, fmBase);
-          i += 2;
-          continue;
-        }
-      }
-
-      let sign = input[i] || '';
-      const isSign = (sign >= '\u0DCA' && sign <= '\u0DDF') || sign === '\u0DF2' || sign === '\u0DF3';
-      if (isSign) {
-        i += 1;
-        // Skip optional ZWNJ immediately after hal-kirima (e.g. ර + ් + ZWNJ + ධ)
-        if (sign === '\u0DCA' && input[i] === '\u200C') i += 1;
-      }
-
-      // If repaya precedes a syllable that already has a top mark (ි, ී, ්, ේ), use ර් (¾) before the syllable so marks never collide
-      const hasTopMark = sign === '\u0DCA' || sign === '\u0DD2' || sign === '\u0DD3' || sign === '\u0DDA';
-      const repPrefix = hasRepaya && hasTopMark ? '\u00BE' : '';
-      const repMark = hasRepaya && !hasTopMark ? '_' : '';
-
-      // Special dedicated glyphs: ශ්‍රී (›) and ද්‍ර (ø)
-      if (consKey === '\u0DC1' && medial === '%' && sign === '\u0DD3') {
-        out += repPrefix + '\u203A';
-        continue;
-      }
-      if (consKey === '\u0DAF' && medial === '%' && sign !== '\u0DD2' && sign !== '\u0DD3' && sign !== '\u0DD4' && sign !== '\u0DD6') {
-        const dra = '\u00F8';
-        if (!isSign) out += repPrefix + dra + repMark;
-        else if (sign === '\u0DCA') out += repPrefix + dra + HAL;
-        else if (sign === '\u0DCF') out += repPrefix + dra + repMark + 'd';
-        else if (sign === '\u0DD0') out += repPrefix + dra + repMark + 'e';
-        else if (sign === '\u0DD1') out += repPrefix + dra + repMark + 'E';
-        else if (sign === '\u0DD9') out += repPrefix + 'f' + dra + repMark;
-        else if (sign === '\u0DDA') out += repPrefix + 'f' + dra + HAL;
-        else if (sign === '\u0DDB') out += repPrefix + 'ff' + dra + repMark;
-        else if (sign === '\u0DDC') out += repPrefix + 'f' + dra + repMark + 'd';
-        else if (sign === '\u0DDD') out += repPrefix + 'f' + dra + repMark + 'd' + HAL;
-        else if (sign === '\u0DDE') out += repPrefix + 'f' + dra + repMark + '!';
-        else out += repPrefix + dra + repMark;
-        continue;
-      }
-
-      const core = fmBase + medial;
-      if (!isSign) {
-        out += repPrefix + core + repMark;
-      } else if (sign === '\u0DCA') {
-        if (medial === '') out += repPrefix + halFor(consKey, fmBase);
-        else if (medial === '%') out += repPrefix + (FM_HAL_GLYPHS[consKey] && (!quirky || QUIRKY_SAFE_HAL.has(consKey)) ? FM_HAL_GLYPHS[consKey] + '%' : fmBase + '%' + HAL);
-        else out += repPrefix + core + HAL;
-      } else if (sign === '\u0DCF') {
-        out += repPrefix + core + repMark + 'd';
-      } else if (sign === '\u0DD0') {
-        if (medial === '' && consKey === '\u0DBB') out += repPrefix + '/' + repMark;
-        else out += repPrefix + core + repMark + 'e';
-      } else if (sign === '\u0DD1') {
-        if (medial === '' && consKey === '\u0DBB') out += repPrefix + '?' + repMark;
-        else out += repPrefix + core + repMark + 'E';
-      } else if (sign === '\u0DD2' || sign === '\u0DD3') {
-        const long = sign === '\u0DD3';
-        if (medial === '') {
-          out += repPrefix + iFor(consKey, fmBase, long);
-        } else if (medial === '%') {
-          if (FM_I_GLYPHS[consKey] && (!quirky || QUIRKY_SAFE_I.has(consKey))) {
-            out += repPrefix + FM_I_GLYPHS[consKey][long ? 1 : 0] + '%';
-          } else {
-            out += repPrefix + fmBase + '%' + (long ? I_LONG : I_SHORT);
-          }
-        } else {
-          out += repPrefix + core + (long ? I_LONG : I_SHORT);
-        }
-      } else if (sign === '\u0DD4' || sign === '\u0DD6') {
-        const long = sign === '\u0DD6';
-        if (medial === '' && FM_U_SPEC[consKey]) {
-          out += repPrefix + FM_U_SPEC[consKey][long ? 1 : 0] + repMark;
-        } else if (medial === '%' || (medial === '' && FM_U_EQ.has(consKey))) {
-          out += repPrefix + core + (long ? '+' : '=') + repMark;
-        } else {
-          out += repPrefix + core + (long ? U_SQ_LONG : U_SQ) + repMark;
-        }
-      } else if (sign === '\u0DD8') {
-        out += repPrefix + core + repMark + 'D';
-      } else if (sign === '\u0DF2') {
-        out += repPrefix + core + repMark + 'DD';
-      } else if (sign === '\u0DD9') {
-        out += repPrefix + 'f' + core + repMark;
-      } else if (sign === '\u0DDA') {
-        if (medial === '') out += repPrefix + 'f' + halFor(consKey, fmBase);
-        else if (medial === '%') out += repPrefix + 'f' + (FM_HAL_GLYPHS[consKey] && (!quirky || QUIRKY_SAFE_HAL.has(consKey)) ? FM_HAL_GLYPHS[consKey] + '%' : fmBase + '%' + HAL);
-        else out += repPrefix + 'f' + core + HAL;
-      } else if (sign === '\u0DDB') {
-        out += repPrefix + 'ff' + core + repMark;
-      } else if (sign === '\u0DDC') {
-        out += repPrefix + 'f' + core + repMark + 'd';
-      } else if (sign === '\u0DDD') {
-        out += repPrefix + 'f' + core + repMark + 'd' + HAL;
-      } else if (sign === '\u0DDE') {
-        out += repPrefix + 'f' + core + repMark + '!';
-      } else if (sign === '\u0DDF' || sign === '\u0DF3') {
-        out += repPrefix + core + repMark + '!';
-      } else {
-        out += repPrefix + core + repMark;
-      }
-      continue;
-    }
-
-    // 3. Independent vowels / anusvara / visarga
-    if (UNI_INDEP[input[i]]) {
-      let ind = UNI_INDEP[input[i]];
-      if (quirky && ind === 'ta') ind = 'tA';
-      out += ind;
-      i += 1;
-      continue;
-    }
-
-    // 4. Stray ZWJ/ZWNJ or other char
-    if (input[i] !== '\u200D' && input[i] !== '\u200C') out += input[i];
-    i += 1;
-  }
-  return out;
-}
-
-function setStickerText(el, rawText, cfg) {
-  el.textContent = '';
-  const text = String(rawText ?? '');
-  if (!text) return;
-  const entry = fontEntry(cfg.font);
-  if (!entry.fm) {
-    el.textContent = text;
-    return;
-  }
-  // Direct FM Keyboard mode: pass raw legacy keystrokes directly to the FM font
-  if (cfg.fmDirect && !/[\u0D80-\u0DFF]/.test(text)) {
-    const sp = document.createElement('span');
-    sp.className = 'fm-seg';
-    sp.style.fontFamily = `'${entry.fm}', 'Abhaya Libre', serif`;
-    sp.style.textTransform = 'none';
-    sp.textContent = text;
-    el.appendChild(sp);
-    return;
-  }
-  const latinFont = "'Abhaya Libre','Inter','Noto Sans Sinhala',sans-serif";
-  const parts = text.split(/([\u0D80-\u0DFF\u200D\u200C]+)/);
-  parts.forEach((part) => {
-    if (!part) return;
-    if (/[\u0D80-\u0DFF]/.test(part)) {
-      const sp = document.createElement('span');
-      sp.className = 'fm-seg';
-      sp.style.fontFamily = `'${entry.fm}', 'Abhaya Libre', serif`;
-      sp.style.textTransform = 'none';
-      sp.textContent = unicodeToFM(part, cfg.font);
-      el.appendChild(sp);
-    } else {
-      const sp = document.createElement('span');
-      sp.className = 'latin-seg';
-      sp.style.fontFamily = latinFont;
-      sp.textContent = part;
-      el.appendChild(sp);
-    }
-  });
+/* ---------------- Text Helper (Unicode Sinhala + English) ---------------- */
+function setStickerText(el, rawText) {
+  el.textContent = String(rawText ?? '');
 }
 
 function applyBoxExtras(el, cfg, a) {
@@ -1630,8 +1292,6 @@ function syncDynamic() {
   $('#subjSummary').textContent = `${total} tags selected`;
   const nbTotal = getNameBankSubjects(state.name.bankGrade).reduce((sum, s) => sum + nameSubjectQty(state.name, s.id), 0);
   $('#nameSubjSummary').textContent = `${nbTotal} selected`;
-  const fmBadge = $('#fmModeWrap');
-  if (fmBadge) fmBadge.classList.toggle('hidden', !isFMKey(state[c].font));
   syncDriveUI();
   syncUndo();
 }
@@ -1700,8 +1360,7 @@ function renderFontOptions() {
   const sel = $('#ribbonFont');
   const group = (label, entries) => `<optgroup label="${esc(label)}">${entries.map(([k, f]) => `<option value="${esc(k)}">${esc(f.label)}</option>`).join('')}</optgroup>`;
   const all = Object.entries(FONTS);
-  sel.innerHTML = group('FM Sinhala Fonts (Bundled 26)', all.filter(([, f]) => f.g === 'fm'))
-    + group('සිංහල Google Fonts', all.filter(([, f]) => f.g === 'si'))
+  sel.innerHTML = group('සිංහල Google Fonts', all.filter(([, f]) => f.g === 'si'))
     + group('English Google Fonts', all.filter(([, f]) => f.g === 'en'))
     + (Object.keys(customFontMap).length ? group('Uploaded fonts', Object.entries(customFontMap)) : '');
 
@@ -2057,65 +1716,6 @@ function bulkRows() {
   return $('#bulkText').value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((l) => l.split(/\t|\|/).map((s) => s.trim()));
 }
 
-function convertFM(input) {
-  const MAP2 = { wE: 'ඈ', we: 'ඇ', wd: 'ආ', 'W!': 'ඌ', ta: 'ඒ', tA: 'ඒ', Td: 'ඕ', 'T!': 'ඖ', ft: 'ඓ', RD: 'ෲ', DD: 'ෲ' };
-  const MAP1 = {
-    '\u00B4': 'ඕ',
-    '\u00C4': 'ඛ්', '\u00C5': 'ඛි', '\u00C7': 'ඛී',
-    '\u00C9': 'ච්', '\u00D1': 'චි', '\u00D6': 'චී',
-    '\u00CA': 'ඡ්', '\u00D4': 'ඡි', '\u00C2': 'ඡී',
-    '\u00FE': 'ජ්', '\u00FD': 'ජි', '\u00F0': 'ජී',
-    '\u00DC': 'ට්', '\u00E1': 'ටි', '\u00E0': 'ටී',
-    '\u2039': 'ඨ්', '\u00C0': 'ඨි', '\u00C1': 'ඨී',
-    '\u00E2': 'ඩ්', '\u00E4': 'ඩි', '\u00E3': 'ඩී',
-    '\u00D9': 'ඪ්', '\u00CE': 'ඪි', '\u00D0': 'ඪී',
-    '\u201C': 'ණ්', '\u201A': 'ණි', '\u0152': 'ණී',
-    '\u00E5': 'ඬ්', '\u00E7': 'ඬි', '\u00E9': 'ඬී',
-    '\u00D3': 'ථි', '\u00D2': 'ථී',
-    '\u00C8': 'දි', '\u00A7': 'දී', '\u00FF': 'දු', '\u00A5': 'දූ', '\u00F8': 'ද්‍ර', '\u00B1': 'ද්‍ව',
-    '\u00E8': 'ධ්', '\u00EA': 'ධි', '\u00EB': 'ධී',
-    '\u00A2': 'ඳි', '\u00A3': 'ඳී', '\u00F7': 'ඳු', '\u00AA': 'ඳූ',
-    '\u00DD': 'ඵි', '\u00DA': 'ඵී',
-    '\u00ED': 'බ්', '\u00EC': 'බි', '\u00EE': 'බී',
-    '\u00EF': 'ම්', '\u00F1': 'මි', '\u00F3': 'මී',
-    '\u00F2': 'ඹ්', '\u00F4': 'ඹි', '\u00F6': 'ඹී',
-    '\u00BE': 'ර්', '\u00DF': 'රි', '\u00CD': 'රී', '/': 'රැ', '?': 'රෑ',
-    '\u00A8': 'ලු', '\u00C6': 'ලූ',
-    '\u00F5': 'ව්', '\u00FA': 'වි', '\u00F9': 'වී',
-    '\u00FB': 'ඤු', '\u00FC': 'ඤූ',
-    '\u203A': 'ශ්‍රී', '\u00CB': 'ක්‍ෂ', '\u00AE': 'ක්‍ව', '\u00AF': 'ක්‍වි', '\u00B0': 'ක්‍වී', '\u02C9': 'ක්‍ව්',
-    '\u2026': 'ත්‍ව', '\u2020': 'ත්‍ථ', '\u2021': 'න්‍ද', '\u02C6': 'න්‍ධ',
-    '\u00D5': 'ඟ', J: 'ඦ', R: 'ඍ',
-    H: '\u0DCA\u200D\u0DBA', '%': '\u0DCA\u200D\u0DBB', _: '\uE001',
-    w: 'අ', b: 'ඉ', B: 'ඊ', W: 'උ', t: 'එ', T: 'ඔ',
-    l: 'ක', L: 'ඛ', '.': 'ග', '>': 'ඝ', X: 'ඞ', '`': 'ඟ', p: 'ච', P: 'ඡ', c: 'ජ', C: 'ඣ', '[': 'ඤ', '{': 'ඥ',
-    g: 'ට', G: 'ඨ', v: 'ඩ', V: 'ඪ', K: 'ණ', '~': 'ඬ', ';': 'ත', ':': 'ථ', o: 'ද', O: 'ධ', '|': 'ඳ', k: 'න',
-    m: 'ප', M: 'ඵ', n: 'බ', N: 'භ', u: 'ම', U: 'ඹ', h: 'ය', r: 'ර', ',': 'ල', j: 'ව', Y: 'ශ', I: 'ෂ', i: 'ස',
-    y: 'හ', '<': 'ළ', F: 'ෆ',
-    d: 'ා', e: 'ැ', E: 'ෑ', s: 'ි', S: 'ී', q: 'ු', Q: 'ූ', '=': 'ු', '+': 'ූ', D: 'ෘ', a: '්', A: '්', '!': 'ෟ', x: 'ං', '#': 'ඃ',
-    f: '\uE000',
-  };
-  let out = '';
-  for (let i = 0; i < input.length; i++) {
-    const two = input.slice(i, i + 2);
-    if (MAP2[two]) { out += MAP2[two]; i++; continue; }
-    const ch = input[i];
-    out += MAP1[ch] !== undefined ? MAP1[ch] : ch;
-  }
-  // Convert repaya marker (\uE001) after consonant into ර + ් + ZWJ before consonant
-  out = out.replace(/([\u0D9A-\u0DC6](?:\u0DCA\u200D[\u0DBA\u0DBB])?)\uE001/g, '\u0DBB\u0DCA\u200D$1');
-  // Convert kombuwa (\uE000) before consonant + trailing sign
-  out = out.replace(/\uE000(\uE000)?([\u0D9A-\u0DC6](?:\u0DCA\u200D[\u0DBA\u0DBB])?)(\u0DCF\u0DCA|\u0DCA|\u0DCF|\u0DDF)?/g, (m, dbl, cons, sign) => {
-    if (dbl) return `${cons}\u0DDB${sign || ''}`;
-    if (!sign) return `${cons}\u0DD9`;
-    if (sign === '\u0DCF\u0DCA') return `${cons}\u0DDD`;
-    if (sign === '\u0DCA') return `${cons}\u0DDA`;
-    if (sign === '\u0DCF') return `${cons}\u0DDC`;
-    return `${cons}\u0DDE`;
-  });
-  return out.replace(/\uE000/g, '\u0DD9').replace(/\uE001/g, '');
-}
-
 function readImageFile(file, max = 520) {
   return new Promise((resolve, reject) => {
     const fr = new FileReader();
@@ -2152,8 +1752,8 @@ async function registerFont(name, dataUrl) {
   const ff = new FontFace(name, `url(${dataUrl})`);
   await ff.load();
   document.fonts.add(ff);
-  const isFm = /\bfm\b|fm[-_\s]/i.test(name.replace(/^CF\s*/i, ''));
-  customFontMap[`cf:${name}`] = { label: `⬆ ${name}`, css: `'${name}','Noto Sans Sinhala',sans-serif`, ...(isFm ? { fm: name } : {}) };
+  const isFm = false;
+  customFontMap[`cf:${name}`] = { label: `⬆ ${name}`, css: `'${name}','Noto Sans Sinhala',sans-serif` };
 }
 
 function doBackup() {
@@ -2246,12 +1846,15 @@ async function fetchUrlAsDataURL(url) {
     const res = await fetch(url);
     if (!res.ok) return null;
     const blob = await res.blob();
-    const dataUrl = await new Promise((resolve, reject) => {
+    let dataUrl = await new Promise((resolve, reject) => {
       const fr = new FileReader();
       fr.onload = () => resolve(fr.result);
       fr.onerror = reject;
       fr.readAsDataURL(blob);
     });
+    if (typeof dataUrl === 'string' && !dataUrl.startsWith('data:font/')) {
+      dataUrl = dataUrl.replace(/^data:[^;]*;/, 'data:font/ttf;');
+    }
     fontDataUrlCache.set(url, dataUrl);
     return dataUrl;
   } catch {
@@ -2259,41 +1862,28 @@ async function fetchUrlAsDataURL(url) {
   }
 }
 
-function collectUsedFontFamilies(pages) {
-  const fams = new Set();
-  const inspect = (str) => {
-    if (!str) return;
-    Object.keys(FM_FONT_FILES).forEach((fam) => {
-      if (str.includes(fam)) fams.add(fam);
-    });
-    customFonts.forEach((cf) => {
-      if (str.includes(cf.name)) fams.add(cf.name);
-    });
-  };
-  pages.forEach((p) => {
-    inspect(p.innerHTML);
-  });
-  return Array.from(fams);
-}
-
-async function buildEmbeddedFontCSS(pages) {
-  const fams = collectUsedFontFamilies(pages);
+async function buildEmbeddedFontCSS() {
   const rules = [];
-  for (const fam of fams) {
-    if (FM_FONT_FILES[fam]) {
-      for (const spec of FM_FONT_FILES[fam]) {
-        const dataUrl = await fetchUrlAsDataURL(spec.url);
-        if (dataUrl) {
-          rules.push(`@font-face{font-family:'${fam}';src:url('${dataUrl}') format('truetype');font-weight:${spec.weight};font-style:normal;}`);
-        }
-      }
-    } else {
-      const cf = customFonts.find((x) => x.name === fam);
-      if (cf && cf.data) {
-        rules.push(`@font-face{font-family:'${fam}';src:url('${cf.data}');font-weight:100 900;font-style:normal;}`);
-      }
+  // Embed Google Fonts (.woff2) as base64 data URLs so exported PDF / PNG / JPG / HTML render cleanly offline too
+  try {
+    const res = await fetch(GOOGLE_FONTS_URL);
+    if (res.ok) {
+      let cssText = await res.text();
+      const urls = Array.from(new Set(Array.from(cssText.matchAll(/url\((https:\/\/fonts\.gstatic\.com[^)]+)\)/g), (m) => m[1])));
+      const urlMap = new Map();
+      await Promise.all(urls.map(async (u) => {
+        const dataUrl = await fetchUrlAsDataURL(u);
+        if (dataUrl) urlMap.set(u, dataUrl.replace(/^data:[^;]*;/, 'data:font/woff2;'));
+      }));
+      cssText = cssText.replace(/url\((https:\/\/fonts\.gstatic\.com[^)]+)\)/g, (m, u) => (urlMap.has(u) ? `url('${urlMap.get(u)}')` : m));
+      rules.push(cssText);
     }
-  }
+  } catch { /* ignore if offline */ }
+  customFonts.forEach((cf) => {
+    if (cf && cf.data) {
+      rules.push(`@font-face{font-family:'${cf.name}';src:url('${cf.data}');font-weight:100 900;font-style:normal;}`);
+    }
+  });
   return rules.join('\n');
 }
 
@@ -2366,6 +1956,8 @@ async function renderA4PageToCanvas(pageEl, scale, fontCSS) {
     im.onerror = (err) => reject(err);
     im.src = svgDataUrl;
   });
+  if (img.decode) await img.decode().catch(() => {});
+  await new Promise((r) => setTimeout(r, 40));
 
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(W * scale);
@@ -2544,8 +2136,8 @@ async function exportDocument(format) {
       // If native PDF failed unexpectedly, fall through to JS PDF builder
     }
 
-    setDownloadProgress(15, 'Embedding FM fonts…');
-    const fontCSS = await buildEmbeddedFontCSS(pageEls);
+    setDownloadProgress(15, 'Embedding Google Sinhala fonts…');
+    const fontCSS = await buildEmbeddedFontCSS();
 
     // 2. Standalone Printable HTML
     if (format === 'html') {
@@ -2652,12 +2244,7 @@ function onBound(e) {
     syncInputs();
   }
   if (p === 'name.font' || p === 'subject.font') {
-    const entry = fontEntry(v);
-    if (entry.fm && document.fonts) {
-      document.fonts.load(`20px "${entry.fm}"`).then(() => { renderGalleries(); queueRender(); });
-    } else {
-      renderGalleries();
-    }
+    renderGalleries();
   }
   commit();
 }
@@ -3028,23 +2615,6 @@ function handleAction(act, el, e) {
       break;
     }
 
-    case 'fm-convert': {
-      const out = convertFM($('#fmInput').value.trim());
-      $('#fmOutput').textContent = out;
-      $('#fmUseRow').hidden = !out;
-      break;
-    }
-    case 'fm-use': {
-      const out = $('#fmOutput').textContent;
-      if (out) {
-        setField(state.name, el.dataset.key, out);
-        syncInputs();
-        commit();
-        toast('✓ Converted text added');
-      }
-      break;
-    }
-
     case 'subj-grade':
       state.subject.grade = el.dataset.val;
       renderSubjectPicker();
@@ -3263,7 +2833,7 @@ function handleAction(act, el, e) {
       customFonts.splice(idx, 1);
       delete customFontMap[`cf:${f.name}`];
       try { localStorage.setItem(K.FONTS, JSON.stringify(customFonts)); } catch (err) { /* ignore */ }
-      ['name', 'subject'].forEach((k) => { if (state[k].font === `cf:${f.name}`) state[k].font = 'fm_abhaya'; });
+      ['name', 'subject'].forEach((k) => { if (state[k].font === `cf:${f.name}`) state[k].font = 'abhaya'; });
       renderFontOptions();
       syncInputs();
       commit();
@@ -3540,6 +3110,11 @@ async function init() {
     const raw = localStorage.getItem(K.STATE);
     if (raw) state = mergeDeep(defaultState(), JSON.parse(raw));
   } catch (e) { state = defaultState(); }
+  ['name', 'subject'].forEach((k) => {
+    if (state[k] && (!FONTS[state[k].font] && !String(state[k].font || '').startsWith('cf:'))) {
+      state[k].font = 'abhaya';
+    }
+  });
   try {
     const rv = localStorage.getItem(K.VIEW);
     if (rv) view = { ...DEFAULT_VIEW, ...JSON.parse(rv) };

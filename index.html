@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500;700;800&family=Baloo+2:wght@500;700;800&family=Comic+Neue:ital,wght@0,700;1,700&family=Fredoka:wght@500;600;700&family=Gemunu+Libre:wght@500;700;800&family=Inter:wght@400;500;600;700;800&family=League+Spartan:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Serif+Sinhala:wght@500;700;800&family=Nunito:ital,wght@0,600;0,800;1,700&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:ital,wght@0,400;0,600;0,700;1,600&family=Stick+No+Bills:wght@500;700&family=Yaldevi:wght@400;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800&family=Baloo+2:wght@500;700;800&family=Comic+Neue:ital,wght@0,700;1,700&family=Fredoka:wght@500;600;700&family=Gemunu+Libre:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=League+Spartan:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Serif+Sinhala:wght@400;500;600;700;800&family=Nunito:ital,wght@0,600;0,800;1,700&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:ital,wght@0,400;0,600;0,700;1,600&family=Stick+No+Bills:wght@400;500;600;700;800&family=Yaldevi:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -92,15 +92,11 @@
       <div class="rb-sep"></div>
 
       <div class="rb-cluster">
-        <select id="ribbonFont" class="rb-select rb-font" data-cbind="font" title="Select Font (26 FM Sinhala + Unicode + English)"></select>
+        <select id="ribbonFont" class="rb-select rb-font" data-cbind="font" title="Select Sinhala / English Google Font"></select>
         <label class="rb-btn" title="Upload custom font (.ttf / .otf)">
           <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
           <span>Font</span>
           <input type="file" id="fontUpload" accept=".ttf,.otf,.woff,.woff2" hidden />
-        </label>
-        <label class="rb-fm-pill" id="fmModeWrap" title="ON = Direct FM Keyboard (Wijesekara/Keyman FM) · OFF = Auto Sinhala Unicode → FM">
-          <input type="checkbox" data-cbind="fmDirect" />
-          <span>Direct FM</span>
         </label>
       </div>
 
@@ -246,7 +242,7 @@
                   </span>
                   <h3>Content &amp; Fields</h3>
                 </div>
-                <span class="pill-info fm-ready-pill">FM Sinhala Ready ✓</span>
+                <span class="pill-info fm-ready-pill">Google Sinhala Fonts ✓</span>
               </div>
 
               <div class="row-2">
@@ -323,22 +319,6 @@
                   <button type="button" class="btn sm primary" data-act="nb-quick-add">+ Add &amp; Select</button>
                 </div>
               </div>
-
-              <details class="mini-details">
-                <summary>FM font text → Unicode converter</summary>
-                <p class="muted small">පරණ FM Abhaya text (උදා: <code>is;=I ikq,a .=Kj¾Ok</code>) paste කරලා Convert කරන්න.</p>
-                <textarea id="fmInput" rows="2" placeholder="Y%S iqux., úÿy,"></textarea>
-                <div class="inline">
-                  <button type="button" class="btn sm primary" data-act="fm-convert">Convert</button>
-                  <span class="fm-out" id="fmOutput"></span>
-                </div>
-                <div class="inline" id="fmUseRow" hidden>
-                  <span class="muted small">Use as:</span>
-                  <button type="button" class="btn sm" data-act="fm-use" data-key="name">Name</button>
-                  <button type="button" class="btn sm" data-act="fm-use" data-key="school">School</button>
-                  <button type="button" class="btn sm" data-act="fm-use" data-key="grade">Grade</button>
-                </div>
-              </details>
             </div>
 
             <!-- Image & Characters -->
@@ -840,8 +820,8 @@
             </div>
 
             <div class="card">
-              <div class="card-h"><h3>Custom Fonts &amp; FM Sinhala</h3></div>
-              <p class="muted small">FM Fonts 26ක් දැනටමත් ඇතුළත් කර ඇති අතර Unicode සිංහල ඉස්පිලි, පාපිලි, හල් අකුරු, රකාරාංශය, යංශය සහ රේපය ස්වයංක්‍රීයව නිවැරදිව convert වේ. අමතර .ttf/.otf font එකක් Toolbar එකේ <b>+ Font</b> වලින් upload කළ හැක.</p>
+              <div class="card-h"><h3>Custom Fonts &amp; Google Sinhala Fonts</h3></div>
+              <p class="muted small">සිංහල Unicode අකුරු සඳහා Google Fonts (Abhaya Libre, Noto Sans Sinhala, Noto Serif Sinhala, Gemunu Libre, Yaldevi, Stick No Bills) ඇතුළත් කර ඇත. අමතර .ttf/.otf font එකක් Toolbar එකේ <b>+ Font</b> වලින් upload කළ හැක.</p>
               <div class="list" id="customFontsList"></div>
               <div class="divider"></div>
               <div class="card-h"><h3>Data Backup</h3></div>
@@ -934,7 +914,7 @@
             <span class="dl-ic pdf">PDF</span>
             <span class="dl-txt">
               <strong>Download PDF (A4)</strong>
-              <small>Print-ready A4 PDF · FM අකුරු සමඟ</small>
+              <small>Print-ready A4 PDF · Google Sinhala Fonts සමඟ</small>
             </span>
             <span class="dl-tag">Recommended</span>
           </button>
